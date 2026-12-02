@@ -84,6 +84,7 @@ h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.1rem,7vw,3.2rem);li
 .node .ns{font-size:.85rem;color:var(--muted)}
 .node .st{color:var(--gold);font-size:1rem;letter-spacing:.08em}
 @keyframes pulse{50%{transform:scale(1.08)}}
+.gh{font-family:var(--disp);font-size:1.2rem;margin:22px 0 0;color:var(--accent)}
 .types{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .types span{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem}
 .foot{margin-top:28px;color:var(--muted);font-size:.9rem;display:grid;gap:8px}
@@ -324,13 +325,16 @@ U=DB.users[k];DB.last=k;save();S={view:'home'};renderHome();
 function bestOf(id){return U.best[id];}
 function passedId(id){var b=bestOf(id);return b!==undefined&&b>=PASS;}
 function mapHtml(){
-var prev=true,h='<div class="map">';
-PASSAGES.forEach(function(p,i){
-var b=bestOf(p.id),done=passedId(p.id),open=prev||UNLOCK,cur=open&&!done&&(i===0||passedId(PASSAGES[i-1].id)||UNLOCK&&b===undefined);
+var prev=true,h='',last=null,gi=0,pp=null;
+PASSAGES.forEach(function(p){
+var gr=p.grp||'تقييمات اختبار الصف الثالث';
+if(gr!==last){if(last!==null)h+='</div>';h+='<h3 class="gh">'+gr+'</h3><div class="map">';last=gr;prev=true;gi=0;pp=null;}
+gi++;
+var b=bestOf(p.id),done=passedId(p.id),open=prev||UNLOCK,cur=open&&!done&&(!pp||passedId(pp.id)||UNLOCK&&b===undefined);
 var cls=done?'done':cur?'cur':open?'open':'lock';
 var foot=b!==undefined?'<span class="ns st" aria-label="'+ar(starsFor(b))+' من ٣ نجوم">'+starStr(starsFor(b))+'</span>':open?'<span class="ns">ابدأ هنا</span>':'<span class="ns">مقفل</span>';
-h+='<button class="node '+cls+'" '+(open?'data-act="start" data-id="'+p.id+'"':'disabled')+'><span class="dot">'+ar(i+1)+'</span><span class="nt">'+p.title+'</span>'+foot+'</button>';
-prev=done;
+h+='<button class="node '+cls+'" '+(open?'data-act="start" data-id="'+p.id+'"':'disabled')+'><span class="dot">'+ar(gi)+'</span><span class="nt">'+p.title+'</span>'+foot+'</button>';
+prev=done;pp=p;
 });
 return h+'</div>';
 }
@@ -344,7 +348,7 @@ var h='<header style="padding-top:14px"><div class="eyebrow">الصف الثال
 '<div class="hint">النقاط: '+ar(U.pts)+' · '+(nx?'باقي '+ar(nx[0]-U.pts)+' نقطة لرتبة «'+g(nx[1],nx[2])+'»':'وصلت إلى أعلى رتبة')+' · تقييمات أنجزتها: '+ar(done)+' من '+ar(PASSAGES.length)+'</div></div>'+
 '<section class="sec"><h2>تقييمات اللغة العربية</h2><p class="hint" style="margin:0">أنجز التقييم لتفتح الذي بعده.</p>'+mapHtml()+
 '<div class="types"><span>أكمل الفراغ</span><span>اختر الإجابة الصحيحة</span><span>أجب عن السؤال</span><span>ضع عنوانًا</span><span>عبّر عن رأيك</span></div></section>'+
-'<div class="foot"><span>التقييمات ١ إلى ٣ من أوراق اختبار الفصل الأول، والباقي تدريب إضافي على نفس النمط.</span>'+
+'<div class="foot"><span>تقييمات اختبار الصف الثالث تدريب على نمط أوراق الاختبار. وكراسات «دربي نحو التميز» وغيرها أنشطة إضافية لتقوية فهم المقروء.</span>'+
 '<span><button class="minibtn" data-act="switch">تغيير الطالب</button> <button class="minibtn" data-act="unlock">'+(UNLOCK?'إقفال التقييمات':'فتح كل التقييمات (للمعلمة)')+'</button></span></div>';
 app.innerHTML=h;window.scrollTo(0,0);
 }
@@ -544,5 +548,8 @@ window.__T={PASSAGES:PASSAGES,norm:norm};
 renderLogin();
 })();
 </script>
+<script src="b1.js"></script>
+<script src="b2.js"></script>
+<script src="b3.js"></script>
 </body>
 </html>
