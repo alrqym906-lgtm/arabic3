@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تدريب قواعد الإنجليزية - الريم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--ink:#2B2238;--muted:#6B6079;--card:#fff;--line:#E4D8C8;--accent:#7A3FB8;--accent-ink:#fff;--soft:#EFE3FA;--gold:#C98A00;--good:#0F6B40;--goodbg:#DDF4E6;--bad:#B02E2E;--badbg:#FBE4E4;--teal:#0B7F7A;
+--disp:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;--body:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171222;--ink:#F1EAFB;--muted:#B3A7C7;--card:#241B36;--line:#3A2E55;--accent:#B98AF0;--accent-ink:#1A0E2B;--soft:#35264F;--gold:#F2C040;--good:#7BE0A8;--goodbg:#12382A;--bad:#FF9C9C;--badbg:#40191D;--teal:#43CBC3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171222;--ink:#F1EAFB;--muted:#B3A7C7;--card:#241B36;--line:#3A2E55;--accent:#B98AF0;--accent-ink:#1A0E2B;--soft:#35264F;--gold:#F2C040;--good:#7BE0A8;--goodbg:#12382A;--bad:#FF9C9C;--badbg:#40191D;--teal:#43CBC3;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,7vw,3rem);line-height:1.2;margin:4px 0 4px}
+.eyebrow{color:var(--accent);font-weight:700}
+.lead{color:var(--muted);margin:0}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:11px 20px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(2px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.hi{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:8px}
+.row1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.name{font-family:var(--disp);font-size:1.6rem;font-weight:800}
+.rank{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 14px;font-weight:700;font-size:.95rem}
+.xp{height:12px;background:var(--line);border-radius:999px;overflow:hidden}.xp>i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.hint{color:var(--muted);font-size:.92rem}
+.sec{margin-top:30px}.sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
+.sechead h2{font-family:var(--disp);font-size:1.5rem;margin:0}.sechead p{margin:0;color:var(--muted);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;text-align:start;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 0 var(--line);min-width:0}
+.card:hover{border-color:var(--accent)}
+.ex{display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--soft);border-radius:12px;padding:8px;font-family:var(--disp);font-weight:700;font-size:1.25rem;text-align:center;line-height:1.4}
+.ct{font-weight:700;line-height:1.35}.stars{color:var(--gold);letter-spacing:.1em;margin-top:auto}.stars.none{color:var(--muted);letter-spacing:0;font-size:.9rem}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:700}
+.qmeta{text-align:end;line-height:1.3}.qmeta strong{display:block;font-family:var(--disp);font-size:1.1rem}.qmeta span{color:var(--muted);font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}.bar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:2em}
+.chip2{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:0 12px;font-weight:700;font-size:.95rem}.chip2.hot{border-color:var(--gold);color:var(--gold)}
+.qcard,.learn{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 16px}
+.learn h2{font-family:var(--disp);margin:0 0 8px}
+.learn .pc{background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0}
+.prompt{font-size:1.25rem;font-weight:700;line-height:1.6;margin-bottom:14px}
+.stmt{font-family:var(--disp);font-weight:700;font-size:1.6rem;text-align:center;line-height:1.7;margin:6px 0 14px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 10px;cursor:pointer;font-weight:700;font-size:1.2rem;box-shadow:0 3px 0 var(--line);min-width:0;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}.opt:disabled{cursor:default}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+.word{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-family:var(--disp);font-size:1.5rem;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.word:hover:not(:disabled){border-color:var(--accent)}.word.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}.word.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700}.fb.ok{background:var(--goodbg);color:var(--good)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb .why{font-weight:500;margin-top:4px;color:var(--ink)}.hint2{font-weight:500;margin-inline-start:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 16px;text-align:center}
+.score{font-family:var(--disp);font-weight:800;font-size:3rem;line-height:1.2}.bigstars{color:var(--gold);font-size:2.4rem;letter-spacing:.15em}.verdict{font-weight:700;margin:6px 0 16px}
+.rows{text-align:start;margin:16px 0;display:grid;gap:8px}.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.chip{font-weight:700;font-size:.9rem;border-radius:999px;padding:2px 10px}.chip.g{background:var(--goodbg);color:var(--good)}.chip.w{background:var(--badbg);color:var(--bad)}
+.minibtn{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 10px;cursor:pointer;font-weight:700;font-size:.9rem}
+.centeracts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font-family:var(--disp);font-weight:800;font-size:2.6rem;color:var(--gold);pointer-events:none;animation:rise .9s ease-out forwards;z-index:50}
+@keyframes rise{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-80px)}}
+.conf{position:fixed;top:-16px;width:10px;height:14px;pointer-events:none;z-index:60;animation:fall linear forwards}@keyframes fall{to{transform:translateY(108vh) rotate(540deg)}}
+.foot{margin-top:36px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:transparent;margin:0 4px}
+.tbl{overflow-x:auto;margin:8px 0}.tbl table{border-collapse:collapse;width:100%;min-width:280px}.tbl td{border:2px solid var(--line);padding:8px 10px;font-size:1.05rem}.tbl .r{color:#C0392B;font-weight:700}.tbl .g{color:var(--teal);font-weight:700}
+.slots{min-height:60px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;border:3px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:12px}
+.tok{background:var(--soft);border-radius:10px;padding:4px 12px;font-family:var(--disp);font-size:1.3rem}
+.blank{width:150px;height:52px;text-align:center;font-family:var(--disp);font-size:1.4rem;border:3px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.blank.ok{border-color:var(--good);background:var(--goodbg)}.blank.no{border-color:var(--bad);background:var(--badbg)}
+.msg{color:var(--bad);font-weight:700;min-height:1.4em}
+</style></head><body>
+<div id="app" class="wrap"></div>
+<script>
+(function(){
+'use strict';
+var NAME='الريم';
+var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/\d/g,function(d){return AR[+d];});};
+var rnd=function(a,b){return Math.floor(Math.random()*(b-a+1))+a;},pick=function(a){return a[rnd(0,a.length-1)];};
+var shuffle=function(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=rnd(0,i),t=x[i];x[i]=x[j];x[j]=t;}return x;};
+/* question builders */
+function MC(s,c,w,why){return {k:'m',s:s,c:c,w:w,why:why||''};}
+function TY(s,ans,why,hint){return {k:'y',s:s,a:ans,why:why||'',hint:hint||''};}
+function BU(sent,why){return {k:'b',t:sent,why:why||''};}
+var WH={who:'who للأشخاص.',where:'where للأماكن.',that:'that و which للأشياء.',when:'when للوقت أو الزمن.'};
+var REL=[
+ MC('She is the nurse ___ helped me.','who',['which','where'],WH.who),
+ MC('The boy ___ is wearing a blue cap is my cousin.','who',['where','when'],WH.who),
+ MC('I know a girl ___ plays the violin.','who',['where','which'],WH.who),
+ MC("He's the doctor ___ Julia saw in the hospital.",'who',['where','when'],WH.who),
+ MC('The man ___ lives next door is a pilot.','who',['which','where'],WH.who),
+ MC('A library is a place ___ you can borrow books.','where',['who','when'],WH.where),
+ MC('This is the park ___ we play football.','where',['who','which'],WH.where),
+ MC('The city ___ my grandfather was born is very old.','where',['who','when'],WH.where),
+ MC('A zoo is a place ___ you can see animals.','where',['when','who'],WH.where),
+ MC('I visited the village ___ my mother grew up.','where',['who','that'],WH.where),
+ MC("What's the book ___ you want to read?",'that',['who','where'],WH.that),
+ MC('The bike ___ I bought is red.','which',['who','when'],WH.that),
+ MC('This is the story ___ I told you about.','that',['when','who'],WH.that),
+ MC('The cake ___ my mom made was delicious.','which',['who','where'],WH.that),
+ MC('Where is the pen ___ was on the desk?','that',['where','who'],WH.that),
+ MC('I remember the day ___ we went to the beach.','when',['where','who'],WH.when),
+ MC('Summer is the time ___ we go on holiday.','when',['who','where'],WH.when),
+ MC('Do you remember the time ___ it snowed?','when',['who','where'],WH.when),
+ MC('Friday is the day ___ we have no school.','when',['where','who'],WH.when),
+ MC('Which word do we use for a person?','who',['where','when'],'who للأشخاص.'),
+ MC('Which word do we use for a place?','where',['who','when'],'where للأماكن.'),
+ MC('Which word do we use for a time?','when',['who','where'],'when للوقت.'),
+ TY('The teacher ___ teaches us English is kind.',['who'],WH.who,'who / where / that / when'),
+ TY('A restaurant is a place ___ we eat dinner.',['where'],WH.where,'who / where / that / when'),
+ TY('The movie ___ we watched was funny.',['that','which'],WH.that,'that / which / who / where'),
+ TY('I remember the morning ___ I lost my keys.',['when'],WH.when,'who / where / that / when'),
+ TY('She is the girl ___ won the race.',['who'],WH.who,'who / where / that / when'),
+ BU('The girl who sings is my sister.','الشخص ← who'),
+ BU('A beach is a place where we swim.','المكان ← where'),
+ BU('This is the book that I like.','الشيء ← that'),
+ BU('I remember the day when we met.','الوقت ← when')
+];
+var PC=[
+ MC('I ___ playing in the garden when it started to rain.','was',['were'],'مع I و he و she نستخدم was.'),
+ MC('They ___ watching TV at eight o\'clock last night.','were',['was'],'مع you و we و they نستخدم were.'),
+ MC('She ___ cooking dinner when the phone rang.','was',['were'],'مع she نستخدم was.'),
+ MC('We ___ walking home when we saw a rainbow.','were',['was'],'مع we نستخدم were.'),
+ MC('He ___ sleeping when I got home.','was',['were'],'مع he نستخدم was.'),
+ MC('You ___ studying while your brother was playing.','were',['was'],'مع you نستخدم were.'),
+ MC('I ___ playing outside because it was raining.',"wasn't",["weren't"],"النفي مع I: wasn't."),
+ MC("They ___ listening to the teacher, so she was angry.","weren't",["wasn't"],"النفي مع they: weren't."),
+ MC('What ___ you doing when it started to rain?','were',['was'],'مع you نستخدم were.'),
+ MC('What ___ he doing at five o\'clock?','was',['were'],'مع he نستخدم was.'),
+ MC('Sara ___ reading a book when the lights went out.','was',['were'],'مع Sara (she) نستخدم was.'),
+ MC('She was ___ when I called.','cooking',['cook','cooked'],'الماضي المستمر = was / were + فعل بإضافة ing.'),
+ MC('The kids were ___ in the pool.','swimming',['swam','swim'],'نضاعف الحرف الأخير: swim ← swimming.'),
+ MC('I was ___ a movie when you called.','watching',['watch','watched'],'was + watching.'),
+ MC('My brother ___ sleeping when I got home.','was',['were'],'My brother = he، لذلك was.'),
+ MC('The girls ___ dancing when the music stopped.','were',['was'],'The girls = they، لذلك were.'),
+ MC('He was riding his bike ___ it started to rain.','when',['who'],'when تربط حدثين في الماضي.'),
+ MC('Which sentence is correct?','He was riding his bike.',['He were riding his bike.'],'مع he نستخدم was.'),
+ MC('Which sentence is correct?','We were eating lunch.',['We was eating lunch.'],'مع we نستخدم were.'),
+ MC('Which sentence is correct?',"She wasn't sleeping at ten.",["She weren't sleeping at ten."],"النفي مع she: wasn't."),
+ TY('My sister ___ doing her homework when I came in.',['was'],'مع my sister (she) نستخدم was.','was / were'),
+ TY('The children ___ playing football when it started to rain.',['were'],'The children = they، لذلك were.','was / were'),
+ TY('I was ___ (read) a story when you called.',['reading'],'read ← reading.','أضيفي ing'),
+ TY('They were ___ (run) in the park.',['running'],'نضاعف الحرف الأخير: run ← running.','أضيفي ing'),
+ TY('He was ___ (swim) when the storm began.',['swimming'],'نضاعف الحرف الأخير: swim ← swimming.','أضيفي ing'),
+ BU('I was playing in the garden when it started to rain.','was + playing'),
+ BU('What were you doing when it started to rain?','What + were + you + doing'),
+ BU("They weren't playing football.","النفي: weren't + playing"),
+ BU('She was reading a book when I called.','was + reading')
+];
+var MIX=[
+ MC('The man who ___ driving the bus was tired.','was',['were'],'The man = he، لذلك was.'),
+ MC('I was walking in the park ___ it started to rain.','when',['where'],'when للوقت.'),
+ MC('Where were you ___ it started to rain?','when',['who'],'when للوقت.'),
+ MC('The girl ___ was singing is my sister.','who',['where'],'who للأشخاص.'),
+ MC('The park ___ we were playing is near my house.','where',['who'],'where للأماكن.'),
+ MC('The book ___ I was reading was interesting.','that',['who'],'that للأشياء.'),
+ MC('They were playing in the yard ___ the ball hit the window.','when',['where'],'when تربط حدثين.'),
+ MC('He is the teacher ___ was standing at the door.','who',['which'],'who للأشخاص.')
+];
+var LES=[
+ {id:'rel',t:'Relative pronouns',ar:'الأسماء الموصولة',ex:'who · where · that · when',q:REL,pc:false},
+ {id:'pc',t:'Past continuous',ar:'الماضي المستمر',ex:'was / were + ing',q:PC,pc:true}
+];
+var STORE='alreem6-english';
+function rs(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){return {};}}
+function saveBest(k,v){try{var d=rs();if(!(d[k]>=v)){d[k]=v;localStorage.setItem(STORE,JSON.stringify(d));}}catch(e){}}
+function getPts(){return rs().pts||0;}
+function addPts(n){try{var d=rs();d.pts=(d.pts||0)+n;localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}
+var RANKS=[[0,'مبتدئة'],[100,'نبيهة'],[300,'خبيرة'],[600,'بطلة القواعد']];
+function starsFor(p){return p>=90?3:p>=70?2:p>=50?1:0;}
+function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+var app=document.getElementById('app'),S={view:'home'};
+function en(h){return '<span dir="ltr" lang="en">'+h+'</span>';}
+function blank(s){return s.replace('___','<span class="gap">_____</span>');}
+function renderHome(){
+  var p=getPts(),r=0;RANKS.forEach(function(x,i){if(p>=x[0])r=i;});var nx=RANKS[r+1],w=nx?(p-RANKS[r][0])/(nx[0]-RANKS[r][0])*100:100;
+  var st=rs();
+  var h='<header><div class="eyebrow">الصف السادس · Unit 3</div><h1>تدريب قواعد اللغة الإنجليزية</h1><p class="lead">اقرئي القاعدة، ثم تدربي بثلاث طرق: اختيار، وكتابة، وترتيب الجملة.</p></header>'+
+  '<div class="hi"><div class="row1"><span>أهلًا <span class="name">'+NAME+'</span></span><span class="rank">الرتبة: '+RANKS[r][1]+'</span></div><div class="xp"><i style="width:'+w+'%"></i></div><div class="hint">النقاط: '+ar(p)+' · '+(nx?'باقي '+ar(nx[0]-p)+' نقطة لرتبة «'+nx[1]+'»':'وصلتِ إلى أعلى رتبة')+'</div></div>'+
+  '<section class="sec"><div class="sechead"><div><h2>القواعد</h2><p>اضغطي على الدرس لرؤية القاعدة ثم ابدئي</p></div><button class="btn" data-act="test">Grammar Test · '+ar(10)+' أسئلة</button></div><div class="cards">'+
+  LES.map(function(l){var b=st[l.id];return '<button class="card" data-act="learn" data-id="'+l.id+'"><span class="ex" dir="ltr">'+l.ex+'</span><span class="ct">'+en(l.t)+' · '+l.ar+'</span>'+(b===undefined?'<span class="stars none">لم تبدئي بعد</span>':'<span class="stars">'+starStr(starsFor(b))+'</span>')+'</button>';}).join('')+
+  '</div></section><p class="foot">أفضل نتيجة لكل درس تُحفظ في هذا المتصفح.</p>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function ruleCard(l){
+  if(!l.pc) return '<div class="tbl" dir="ltr" lang="en"><table><tr><td>He\'s the doctor</td><td class="r">who</td><td>Julia saw in the hospital.</td></tr><tr><td>A stadium is a place</td><td class="r">where</td><td>you can watch sports matches.</td></tr><tr><td>What\'s the book</td><td class="r">that / which</td><td>you want to read?</td></tr><tr><td>I remember the time</td><td class="r">when</td><td>you went to hospital.</td></tr></table></div>'+
+   '<div class="pc"><b>who</b> ← للأشخاص</div><div class="pc"><b>where</b> ← للأماكن</div><div class="pc"><b>that / which</b> ← للأشياء</div><div class="pc"><b>when</b> ← للوقت</div>';
+  return '<div class="tbl" dir="ltr" lang="en"><table><tr><td>I / He / She</td><td class="g">was / wasn\'t</td><td rowspan="2">playing in the garden when it started to rain.</td></tr><tr><td>You / We / They</td><td class="g">were / weren\'t</td></tr><tr><td colspan="3">What <span class="g">was</span> I/he/she <span class="r">doing</span> when it started to rain?<br>What <span class="g">were</span> you/we/they <span class="r">doing</span> when it started to rain?</td></tr></table></div>'+
+   '<div class="pc"><b>was / were + فعل ing</b> ← حدث كان مستمرًا في الماضي</div><div class="pc">مع <b>I / he / she</b> نستخدم <b>was</b></div><div class="pc">مع <b>you / we / they</b> نستخدم <b>were</b></div><div class="pc">النفي: <b>wasn\'t</b> و <b>weren\'t</b></div><div class="pc">نستخدم <b>when</b> للحدث الذي قطع الأول: <span dir="ltr" lang="en">was playing when it started to rain</span></div>';
+}
+function learnView(id){
+  var l=LES.filter(function(x){return x.id===id;})[0];S={view:'learn'};
+  app.innerHTML='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+en(l.t)+'</strong><span>'+l.ar+'</span></div></div><section class="learn"><h2>القاعدة</h2>'+ruleCard(l)+'<div class="actions"><button class="btn" data-act="start" data-id="'+id+'">ابدئي التدريب · '+ar(10)+' أسئلة</button></div></section>';
+  window.scrollTo(0,0);
+}
+function plan(items){return shuffle(items).slice(0,10);}
+function begin(o){S=Object.assign({view:'quiz',i:0,score:0,log:[],streak:0,pts:0,answered:false},o);nextQ();}
+function startLesson(id){var l=LES.filter(function(x){return x.id===id;})[0];begin({title:l.t,plan:plan(l.q),saveKey:id,again:{t:'l',id:id}});}
+function startTest(){
+  var mcs=REL.concat(PC,MIX).filter(function(q){return q.k==='m'&&q.s.indexOf('___')>=0;});
+  begin({title:'Grammar Test',plan:shuffle(mcs).slice(0,10),saveKey:'test',again:{t:'t'}});
+}
+function nextQ(){S.q=S.plan[S.i];S.answered=false;S.view='quiz';S.picked=[];
+  if(S.q.k==='m')S.opts=shuffle([S.q.c].concat(S.q.w));
+  if(S.q.k==='b')S.bank=shuffle(S.q.t.split(' '));
+  renderQuiz();}
+var OK=['أحسنتِ، '+NAME+'!','ممتازة يا بطلة!','رائع! استمري','إجابة صحيحة، أنتِ نجمة!','يا سلام!'];
+var NO=['قريبة جدًا! الخطأ يعلّمنا.','لا بأس، ركّزي في السؤال القادم.','محاولة شجاعة! نتعلم من الإجابة الصحيحة.'];
+function chips(){var c=document.getElementById('chips');if(c)c.innerHTML='<span class="chip2">النقاط: '+ar(getPts())+'</span>'+(S.streak>=2?'<span class="chip2 hot">سلسلة '+ar(S.streak)+' متتالية</span>':'');}
+function drawBuild(){
+  var q=S.q,box=document.getElementById('bld');if(!box)return;
+  box.innerHTML='<div class="slots" dir="ltr" lang="en">'+(S.picked.length?S.picked.map(function(i){return '<span class="tok on">'+S.bank[i]+'</span>';}).join(''):'<span class="hint">اضغطي على الكلمات بالترتيب</span>')+'</div>'+
+  '<div class="words" dir="ltr" lang="en">'+S.bank.map(function(w,i){return '<button class="word" data-act="tok" data-i="'+i+'"'+(S.picked.indexOf(i)>=0||S.answered?' disabled':'')+'>'+w+'</button>';}).join('')+'</div>'+
+  (S.answered?'':'<div class="actions"><button class="minibtn" data-act="undo">تراجع</button> <button class="btn" data-act="chk">تحقق</button></div>');
+}
+function renderQuiz(){
+  var q=S.q,n=S.plan.length;
+  var h='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+en(S.title)+'</strong><span>السؤال '+ar(S.i+1)+' من '+ar(n)+'</span></div></div><div class="bar"><i id="pbar" style="width:'+(S.i/n*100)+'%"></i></div><div class="chips" id="chips"></div><section class="qcard">';
+  if(q.k==='m'){
+    h+='<div class="prompt">Choose the correct answer</div><div class="stmt" dir="ltr" lang="en">'+blank(q.s)+'</div><div class="options" dir="ltr" lang="en">'+S.opts.map(function(o,i){return '<button class="opt" data-act="opt" data-i="'+i+'">'+o+'</button>';}).join('')+'</div>';
+  }else if(q.k==='y'){
+    h+='<div class="prompt">Type the missing word</div><div class="stmt" dir="ltr" lang="en">'+blank(q.s)+'</div><div class="hint" dir="ltr" lang="en">'+q.hint+'</div><div class="actions"><input class="blank" id="ans" dir="ltr" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer"><button class="btn" data-act="chk">تحقق</button></div><div class="msg" id="msg"></div>';
+  }else{
+    h+='<div class="prompt">Put the words in order</div><div id="bld"></div>';
+  }
+  h+='<div id="fb" aria-live="polite"></div></section>';
+  app.innerHTML=h;chips();if(q.k==='b')drawBuild();
+  var a=document.getElementById('ans');if(a)a.focus({preventScroll:true});
+}
+function reduced(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function pop(t){if(reduced())return;var d=document.createElement('div');d.className='pop';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},950);}
+function confetti(){if(reduced())return;var cols=['#F2C040','#43CBC3','#FF7A7A','#B98AF0','#9BE58B'];for(var i=0;i<46;i++){var d=document.createElement('i');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cols);d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);(function(x){setTimeout(function(){x.remove();},4200);})(d);}}
+function record(ok,correct){
+  if(S.answered)return;S.answered=true;S.log.push(ok);var gain=0;
+  if(ok){S.score++;S.streak++;gain=10+(S.streak>=3?5:0);S.pts+=gain;addPts(gain);pop('+'+ar(gain));}else S.streak=0;
+  var pb=document.getElementById('pbar');if(pb)pb.style.width=((S.i+1)/S.plan.length*100)+'%';chips();
+  var q=S.q,last=S.i>=S.plan.length-1,h;
+  if(ok)h='<div class="fb ok">'+(S.streak>=3?'سلسلة '+ar(S.streak)+' متتالية! أنتِ مشتعلة يا '+NAME:pick(OK))+'<span class="hint2">+'+ar(gain)+' نقطة</span>'+(q.why?'<div class="why">'+q.why+'</div>':'')+'</div>';
+  else h='<div class="fb no">'+pick(NO)+'<div class="why">Correct answer: '+en(correct)+'</div>'+(q.why?'<div class="why">'+q.why+'</div>':'')+'</div>';
+  h+='<div class="actions"><button class="btn" data-act="next" id="nb">'+(last?'عرض النتيجة':'السؤال التالي')+'</button></div>';
+  document.getElementById('fb').innerHTML=h;var nb=document.getElementById('nb');if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest'});}
+}
+function norm(s){return String(s).toLowerCase().replace(/[‘’ʼ`]/g,"'").replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();}
+function endQuiz(){var pct=Math.round(S.score/S.plan.length*100);saveBest(S.saveKey,pct);S.pct=pct;S.view='result';
+  var stars=starsFor(pct),msg=pct>=90?'ممتاز يا '+NAME+'! مستوى رائع.':pct>=70?'جيد جدًا يا '+NAME+'. قليل من التدريب وتصبح النتيجة ممتازة.':pct>=50?'بداية جيدة يا '+NAME+'. التكرار يصنع الفرق.':'لا بأس يا '+NAME+'. التدريب المستمر يصنع الفرق.';
+  app.innerHTML='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+en(S.title)+'</strong><span>النتيجة</span></div></div><section class="res"><div class="score">'+ar(S.score)+' من '+ar(S.plan.length)+'</div><div class="bigstars" aria-hidden="true">'+starStr(stars)+'</div><div class="verdict">'+msg+'</div><div class="hint">نقاط هذه الجولة: +'+ar(S.pts)+' · المجموع: '+ar(getPts())+'</div><div class="centeracts"><button class="btn" data-act="again">إعادة التدريب</button><button class="btn ghost" data-act="home">الرئيسية</button></div></section>';
+  window.scrollTo(0,0);if(pct>=90)confetti();}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var a=b.getAttribute('data-act'),q=S.q;
+  if(a==='home'){S={view:'home'};renderHome();}
+  else if(a==='learn')learnView(b.getAttribute('data-id'));
+  else if(a==='start')startLesson(b.getAttribute('data-id'));
+  else if(a==='test')startTest();
+  else if(a==='again'){if(S.again.t==='l')startLesson(S.again.id);else startTest();}
+  else if(a==='next'){if(S.i>=S.plan.length-1)endQuiz();else{S.i++;nextQ();}}
+  else if(a==='opt'&&!S.answered){var ok=S.opts[+b.getAttribute('data-i')]===q.c;app.querySelectorAll('.opt').forEach(function(x,i){x.disabled=true;if(S.opts[i]===q.c)x.classList.add('correct');});if(!ok)b.classList.add('wrong');record(ok,q.c);}
+  else if(a==='tok'&&!S.answered){S.picked.push(+b.getAttribute('data-i'));drawBuild();}
+  else if(a==='undo'&&!S.answered){S.picked.pop();drawBuild();}
+  else if(a==='chk'&&!S.answered){
+    if(q.k==='y'){var inp=document.getElementById('ans'),v=norm(inp.value);if(!v){document.getElementById('msg').textContent='اكتبي الإجابة أولًا.';inp.focus();return;}
+      var ok2=q.a.some(function(x){return norm(x)===v;});inp.disabled=true;inp.classList.add(ok2?'ok':'no');record(ok2,q.a.join(' / '));}
+    else{if(S.picked.length<S.bank.length){return;}var got=S.picked.map(function(i){return S.bank[i];}).join(' ');var ok3=norm(got)===norm(q.t);S.answered=false;record(ok3,q.t);drawBuild();}
+  }
+});
+app.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();var c=app.querySelector('[data-act=chk]');if(c)c.click();}});
+renderHome();
+})();
+
+</script></body></html>
