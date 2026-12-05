@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تدريب اللغة العربية - الريم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--ink:#2B2238;--muted:#6B6079;--card:#fff;--line:#E4D8C8;--accent:#7A3FB8;--accent-ink:#fff;--soft:#EFE3FA;--gold:#C98A00;--good:#0F6B40;--goodbg:#DDF4E6;--bad:#B02E2E;--badbg:#FBE4E4;--teal:#0B7F7A;
+--disp:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;--body:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171222;--ink:#F1EAFB;--muted:#B3A7C7;--card:#241B36;--line:#3A2E55;--accent:#B98AF0;--accent-ink:#1A0E2B;--soft:#35264F;--gold:#F2C040;--good:#7BE0A8;--goodbg:#12382A;--bad:#FF9C9C;--badbg:#40191D;--teal:#43CBC3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171222;--ink:#F1EAFB;--muted:#B3A7C7;--card:#241B36;--line:#3A2E55;--accent:#B98AF0;--accent-ink:#1A0E2B;--soft:#35264F;--gold:#F2C040;--good:#7BE0A8;--goodbg:#12382A;--bad:#FF9C9C;--badbg:#40191D;--teal:#43CBC3;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,7vw,3rem);line-height:1.2;margin:4px 0 4px}
+.eyebrow{color:var(--accent);font-weight:700}
+.lead{color:var(--muted);margin:0}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:11px 20px;font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(2px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.hi{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:8px}
+.row1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.name{font-family:var(--disp);font-size:1.6rem;font-weight:800}
+.rank{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 14px;font-weight:700;font-size:.95rem}
+.xp{height:12px;background:var(--line);border-radius:999px;overflow:hidden}.xp>i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.hint{color:var(--muted);font-size:.92rem}
+.sec{margin-top:30px}.sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
+.sechead h2{font-family:var(--disp);font-size:1.5rem;margin:0}.sechead p{margin:0;color:var(--muted);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;text-align:start;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 0 var(--line);min-width:0}
+.card:hover{border-color:var(--accent)}
+.ex{display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--soft);border-radius:12px;padding:8px;font-family:var(--disp);font-weight:700;font-size:1.25rem;text-align:center;line-height:1.4}
+.ct{font-weight:700;line-height:1.35}.stars{color:var(--gold);letter-spacing:.1em;margin-top:auto}.stars.none{color:var(--muted);letter-spacing:0;font-size:.9rem}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:700}
+.qmeta{text-align:end;line-height:1.3}.qmeta strong{display:block;font-family:var(--disp);font-size:1.1rem}.qmeta span{color:var(--muted);font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}.bar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:2em}
+.chip2{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:0 12px;font-weight:700;font-size:.95rem}.chip2.hot{border-color:var(--gold);color:var(--gold)}
+.qcard,.learn{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 16px}
+.learn h2{font-family:var(--disp);margin:0 0 8px}
+.learn .pc{background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0}
+.prompt{font-size:1.25rem;font-weight:700;line-height:1.6;margin-bottom:14px}
+.stmt{font-family:var(--disp);font-weight:700;font-size:1.6rem;text-align:center;line-height:1.7;margin:6px 0 14px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 10px;cursor:pointer;font-weight:700;font-size:1.2rem;box-shadow:0 3px 0 var(--line);min-width:0;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}.opt:disabled{cursor:default}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+.word{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-family:var(--disp);font-size:1.5rem;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.word:hover:not(:disabled){border-color:var(--accent)}.word.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}.word.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700}.fb.ok{background:var(--goodbg);color:var(--good)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb .why{font-weight:500;margin-top:4px;color:var(--ink)}.hint2{font-weight:500;margin-inline-start:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 16px;text-align:center}
+.score{font-family:var(--disp);font-weight:800;font-size:3rem;line-height:1.2}.bigstars{color:var(--gold);font-size:2.4rem;letter-spacing:.15em}.verdict{font-weight:700;margin:6px 0 16px}
+.rows{text-align:start;margin:16px 0;display:grid;gap:8px}.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.chip{font-weight:700;font-size:.9rem;border-radius:999px;padding:2px 10px}.chip.g{background:var(--goodbg);color:var(--good)}.chip.w{background:var(--badbg);color:var(--bad)}
+.minibtn{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 10px;cursor:pointer;font-weight:700;font-size:.9rem}
+.centeracts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font-family:var(--disp);font-weight:800;font-size:2.6rem;color:var(--gold);pointer-events:none;animation:rise .9s ease-out forwards;z-index:50}
+@keyframes rise{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-80px)}}
+.conf{position:fixed;top:-16px;width:10px;height:14px;pointer-events:none;z-index:60;animation:fall linear forwards}@keyframes fall{to{transform:translateY(108vh) rotate(540deg)}}
+.foot{margin-top:36px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app" class="wrap"></div>
+<script>
+(function(){
+'use strict';
+var NAME='الريم';
+var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/\d/g,function(d){return AR[+d];});};
+var rnd=function(a,b){return Math.floor(Math.random()*(b-a+1))+a;},pick=function(a){return a[rnd(0,a.length-1)];};
+var shuffle=function(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=rnd(0,i),t=x[i];x[i]=x[j];x[j]=t;}return x;};
+function M(q,c,w,why){return {k:'m',q:q,c:c,w:w,why:why||''};}
+function T(s,b,why){return {k:'t',s:s,b:b,why:why||''};}
+function W(q,s,i,why){return {k:'w',q:q,s:s,i:i,why:why||''};}
+
+var L=[
+{id:'mud',grp:1,t:'المضاف إليه',ex:'كتابُ <u>الطالبِ</u>',
+ tips:['المضاف إليه: اسم مجرور يأتي بعد اسم قبله، ويُسمّى الاسم الذي قبله «المضاف».','مثال: «بابُ المدرسةِ». «بابُ» مضاف، و«المدرسةِ» مضاف إليه.','علامة جر المضاف إليه الكسرة في الغالب.','المضاف لا تدخل عليه «ال» ولا يُنوَّن.'],
+ q:[
+ W('اضغطي على المضاف إليه:','فتحَ الطالبُ بابَ الفصلِ',3,'«بابَ» مضاف، و«الفصلِ» مضاف إليه مجرور بالكسرة.'),
+ W('اضغطي على المضاف إليه:','قرأتُ قصةَ الأميرِ الصغيرِ',2,'«قصةَ» مضاف، و«الأميرِ» مضاف إليه. «الصغيرِ» صفة.'),
+ W('اضغطي على المضاف إليه:','ذهبَ أحمدُ إلى مدرسةِ القريةِ',4,'«مدرسةِ» مضاف، و«القريةِ» مضاف إليه.'),
+ W('اضغطي على المضاف إليه:','يحمي رجالُ الأمنِ الوطنَ',2,'«رجالُ» مضاف، و«الأمنِ» مضاف إليه مجرور.'),
+ M('ما علامة جر المضاف إليه في الغالب؟','الكسرة',['الضمة','الفتحة','السكون'],'المضاف إليه مجرور، وعلامة الجر الأصلية الكسرة.'),
+ M('في «سافرَ والدُ سعيدٍ»، ما المضاف؟','والدُ',['سعيدٍ','سافرَ','لا يوجد مضاف'],'«والدُ» هو المضاف، و«سعيدٍ» هو المضاف إليه.'),
+ M('أي العبارات فيها مضاف ومضاف إليه؟','كتابُ العلمِ',['كتابٌ مفيدٌ','الكتابُ الجديدُ','قرأَ الكتابَ'],'«كتابُ» مضاف و«العلمِ» مضاف إليه.'),
+ M('أكملي بمضاف إليه مناسب: وضعتُ الكتابَ على طاولةِ ...','المعلمةِ',['المعلمةُ','المعلمةَ','معلمةٌ'],'المضاف إليه يكون مجرورًا بالكسرة.'),
+ M('ما إعراب «المدرسةِ» في: يلعبُ الأطفالُ في ساحةِ المدرسةِ؟','مضاف إليه مجرور',['فاعل مرفوع','مفعول به منصوب','خبر مرفوع'],'جاءت بعد «ساحةِ» وهي مجرورة بالكسرة.'),
+ M('في «مفتاحُ السيارةِ»، ما المضاف إليه؟','السيارةِ',['مفتاحُ','مفتاحُ السيارةِ','لا يوجد'],'الكلمة الثانية المجرورة هي المضاف إليه.'),
+ T('المضاف إليه يكون مرفوعًا دائمًا.',false,'المضاف إليه مجرور دائمًا.'),
+ T('في «حديقةُ البيتِ»، كلمة «البيتِ» مضاف إليه.',true,'«حديقةُ» مضاف و«البيتِ» مضاف إليه.'),
+ T('المضاف يُنوَّن وتدخل عليه «ال».',false,'المضاف لا يُنوَّن ولا تدخل عليه «ال».')
+ ]},
+{id:'hadhf',grp:1,t:'علامة الحذف',ex:'( ... )',
+ tips:['علامة الحذف: ثلاث نقاط متتابعة (...).','نضعها مكان كلام محذوف من النص الذي ننقله.','ونضعها أيضًا في آخر الكلام للدلالة على أن هناك أشياء أخرى لم تُذكر.'],
+ q:[
+ T('علامة الحذف ثلاث نقاط متتابعة (...).',true,'هذا شكلها.'),
+ T('علامة الحذف نقطة واحدة.',false,'هي ثلاث نقاط.'),
+ T('نضع علامة الحذف مكان الكلام المحذوف.',true,'هذا هو استعمالها.'),
+ T('نضع علامة الحذف في آخر جملة السؤال.',false,'في آخر السؤال نضع علامة الاستفهام (؟).'),
+ M('ما العلامة التي تدل على حذف جزء من الكلام؟','علامة الحذف (...)',['علامة الاستفهام (؟)','الفاصلة (،)','النقطة (.)'],''),
+ M('متى نستخدم علامة الحذف؟','عندما نحذف جزءًا من النص الذي ننقله',['عندما ينتهي المعنى تمامًا','عندما نسأل سؤالًا','عندما نفصل بين الأعداد'],''),
+ M('«تعلمنا أن الحيوانات مثل الأسد والنمر والفهد ...» ماذا تدل النقاط في آخر الجملة؟','أن هناك أمثلة أخرى لم تُذكر',['انتهاء الجملة وتمام المعنى','طرح سؤال','التعجب'],'النقاط الثلاث تدل على أن الكلام يُكمَل.'),
+ M('نص كامل: «تقعُ سلطنةُ عُمانَ في جنوبِ غربِ آسيا وتطلُّ على بحرِ العربِ». أردنا حذف «وتطلُّ على بحرِ العربِ». كيف نكتب؟','تقعُ سلطنةُ عُمانَ في جنوبِ غربِ آسيا ...',['تقعُ سلطنةُ عُمانَ في جنوبِ غربِ آسيا ؟','تقعُ سلطنةُ عُمانَ في جنوبِ غربِ آسيا !','تقعُ سلطنةُ عُمانَ في جنوبِ غربِ آسيا ،'],'نضع علامة الحذف مكان الجزء المحذوف.'),
+ M('أي جملة تحتاج علامة الحذف في آخرها لتدل أن الكلام لم ينتهِ؟','أحبُّ الفواكه: التفاحَ والعنبَ والمانجو',['ما أجملَ السماءَ','هل ذهبتَ إلى المدرسةِ','أنا طالبةٌ مجتهدةٌ'],'بعد ذكر أمثلة نضع (...) للدلالة على وجود أمثلة أخرى.'),
+ M('ما شكل علامة الحذف؟','ثلاث نقاط متتابعة',['نقطتان فوق بعضهما','نقطة وفاصلة','خط أفقي'],''),
+ M('نكتب «وهكذا» ... ماذا نضع بدلها عندما لا نريد ذكر بقية القائمة؟','علامة الحذف (...)',['علامة التعجب (!)','القوسين ( )','علامة الاستفهام (؟)'],'')
+ ]},
+{id:'qaws',grp:1,t:'القوسان الهلاليان',ex:'( &nbsp; )',
+ tips:['القوسان الهلاليان ( ) نضع بينهما كلمة أو عبارة توضيحية أو تفسيرية.','ونضع بينهما الأرقام والتواريخ لتوضيحها.','مثال: «احتفلت عُمان بالعيد الوطني (١٨ نوفمبر)».'],
+ q:[
+ M('ما اسم العلامة ( )؟','القوسان الهلاليان',['علامة الحذف','علامة التنصيص','الفاصلة المنقوطة'],''),
+ M('ما شكل القوسين الهلاليين؟','( )',['[ ]','« »','{ }'],''),
+ M('متى نستخدم القوسين الهلاليين؟','لتوضيح كلمة أو عبارة',['لنهاية الجملة','للسؤال','للفصل بين المفردات في قائمة'],''),
+ M('اختاري الجملة المكتوبة بشكل صحيح:','احتفلت عُمان بالعيد الوطني (١٨ نوفمبر)',['احتفلت عُمان بالعيد (الوطني ١٨ نوفمبر','احتفلت عُمان بالعيد الوطني ؟١٨ نوفمبر(','احتفلت عُمان ( بالعيد الوطني ١٨ ) نوفمبر'],'التاريخ وُضع بين قوسين ليوضّح.'),
+ M('أي جملة وُضع فيها القوسان لتوضيح معنى كلمة؟','الصيدلية (محل بيع الدواء) قريبة من بيتنا',['الصيدلية قريبة من بيتنا ؟','الصيدلية قريبة ... من بيتنا','الصيدلية قريبة من بيتنا ،'],''),
+ M('«اشتهر ابن الهيثم (عالم مسلم) بكتابه المناظر». ما وظيفة القوسين؟','التعريف بالاسم وتوضيحه',['التعجب','الحذف','السؤال'],''),
+ M('ما الجملة الصحيحة؟','معنى كلمة (مسرور) سعيد',['معنى كلمة ؟مسرور؟ سعيد','معنى كلمة ... مسرور ... سعيد','معنى كلمة !مسرور! سعيد'],'الكلمة المشروحة توضع بين قوسين.'),
+ T('نضع القوسين الهلاليين حول الكلمة التي نريد تفسيرها.',true,''),
+ T('القوسان الهلاليان يُستخدمان للتعبير عن الحذف.',false,'الحذف علامته (...).'),
+ T('الأرقام والتواريخ قد توضع بين قوسين هلاليين لتوضيحها.',true,'')
+ ]},
+{id:'khabar',grp:1,t:'أنواع الخبر',ex:'مفرد · جملة · شبه جملة',
+ tips:['الخبر: ما تُتِمُّ به الجملة الاسمية معنى المبتدأ.','١ خبر مفرد: كلمة واحدة، مثل «السماءُ صافيةٌ».','٢ خبر جملة: اسمية أو فعلية، مثل «الطالبُ يكتبُ».','٣ خبر شبه جملة: جار ومجرور أو ظرف، مثل «الكتابُ على الطاولةِ».'],
+ q:[
+ M('«السماءُ صافيةٌ»: ما نوع الخبر؟','مفرد',['جملة فعلية','جملة اسمية','شبه جملة'],'«صافيةٌ» كلمة واحدة.'),
+ M('«الطالبُ يكتبُ الدرسَ»: ما نوع الخبر؟','جملة فعلية',['مفرد','جملة اسمية','شبه جملة'],'«يكتبُ الدرسَ» جملة بدأت بفعل.'),
+ M('«الكتابُ على الطاولةِ»: ما نوع الخبر؟','شبه جملة (جار ومجرور)',['مفرد','جملة فعلية','جملة اسمية'],''),
+ M('«الحديقةُ أمامَ البيتِ»: ما نوع الخبر؟','شبه جملة (ظرف)',['مفرد','جملة فعلية','جملة اسمية'],'«أمامَ» ظرف مكان.'),
+ M('«أخي وجهُه مبتسمٌ»: ما نوع الخبر؟','جملة اسمية',['مفرد','جملة فعلية','شبه جملة'],'الخبر «وجهُه مبتسمٌ» جملة بدأت باسم.'),
+ M('«العلمُ نورٌ»: ما نوع الخبر؟','مفرد',['جملة فعلية','جملة اسمية','شبه جملة'],''),
+ M('«الأطفالُ يلعبونَ في الحديقةِ»: ما نوع الخبر؟','جملة فعلية',['مفرد','جملة اسمية','شبه جملة'],''),
+ M('«المعلمةُ في الفصلِ»: ما نوع الخبر؟','شبه جملة',['مفرد','جملة فعلية','جملة اسمية'],''),
+ M('«الطيورُ تغرّدُ»: ما خبر المبتدأ؟','تغرّدُ (جملة فعلية)',['الطيورُ (مفرد)','تغرّدُ (مفرد)','لا يوجد خبر'],''),
+ M('كم نوعًا للخبر؟','ثلاثة',['اثنان','أربعة','خمسة'],'مفرد وجملة وشبه جملة.'),
+ W('اضغطي على الخبر:','الحديقةُ الواسعةُ مليئةٌ بالأزهارِ',2,'المبتدأ «الحديقةُ» والخبر «مليئةٌ».'),
+ M('نوع الخبر في «العلماءُ أعمالُهم خالدةٌ»:','جملة اسمية',['مفرد','شبه جملة','جملة فعلية'],'الخبر «أعمالُهم خالدةٌ» جملة بدأت باسم.'),
+ M('نوع الخبر في «الخصمانِ حاضرانِ أمامَ الخليفةِ»:','مفرد (حاضرانِ)',['جملة اسمية','جملة فعلية','شبه جملة'],'«حاضرانِ» خبر مفرد، و«أمامَ الخليفةِ» متعلقان به.'),
+ M('الخبر المفرد هو ما ليس ...','جملة ولا شبه جملة',['فعلًا ولا حرفًا','مبتدأ ولا فاعلًا','مرفوعًا ولا منصوبًا'],'قد يدل على المفرد أو المثنى أو الجمع.'),
+ M('أي الأفعال التالية من أخوات «كان»؟','صارَ',['ذهبَ','كتبَ','جلسَ'],'كان وصار وليس أفعال ناسخة ترفع المبتدأ وتنصب الخبر.'),
+ M('«كانَ الطقسُ جميلًا»: ما خبر كان؟','جميلًا',['الطقسُ','كانَ','لا يوجد'],'خبر كان يكون منصوبًا.'),
+ M('ما علامة نصب خبر «كان» المفرد؟','الفتحة',['الضمة','الكسرة','السكون'],''),
+ T('الخبر قد يكون جملة فعلية.',true,''),
+ T('الجار والمجرور من أنواع الخبر شبه الجملة.',true,'')
+ ]},
+{id:'lazim',grp:1,t:'الفعل اللازم والمتعدي',ex:'جلسَ · كتبَ',
+ tips:['الفعل المتعدي: يحتاج مفعولًا به ينصبه، مثل «كتبَ الدرسَ».','الفعل اللازم: يكتفي بفاعله ولا ينصب مفعولًا به، مثل «جلسَ الطالبُ».','للاختبار: اسألي بعد الفعل «ماذا؟». إن وجدتِ جوابًا فالفعل متعدٍ.'],
+ q:[
+ M('«جلسَ الطالبُ»: الفعل «جلسَ»','لازم',['متعدٍ','ناقص','أمر'],'لا يحتاج مفعولًا به.'),
+ M('«كتبَ الطالبُ الدرسَ»: الفعل «كتبَ»','متعدٍ',['لازم','ناقص','جامد'],'ماذا كتب؟ الدرسَ.'),
+ M('«حضرَ المعلمُ»: الفعل «حضرَ»','لازم',['متعدٍ','ناقص','أمر'],''),
+ M('«قرأ سالمٌ الكتابَ»: الفعل «قرأ»','متعدٍ',['لازم','ناقص','جامد'],'ماذا قرأ؟ الكتابَ.'),
+ M('أي الجمل فعلها لازم؟','نامَ الطفلُ',['رسمَ الطفلُ لوحةً','كتبَ الطفلُ رسالةً','فتحَ الطفلُ البابَ'],''),
+ M('أي الجمل فعلها متعدٍ؟','شربَ الولدُ الماءَ',['جلسَ الولدُ','وقفَ الولدُ','ضحكَ الولدُ'],'ماذا شرب؟ الماءَ.'),
+ M('أكملي بمفعول به مناسب: فتحَ الولدُ ...','الشباكَ',['الشباكُ','شباكٌ','في الشباكِ'],'المفعول به منصوب.'),
+ M('«خرجَ الأولادُ من الصفِّ»: الفعل «خرجَ»','لازم',['متعدٍ','ناقص','أمر'],'«من الصفِّ» جار ومجرور وليس مفعولًا به.'),
+ M('«رسمَتِ البنتُ زهرةً»: الفعل «رسمَتِ»','متعدٍ',['لازم','ناقص','جامد'],''),
+ M('ما السؤال الذي يساعدنا على معرفة الفعل المتعدي؟','ماذا؟',['متى؟','كيف؟','كم؟'],'إن كان له جواب فالفعل متعدٍ.'),
+ T('الفعل المتعدي ينصب مفعولًا به.',true,''),
+ T('«ذهبَ الطالبُ إلى المدرسةِ»: الفعل «ذهبَ» متعدٍ.',false,'«ذهبَ» لازم، و«إلى المدرسةِ» جار ومجرور.'),
+ T('«سافرَ أبي»: الفعل «سافرَ» لازم.',true,''),
+ T('«أكلَ الطفلُ التفاحةَ»: الفعل «أكلَ» لازم.',false,'«أكلَ» متعدٍ، وقد نصب «التفاحةَ».')
+ ]},
+{id:'muthanna',grp:2,t:'المثنى',ex:'الطالبانِ · الطالبَينِ',
+ tips:['المثنى: اسم يدل على اثنين أو اثنتين، بزيادة ألف ونون أو ياء ونون.','رفعه بالألف: جاءَ الطالبانِ.','نصبه وجره بالياء: رأيتُ الطالبَينِ، سلّمتُ على الطالبَينِ.','تُحذف نونه عند الإضافة: قلما الطالبِ.'],
+ q:[
+ M('«حضرَ المعلمانِ»: علامة رفع المثنى','الألف',['الواو','الياء','الضمة'],''),
+ M('«رأيتُ الولدَيْنِ»: علامة نصب المثنى','الياء',['الألف','الواو','الفتحة'],''),
+ M('«مررتُ بالصديقَيْنِ»: علامة جر المثنى','الياء',['الألف','الواو','الكسرة'],''),
+ M('أي الكلمات مثنى؟','الطفلانِ',['الأطفالُ','طفلٌ','الطفلاتُ'],''),
+ M('ما مثنى «طالبةٌ» مرفوعًا؟','طالبتانِ',['طالباتٌ','طالبتينِ','طالبونَ'],''),
+ M('اختاري الجملة الصحيحة:','ذهبَ الطالبانِ إلى المدرسةِ',['ذهبَ الطالبَينِ إلى المدرسةِ','ذهبَ الطالبونَ إلى المدرسةِ','ذهبَ الطالباتُ إلى المدرسةِ'],'الفاعل مثنى مرفوع بالألف.'),
+ M('«اشتريتُ قلمَينِ»: لماذا جاءت «قلمَينِ» بالياء؟','لأنها مثنى منصوب',['لأنها مثنى مرفوع','لأنها جمع مذكر سالم','لأنها جمع تكسير'],''),
+ T('المثنى يدل على ثلاثة أشخاص.',false,'المثنى يدل على اثنين أو اثنتين.'),
+ T('تُحذف نون المثنى عند الإضافة، مثل «قلما الطالبِ».',true,''),
+ T('يُرفع المثنى بالياء.',false,'يُرفع بالألف.'),
+ M('المثنى: ما دلّ على ...','اثنين أو اثنتين بزيادة ألف ونون أو ياء ونون',['أكثر من اثنين بزيادة واو ونون','أكثر من اثنتين بزيادة ألف وتاء','اثنين بتغيير صورة المفرد'],'هذا تعريف المثنى كما في الكتاب.'),
+ M('«موسوعتي معارف»: لماذا حُذفت النون من «موسوعتين»؟','لأنها وقعت مضافًا',['لأنها فعل','لأنها مفرد','لأنها جمع'],'تُحذف نون المثنى إذا وقع مضافًا.'),
+ M('ما الكلمة التي تُلحق بالمثنى في الإعراب؟','اثنانِ',['ثلاثةٌ','كتبٌ','معلمونَ'],'ما دل على اثنين ولا مفرد له من لفظه يُلحق بالمثنى، مثل: اثنان واثنتان.'),
+ M('«القمران» (الشمس والقمر): ما نوعه؟','مثنى لا يُفرد',['جمع تكسير','جمع مؤنث سالم','مفرد'],'من المثنيات التي لا تُفرد ولا تُجمع: القمران والثقلان.'),
+ M('الإعراب بالحروف (الألف والياء في المثنى) يُسمّى:','الإعراب الفرعي',['الإعراب الأصلي','الإعراب التقديري','الإعراب المحلي'],''),
+ T('علامة إعراب المثنى تكون الألف رفعًا، والياء نصبًا وجرًا.',true,'')
+ ]},
+{id:'mudhakkar',grp:2,t:'جمع المذكر السالم',ex:'المعلمونَ · المعلمينَ',
+ tips:['جمع المذكر السالم: يدل على أكثر من اثنين، بزيادة واو ونون أو ياء ونون على مفرده.','رفعه بالواو: حضرَ المعلمونَ.','نصبه وجره بالياء: رأيتُ المعلمينَ، سلّمتُ على المعلمينَ.','تُحذف نونه عند الإضافة: معلمو المدرسةِ.'],
+ q:[
+ M('ما جمع «مهندس» جمع مذكر سالم مرفوعًا؟','مهندسونَ',['مهندساتٌ','مهندسانِ','مهندسينَ'],''),
+ M('«يكتبُ المجتهدونَ الواجبَ»: علامة رفع «المجتهدونَ»','الواو',['الألف','الياء','الضمة'],''),
+ M('«كرّمتُ المتفوقينَ»: علامة نصب «المتفوقينَ»','الياء',['الواو','الألف','الفتحة'],''),
+ M('«سلّمتُ على المعلمينَ»: علامة جر «المعلمينَ»','الياء',['الواو','الألف','الكسرة'],''),
+ M('أي الكلمات جمع مذكر سالم؟','مسلمونَ',['كتبٌ','طالباتٌ','رجالٌ'],''),
+ M('اختاري الجملة الصحيحة:','حضرَ المعلمونَ الاجتماعَ',['حضرَ المعلمينَ الاجتماعَ'],'الفاعل مرفوع بالواو.'),
+ M('«معلمو المدرسةِ»: لماذا حُذفت النون؟','لأن الكلمة مضافة',['لأنها مثنى','لأنها مفرد','لأنها منصوبة'],''),
+ M('«شاهدتُ اللاعبينَ»: «اللاعبينَ»','منصوب وعلامة نصبه الياء',['مرفوع وعلامة رفعه الواو','مجرور وعلامة جره الكسرة','مرفوع وعلامة رفعه الضمة'],''),
+ T('تُحذف نون جمع المذكر السالم عند الإضافة.',true,''),
+ T('جمع المذكر السالم يُنصب بالواو.',false,'يُنصب ويُجرّ بالياء.'),
+ M('جمع المذكر السالم: ما دلّ على أكثر من اثنين ...','من العقلاء أو صفاتهم، وسلم بناء مفرده',['بتغيير صورة مفرده','بزيادة ألف وتاء','بزيادة ألف ونون'],'هذا تعريفه في الكتاب.'),
+ M('«حارثو الأرضِ»: لماذا حُذفت النون من «حارثونَ»؟','لأنها وقعت مضافًا',['لأنها مثنى','لأنها منصوبة','لأنها مفرد'],''),
+ M('الإعراب بالواو والياء في جمع المذكر السالم يُسمّى:','الإعراب الفرعي',['الإعراب الأصلي','الإعراب التقديري','الإعراب المحلي'],''),
+ M('هل يحافظ المفرد على بنائه بعد الجمع في «معلمون»؟','نعم، يبقى مفرده سالمًا',['لا، يتغير بناؤه','لا، تُحذف حروفه','لا، يُضاف إليه ألف وتاء'],'لذلك سمّي جمعًا سالمًا.')
+ ]},
+{id:'muannath',grp:2,t:'جمع المؤنث السالم',ex:'الطالباتُ · الطالباتِ',
+ tips:['جمع المؤنث السالم: يدل على أكثر من اثنتين، بزيادة ألف وتاء على مفرده.','رفعه بالضمة: حضرتِ الطالباتُ.','نصبه وجره بالكسرة: رأيتُ الطالباتِ، سلّمتُ على الطالباتِ.'],
+ q:[
+ M('ما جمع «معلمة» جمع مؤنث سالمًا؟','معلماتٌ',['معلمونَ','معلمانِ','معالمُ'],''),
+ M('«حضرتِ الطالباتُ»: علامة رفع «الطالباتُ»','الضمة',['الواو','الألف','الكسرة'],''),
+ M('«شاهدتُ المعلماتِ»: علامة نصب «المعلماتِ»','الكسرة',['الفتحة','الياء','الضمة'],''),
+ M('«مررتُ بالطالباتِ»: علامة جر «الطالباتِ»','الكسرة',['الفتحة','الياء','الضمة'],''),
+ M('أي الكلمات جمع مؤنث سالم؟','مهندساتٌ',['مهندسونَ','مهندسانِ','مهندسٌ'],''),
+ M('«ساعدتِ الممرضاتُ المرضى»: «الممرضاتُ»','فاعل مرفوع بالضمة',['مفعول به منصوب','مضاف إليه مجرور','خبر منصوب'],''),
+ M('اختاري الجملة الصحيحة:','رأيتُ الطالباتِ في المكتبةِ',['رأيتُ الطالباتَ في المكتبةِ'],'جمع المؤنث السالم يُنصب بالكسرة.'),
+ T('جمع المؤنث السالم يُنصب بالفتحة.',false,'يُنصب بالكسرة.'),
+ T('«سياراتٌ» جمع مؤنث سالم.',true,''),
+ M('جمع المؤنث السالم: ما دلّ على أكثر من اثنتين ...','بإضافة ألف وتاء في آخر مفرده',['بزيادة واو ونون','بتغيير صورة مفرده','بزيادة ألف ونون'],'هذا تعريفه في الكتاب.'),
+ M('عند جمع «طالبة» جمع مؤنث سالمًا ماذا يحدث للتاء المربوطة؟','تُحذف وتُضاف الألف والتاء',['تبقى كما هي','تتحول إلى واو','تتحول إلى ياء'],'طالبة ← طالبات.'),
+ M('ما مفرد «مشروعات»؟','مشروع',['مشروعة','شروع','مشارع'],'جمع المؤنث السالم قد يكون لمفرد مذكر غير عاقل.'),
+ M('أي الكلمات التالية لا تُعدّ جمع مؤنث سالم؟','بناتٌ (مفردها بنتٌ)',['معلماتٌ','طالباتٌ','مجموعاتٌ'],'التاء في «بنت» أصلية وليست زائدة.'),
+ M('«أوقاتٌ»: لماذا لا تُعدّ جمع مؤنث سالم؟','لأن التاء أصلية في مفردها «وقتٌ»',['لأنها مفرد','لأنها مثنى','لأنها مذكر سالم'],'')
+ ]},
+{id:'taksir',grp:2,t:'جمع التكسير',ex:'كتابٌ ← كتبٌ',
+ tips:['جمع التكسير: جمع يتغير فيه شكل المفرد عند الجمع.','أمثلة: كتابٌ ← كتبٌ ، رجلٌ ← رجالٌ ، قلمٌ ← أقلامٌ.','يُرفع بالضمة، وينصب بالفتحة، ويُجر بالكسرة.'],
+ q:[
+ M('ما جمع «كتاب»؟','كتبٌ',['كتابانِ','كتاباتٌ','كتابونَ'],''),
+ M('ما جمع «قلم»؟','أقلامٌ',['قلمانِ','قلماتٌ','قلمونَ'],''),
+ M('ما جمع «رجل»؟','رجالٌ',['رجلانِ','رجلاتٌ','رجلونَ'],''),
+ M('ما جمع «بيت»؟','بيوتٌ',['بيتانِ','بيتاتٌ','بيتونَ'],''),
+ M('أي الكلمات جمع تكسير؟','أشجارٌ',['معلمونَ','طالباتٌ','ولدانِ'],''),
+ M('«جلسَ الأولادُ»: علامة رفع «الأولادُ»','الضمة',['الواو','الألف','الكسرة'],''),
+ M('«قرأتُ الكتبَ»: علامة نصب «الكتبَ»','الفتحة',['الياء','الكسرة','الضمة'],''),
+ M('«مررتُ بالبيوتِ»: علامة جر «البيوتِ»','الكسرة',['الياء','الفتحة','الضمة'],''),
+ T('جمع التكسير يبقى فيه المفرد سالمًا دون تغيير.',false,'المفرد يتغير شكله في جمع التكسير.'),
+ T('«أقلامٌ» جمع تكسير.',true,''),
+ M('جمع التكسير: ما دلّ على أكثر من اثنين أو اثنتين ...','بتغيير صورة مفرده',['بزيادة واو ونون','بزيادة ألف وتاء','بزيادة ألف ونون'],'هذا تعريفه في الكتاب.'),
+ M('«نسمعُ من الكبارِ»: ما إعراب «الكبارِ»؟','اسم مجرور وعلامة جره الكسرة',['اسم مجرور وعلامة جره الياء','اسم مرفوع وعلامة رفعه الضمة','اسم منصوب وعلامة نصبه الفتحة'],'جمع تكسير يُجر بالكسرة.'),
+ M('«الكبارُ تجربةُ المجتمعِ»: علامة رفع «الكبارُ»','الضمة',['الواو','الألف','الكسرة'],''),
+ M('«إنّ كبارَ السنِّ بركةٌ»: علامة نصب «كبارَ»','الفتحة',['الياء','الكسرة','الضمة'],'')
+ ]},
+{id:'hamza',grp:2,t:'كتابة الهمزة',ex:'سؤال · شاطئ · جزء',
+ tips:['الهمزة المتوسطة: ننظر إلى حركة الهمزة وحركة الحرف قبلها، ونختار الأقوى: الكسرة ثم الضمة ثم الفتحة ثم السكون.','كسرة ← ياء (ئ). ضمة ← واو (ؤ). فتحة ← ألف (أ). سكون ← على السطر (ء).','الهمزة المتطرفة: نكتبها حسب حركة الحرف الذي قبلها.'],
+ q:[
+ M('أين تُكتب الهمزة في «سؤال»؟','على الواو (ؤ)',['على الألف (أ)','على الياء (ئ)','على السطر (ء)'],'الضمة أقوى من الفتحة.'),
+ M('أين تُكتب الهمزة في «مسائل»؟','على الياء (ئ)',['على الألف (أ)','على الواو (ؤ)','على السطر (ء)'],'الهمزة مكسورة.'),
+ M('أين تُكتب الهمزة في «شاطئ»؟','على الياء (ئ)',['على الألف (أ)','على الواو (ؤ)','على السطر (ء)'],'ما قبلها مكسور.'),
+ M('أين تُكتب الهمزة في «قرأ»؟','على الألف (أ)',['على الياء (ئ)','على الواو (ؤ)','على السطر (ء)'],'ما قبلها مفتوح.'),
+ M('أين تُكتب الهمزة في «جزء»؟','على السطر (ء)',['على الألف (أ)','على الياء (ئ)','على الواو (ؤ)'],'ما قبلها ساكن.'),
+ M('أين تُكتب الهمزة في «ضوء»؟','على السطر (ء)',['على الألف (أ)','على الياء (ئ)','على الواو (ؤ)'],'ما قبلها ساكن.'),
+ M('أين تُكتب الهمزة في «قراءة»؟','على السطر (ء)',['على الألف (أ)','على الياء (ئ)','على الواو (ؤ)'],'جاءت بعد ألف ساكنة.'),
+ M('أين تُكتب الهمزة في «هادئ»؟','على الياء (ئ)',['على الألف (أ)','على الواو (ؤ)','على السطر (ء)'],'ما قبلها مكسور.'),
+ M('أين تُكتب الهمزة في «مبادئ»؟','على الياء (ئ)',['على الألف (أ)','على الواو (ؤ)','على السطر (ء)'],''),
+ M('أين تُكتب الهمزة في «لؤلؤ»؟','على الواو (ؤ)',['على الألف (أ)','على الياء (ئ)','على السطر (ء)'],'الضمة أقوى.'),
+ T('إذا كان ما قبل الهمزة ساكنًا وهي في آخر الكلمة تُكتب على السطر.',true,'مثل: جزء، ضوء.')
+ ]}
+];
+var GR=[[1,'دروس الاختبار','المضاف إليه · علامة الحذف · القوسان الهلاليان · أنواع الخبر · اللازم والمتعدي'],[2,'من كتاب لغتي الجميلة (الصف السادس)','المثنى والجموع وكتابة الهمزة']];
+var RANKS=[[0,'مبتدئة'],[100,'نبيهة'],[300,'خبيرة'],[600,'بطلة اللغة العربية']];
+var STORE='alreem6-arabic';
+function rs(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){return {};}}
+function saveBest(k,v){try{var d=rs();if(!(d[k]>=v)){d[k]=v;localStorage.setItem(STORE,JSON.stringify(d));}}catch(e){}}
+function getPts(){return rs().pts||0;}
+function addPts(n){try{var d=rs();d.pts=(d.pts||0)+n;localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}
+function starsFor(p){return p>=90?3:p>=70?2:p>=50?1:0;}
+function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+var app=document.getElementById('app'),S={view:'home'};
+function byId(id){return L.filter(function(x){return x.id===id;})[0];}
+function cardHtml(l){
+  var p=rs()[l.id];
+  return '<button class="card" data-act="learn" data-id="'+l.id+'"><span class="ex">'+l.ex+'</span><span class="ct">'+l.t+'</span>'+(p===undefined?'<span class="stars none">لم تبدئي بعد</span>':'<span class="stars">'+starStr(starsFor(p))+'</span>')+'</button>';
+}
+function renderHome(){
+  var p=getPts(),r=0;RANKS.forEach(function(x,i){if(p>=x[0])r=i;});var nx=RANKS[r+1];
+  var st=rs(),done=L.filter(function(l){return st[l.id]!==undefined&&starsFor(st[l.id])>=2;}).length;
+  var w=nx?(p-RANKS[r][0])/(nx[0]-RANKS[r][0])*100:100;
+  var h='<header><div class="eyebrow">الصف السادس · الفصل الدراسي الثاني</div><h1>تدريب اللغة العربية</h1><p class="lead">تدربي على الدروس، واجمعي النجوم والنقاط. في كل مرة تظهر أسئلة مختلفة.</p></header>'+
+  '<div class="hi"><div class="row1"><span>أهلًا <span class="name">'+NAME+'</span></span><span class="rank">الرتبة: '+RANKS[r][1]+'</span></div><div class="xp"><i style="width:'+w+'%"></i></div><div class="hint">النقاط: '+ar(p)+' · '+(nx?'باقي '+ar(nx[0]-p)+' نقطة لرتبة «'+nx[1]+'»':'وصلتِ إلى أعلى رتبة')+' · دروس متقنة: '+ar(done)+' من '+ar(L.length)+'</div></div>';
+  GR.forEach(function(g){
+    h+='<section class="sec"><div class="sechead"><div><h2>'+g[1]+'</h2><p>'+g[2]+'</p></div>';
+    if(g[0]===1)h+='<button class="btn" data-act="mock">اختبار تجريبي · '+ar(20)+' سؤالًا</button>';
+    h+='</div><div class="cards">'+L.filter(function(l){return l.grp===g[0];}).map(cardHtml).join('')+'</div></section>';
+  });
+  h+='<p class="foot">أفضل نتيجة لكل درس تُحفظ في هذا المتصفح.</p>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function learnView(id){
+  var l=byId(id);S={view:'learn',id:id};
+  app.innerHTML='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+l.t+'</strong><span>تذكير سريع</span></div></div>'+
+  '<section class="learn"><h2>اقرئي هذه النقاط أولًا</h2>'+l.tips.map(function(t){return '<div class="pc">'+t+'</div>';}).join('')+
+  '<div class="actions"><button class="btn" data-act="start" data-id="'+id+'">ابدئي التدريب · '+ar(Math.min(8,l.q.length))+' أسئلة</button></div></section>';
+  window.scrollTo(0,0);
+}
+function begin(o){S=Object.assign({view:'quiz',i:0,score:0,log:[],streak:0,pts:0,answered:false},o);nextQ();}
+function startLesson(id){var l=byId(id);begin({title:l.t,plan:shuffle(l.q).slice(0,8).map(function(q){return {id:id,q:q};}),saveKey:id,again:{type:'lesson',id:id}});}
+function startMock(){
+  var plan=[];L.filter(function(l){return l.grp===1;}).forEach(function(l){shuffle(l.q).slice(0,4).forEach(function(q){plan.push({id:l.id,q:q});});});
+  begin({title:'اختبار تجريبي',plan:shuffle(plan),saveKey:'mock',mock:true,again:{type:'mock'}});
+}
+function nextQ(){
+  var it=S.plan[S.i];S.cur=it;S.q=it.q;S.answered=false;S.view='quiz';
+  var q=S.q;
+  if(q.k==='m')S.opts=shuffle([q.c].concat(q.w));
+  renderQuiz();
+}
+var OK=['أحسنتِ، '+NAME+'!','ممتازة يا بطلة!','رائع! استمري','إجابة صحيحة، أنتِ نجمة!','يا سلام!'];
+var NO=['قريبة جدًا! الخطأ يعلّمنا.','لا بأس، ركّزي في السؤال القادم.','محاولة شجاعة! نتعلم من الإجابة الصحيحة.'];
+function chips(){var c=document.getElementById('chips');if(c)c.innerHTML='<span class="chip2">النقاط: '+ar(getPts())+'</span>'+(S.streak>=2?'<span class="chip2 hot">سلسلة '+ar(S.streak)+' متتالية</span>':'');}
+function renderQuiz(){
+  var q=S.q,n=S.plan.length;
+  var h='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+S.title+'</strong><span>السؤال '+ar(S.i+1)+' من '+ar(n)+'</span></div></div>'+
+  '<div class="bar"><i id="pbar" style="width:'+(S.i/n*100)+'%"></i></div><div class="chips" id="chips"></div><section class="qcard">';
+  if(q.k==='m'){
+    h+='<div class="prompt">'+q.q+'</div><div class="options">'+S.opts.map(function(o,i){return '<button class="opt" data-act="opt" data-i="'+i+'">'+o+'</button>';}).join('')+'</div>';
+  }else if(q.k==='t'){
+    h+='<div class="prompt">هل هذه الجملة صحيحة؟</div><div class="stmt">'+q.s+'</div><div class="options"><button class="opt" data-act="tf" data-v="1">صح ✓</button><button class="opt" data-act="tf" data-v="0">خطأ ✗</button></div>';
+  }else{
+    h+='<div class="prompt">'+q.q+'</div><div class="words">'+q.s.split(' ').map(function(w,i){return '<button class="word" data-act="word" data-i="'+i+'">'+w+'</button>';}).join('')+'</div>';
+  }
+  h+='<div id="fb" aria-live="polite"></div></section>';
+  app.innerHTML=h;chips();
+}
+function reduced(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function pop(t){if(reduced())return;var d=document.createElement('div');d.className='pop';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},950);}
+function confetti(){if(reduced())return;var cols=['#F2C040','#43CBC3','#FF7A7A','#B98AF0','#9BE58B'];for(var i=0;i<46;i++){var d=document.createElement('i');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cols);d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);(function(x){setTimeout(function(){x.remove();},4200);})(d);}}
+function record(ok,correctHtml){
+  if(S.answered)return;S.answered=true;S.log.push({id:S.cur.id,ok:ok});
+  var gain=0;
+  if(ok){S.score++;S.streak++;gain=10+(S.streak>=3?5:0);S.pts+=gain;addPts(gain);pop('+'+ar(gain));}else S.streak=0;
+  var pb=document.getElementById('pbar');if(pb)pb.style.width=((S.i+1)/S.plan.length*100)+'%';
+  chips();
+  var last=S.i>=S.plan.length-1,q=S.q,h;
+  if(ok)h='<div class="fb ok">'+(S.streak>=3?'سلسلة '+ar(S.streak)+' متتالية! أنتِ مشتعلة يا '+NAME:pick(OK))+'<span class="hint2">+'+ar(gain)+' نقطة</span>'+(q.why?'<div class="why">'+q.why+'</div>':'')+'</div>';
+  else h='<div class="fb no">'+pick(NO)+'<div class="why">الإجابة الصحيحة: '+correctHtml+'</div>'+(q.why?'<div class="why">'+q.why+'</div>':'')+'</div>';
+  h+='<div class="actions"><button class="btn" data-act="next" id="nb">'+(last?'عرض النتيجة':'السؤال التالي')+'</button></div>';
+  document.getElementById('fb').innerHTML=h;
+  var nb=document.getElementById('nb');if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest'});}
+}
+function endQuiz(){
+  var pct=Math.round(S.score/S.plan.length*100);saveBest(S.saveKey,pct);S.pct=pct;S.view='result';renderResult();
+}
+function renderResult(){
+  var pct=S.pct,stars=starsFor(pct);
+  var msg=pct>=90?'ممتاز يا '+NAME+'! مستوى رائع.':pct>=70?'جيد جدًا يا '+NAME+'. قليل من التدريب وتصبح النتيجة ممتازة.':pct>=50?'بداية جيدة يا '+NAME+'. التكرار يصنع الفرق.':'لا بأس يا '+NAME+'. التدريب المستمر يصنع الفرق.';
+  var h='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+S.title+'</strong><span>النتيجة</span></div></div><section class="res"><div class="score">'+ar(S.score)+' من '+ar(S.plan.length)+'</div><div class="bigstars" aria-hidden="true">'+starStr(stars)+'</div><div class="verdict">'+msg+'</div><div class="hint">نقاط هذه الجولة: +'+ar(S.pts)+' · المجموع: '+ar(getPts())+'</div>';
+  if(S.mock){
+    var by={};S.log.forEach(function(e){by[e.id]=by[e.id]||{c:0,n:0};by[e.id].n++;if(e.ok)by[e.id].c++;});
+    h+='<div class="rows">'+Object.keys(by).map(function(k){var r=by[k],g=r.c===r.n;return '<div class="row"><span>'+byId(k).t+'</span><span><span class="chip '+(g?'g':'w')+'">'+ar(r.c)+' من '+ar(r.n)+'</span> '+(g?'':'<button class="minibtn" data-act="learn" data-id="'+k+'">تدريب على الدرس</button>')+'</span></div>';}).join('')+'</div>';
+  }
+  h+='<div class="centeracts"><button class="btn" data-act="again">إعادة التدريب</button><button class="btn ghost" data-act="home">الرئيسية</button></div></section>';
+  app.innerHTML=h;window.scrollTo(0,0);if(pct>=90)confetti();
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  var a=b.getAttribute('data-act'),q=S.q;
+  if(a==='home'){S={view:'home'};renderHome();}
+  else if(a==='learn')learnView(b.getAttribute('data-id'));
+  else if(a==='start')startLesson(b.getAttribute('data-id'));
+  else if(a==='mock')startMock();
+  else if(a==='again'){if(S.again.type==='lesson')startLesson(S.again.id);else startMock();}
+  else if(a==='next'){if(S.i>=S.plan.length-1)endQuiz();else{S.i++;nextQ();}}
+  else if(a==='opt'&&!S.answered){
+    var ok=S.opts[+b.getAttribute('data-i')]===q.c;
+    app.querySelectorAll('.opt').forEach(function(x,i){x.disabled=true;if(S.opts[i]===q.c)x.classList.add('correct');});
+    if(!ok)b.classList.add('wrong');record(ok,q.c);
+  }
+  else if(a==='tf'&&!S.answered){
+    var v=b.getAttribute('data-v')==='1',ok2=v===q.b;
+    app.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if((x.getAttribute('data-v')==='1')===q.b)x.classList.add('correct');});
+    if(!ok2)b.classList.add('wrong');record(ok2,q.b?'صح ✓':'خطأ ✗');
+  }
+  else if(a==='word'&&!S.answered){
+    var idx=+b.getAttribute('data-i'),ok3=idx===q.i;
+    app.querySelectorAll('.word').forEach(function(x,i){x.disabled=true;if(i===q.i)x.classList.add('correct');});
+    if(!ok3)b.classList.add('wrong');record(ok3,q.s.split(' ')[q.i]);
+  }
+});
+renderHome();
+})();
+</script></body></html>
