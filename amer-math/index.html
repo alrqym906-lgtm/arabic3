@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مذاكرة الرياضيات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: graph-paper notebook. Teal ink, sunny gold stars, big rounded number tiles. */
+:root{
+  --bg:#F4F7FC; --grid:#DFE6F3; --ink:#18223D; --muted:#56637F; --card:#FFFFFF; --line:#C8D2E6;
+  --accent:#0B7F7A; --accent-ink:#FFFFFF; --accent-soft:#D6F0EE;
+  --gold:#C98A00; --good:#0F6B40; --good-bg:#DDF4E6; --bad:#B02E2E; --bad-bg:#FBE4E4;
+  --s1:#8AD4CE; --s2:#C3EBE7; --s3:#52B5AE;
+  --disp:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;
+  --body:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1729; --grid:#18233C; --ink:#EAF0FF; --muted:#9AAAC9; --card:#17223A; --line:#2B3A5C;
+    --accent:#43CBC3; --accent-ink:#04201F; --accent-soft:#143B45;
+    --gold:#F2C040; --good:#7BE0A8; --good-bg:#12382A; --bad:#FF9C9C; --bad-bg:#40191D;
+    --s1:#2E8F89; --s2:#55B8B1; --s3:#1F6D68; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1729; --grid:#18233C; --ink:#EAF0FF; --muted:#9AAAC9; --card:#17223A; --line:#2B3A5C;
+  --accent:#43CBC3; --accent-ink:#04201F; --accent-soft:#143B45;
+  --gold:#F2C040; --good:#7BE0A8; --good-bg:#12382A; --bad:#FF9C9C; --bad-bg:#40191D;
+  --s1:#2E8F89; --s2:#55B8B1; --s3:#1F6D68; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:18px 48px;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto}
+.hero{padding:18px 0 8px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:.95rem}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.15;margin:2px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0;max-width:34em}
+.sec{margin-top:34px}
+.sechead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
+.sechead h2{font-family:var(--disp);font-weight:700;font-size:1.55rem;line-height:1.25;margin:0}
+.sechead p{margin:0;color:var(--muted);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.card{
+  display:flex;flex-direction:column;gap:8px;text-align:start;cursor:pointer;
+  background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;
+  box-shadow:0 3px 0 var(--line);transition:transform .12s ease,border-color .12s ease;min-width:0
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+.ex{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:58px;
+  background:var(--accent-soft);border-radius:12px;padding:8px;
+  font-family:var(--disp);font-weight:700;font-size:1.45rem;direction:ltr;unicode-bidi:isolate;text-align:center
+}
+.ex svg{width:42px;height:42px}
+.ct{font-weight:700;line-height:1.35}
+.note{font-size:.85rem;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:.1em;font-size:1.05rem;margin-top:auto}
+.stars.none{color:var(--muted);font-size:.9rem;letter-spacing:0}
+.btn{
+  background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:11px 20px;
+  font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.22)
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.foot{margin-top:40px;color:var(--muted);font-size:.9rem}
+
+/* quiz */
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:700}
+.qmeta{text-align:end;line-height:1.3}
+.qmeta strong{display:block;font-family:var(--disp);font-size:1.15rem}
+.qmeta span{color:var(--muted);font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+.tips{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px}
+.tips summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.tips ul{margin:8px 0 4px;padding-inline-start:20px}
+.tips li{margin-bottom:4px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 16px}
+.prompt{font-size:1.3rem;font-weight:700;line-height:1.5;margin-bottom:14px}
+.qbody{margin-bottom:16px}
+.eq{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:var(--disp);font-weight:700;font-size:2rem;line-height:1.6}
+.eq.cmp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;width:100%}
+.slot{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:3px dashed var(--line);border-radius:12px;color:var(--muted)}
+.wd{unicode-bidi:isolate}
+.row-ltr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;direction:ltr}
+.tile{
+  min-width:76px;height:58px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);border-radius:12px;font-family:var(--disp);font-weight:700;font-size:1.6rem
+}
+.tile.card2{background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);min-width:64px}
+.tile.dots{background:transparent;color:var(--muted)}
+button.tile{border:2px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 3px 0 var(--line);color:var(--ink)}
+button.tile:disabled{opacity:.35;cursor:default;box-shadow:none}
+.tile.pickedtile{background:var(--accent-soft);border:2px solid var(--accent)}
+.tile.empty{background:transparent;border:3px dashed var(--line);color:var(--muted)}
+.blank{
+  width:112px;height:58px;text-align:center;font-family:var(--disp);font-weight:700;font-size:1.7rem;
+  border:3px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 6px;direction:ltr
+}
+.blank:focus{border-color:var(--accent);outline:none}
+.blank.ok{border-color:var(--good);background:var(--good-bg)}
+.blank.no{border-color:var(--bad);background:var(--bad-bg)}
+.expand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:700;font-size:1.2rem}
+.expand .blank{width:84px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.options.wide{grid-template-columns:1fr}
+.options.sym{grid-template-columns:repeat(3,1fr);direction:ltr}
+.opt{
+  background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px;cursor:pointer;
+  font-family:var(--disp);font-weight:700;font-size:1.4rem;box-shadow:0 3px 0 var(--line);min-width:0
+}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.figure{display:flex;justify-content:center}
+.figure svg{width:150px;height:150px}
+.objbig{font-size:3.4rem;line-height:1.2;text-align:center}
+.objname{text-align:center;font-weight:700}
+.array{display:grid;gap:4px 6px;justify-content:center;font-size:1.9rem;line-height:1.3;direction:ltr}
+svg.shape *{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+svg.shape .sh1{fill:var(--s1)} svg.shape .sh2{fill:var(--s2)} svg.shape .sh3{fill:var(--s3)}
+svg.shape .dash{fill:none;stroke-dasharray:4 4;stroke-width:1.8}
+svg.shape .hl{fill:#fff;opacity:.45;stroke:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.msg{color:var(--bad);font-weight:700;min-height:1.6em;margin-top:6px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700}
+.fb.ok{background:var(--good-bg);color:var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--bad)}
+.fb .why{font-weight:500;margin-top:4px}
+.fb .go{margin-top:10px}
+
+/* results */
+.res{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 16px;text-align:center}
+.score{font-family:var(--disp);font-weight:800;font-size:3.2rem;line-height:1.2;direction:rtl}
+.bigstars{color:var(--gold);font-size:2.4rem;letter-spacing:.15em}
+.verdict{font-weight:700;margin:6px 0 16px}
+.rows{text-align:start;margin:18px 0;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.row .chip{font-weight:700;font-size:.9rem;border-radius:999px;padding:2px 10px}
+.chip.g{background:var(--good-bg);color:var(--good)}
+.chip.w{background:var(--bad-bg);color:var(--bad)}
+.minibtn{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 10px;cursor:pointer;font-weight:700;font-size:.9rem}
+.centeracts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hi{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:8px}
+.hi .row1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.hi .name{font-family:var(--disp);font-size:1.6rem;font-weight:800}
+.rank{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 14px;font-weight:700;font-size:.95rem}
+.xp{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.xp>i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.hint{color:var(--muted);font-size:.92rem}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 10px;margin-bottom:16px}
+.node{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;cursor:pointer;padding:4px;text-align:center;min-width:0}
+.node .dot{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:1.8rem;background:var(--card);border:4px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.node.open .dot{border-color:var(--accent);color:var(--accent)}
+.node.cur .dot{background:var(--accent);color:var(--accent-ink);animation:pulse 1.6s ease-in-out infinite}
+.node.done .dot{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.node.lock{cursor:default;opacity:.6}
+.node.lock .dot{border-style:dashed;color:var(--muted)}
+.node .nt{font-weight:700;font-size:.92rem;line-height:1.3}
+.node .ns{font-size:.85rem;color:var(--muted)}
+.node .ns.st{color:var(--gold);font-size:1rem;letter-spacing:.08em}
+@keyframes pulse{50%{transform:scale(1.09)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:2em}
+.chip2{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:0 12px;font-weight:700;font-size:.95rem}
+.chip2.hot{border-color:var(--gold);color:var(--gold)}
+.stmt{font-family:var(--disp);font-weight:700;font-size:1.6rem;text-align:center;line-height:1.6}
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font-family:var(--disp);font-weight:800;font-size:2.6rem;color:var(--gold);pointer-events:none;animation:rise .9s ease-out forwards;z-index:50}
+@keyframes rise{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-80px)}}
+.conf{position:fixed;top:-16px;width:10px;height:14px;pointer-events:none;z-index:60;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(540deg)}}
+.hint2{font-weight:500;margin-inline-start:6px}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.lesson .lh{font-family:var(--disp);font-weight:800;font-size:1.5rem;margin-bottom:6px;line-height:1.3}
+.lp{margin:0 0 14px;font-size:1.1rem}
+.lw{min-height:120px}
+.lhint{color:var(--muted);font-size:.92rem;min-height:1.4em;margin-top:8px}
+.lnav{justify-content:space-between;margin-top:10px}
+.lsum{padding-inline-start:20px;margin:8px 0 12px}.lsum li{margin-bottom:4px}
+.lb,.lopt,.lchip,.lstep,.lbig,.gi,.dg{font-family:var(--disp);font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 var(--line);font-size:1.15rem;min-width:0}
+.lb:hover,.lopt:hover,.lchip:hover,.gi:hover,.dg:hover{border-color:var(--accent)}
+.lb.on,.lchip.on,.gi.on,.dg.on{border-color:var(--accent);background:var(--accent-soft)}
+.lbig{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:1.3rem;padding:10px 22px}
+.lstep{width:48px;height:48px;padding:0;font-size:1.6rem;line-height:1}
+.stp{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;direction:ltr}
+.lnum{font-family:var(--disp);font-weight:800;font-size:2rem;min-width:2.2em;text-align:center}
+.lnum.big{font-size:2.8rem;color:var(--accent)}
+.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:10px 0;font-size:1.7rem}
+.grp{background:var(--accent-soft);border-radius:14px;padding:6px 12px;max-width:100%;overflow-wrap:anywhere}
+.plus{font-family:var(--disp);font-weight:800;font-size:2rem;color:var(--accent)}
+.bundle{background:var(--accent-soft);border:2px solid var(--accent);border-radius:12px;padding:4px 8px;font-size:.85rem;width:5.4em;line-height:1.15;overflow-wrap:anywhere;text-align:center;color:var(--accent)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.gi{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.95rem;padding:8px 4px}
+.gsv svg{width:64px;height:64px;display:block}
+.ginfo{margin-top:12px;background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-weight:700;min-height:3.2em}
+.lgood{background:var(--good-bg);color:var(--good);border-radius:12px;padding:10px 14px;font-weight:700;margin:10px 0}
+.lgood.big{font-size:1.2rem}
+.lbad{background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:8px 12px;font-weight:700;margin-top:8px}
+.lq .lqt{font-size:1.25rem;font-weight:700;margin:8px 0 12px;text-align:center}
+.lopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.lopt{font-size:1.3rem}
+svg.cnt{display:block;margin:0 auto;width:220px;max-width:100%;height:auto}
+.bld{display:flex;gap:10px;justify-content:center;direction:ltr;flex-wrap:wrap;margin:8px 0}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:92px;flex:1}
+.bname{font-weight:700}
+.bblocks{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:56px;align-content:flex-end}
+.bk{display:inline-block;border-radius:3px}
+.bk.h{width:26px;height:26px;background:var(--s3)}.bk.t{width:8px;height:26px;background:var(--accent)}.bk.o{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.pcols{display:flex;gap:8px;justify-content:center;direction:ltr}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem;color:var(--muted)}
+.pbox{width:60px;height:68px;display:flex;align-items:center;justify-content:center;border:3px solid var(--line);border-radius:12px;background:var(--card);font-family:var(--disp);font-weight:800;font-size:2.2rem;color:var(--ink)}
+.pbox.newz{background:var(--gold);color:#18223D;border-color:var(--gold)}
+.dg{font-size:2.4rem;width:72px;height:84px;padding:0}
+.bcol{min-width:0}
+.bcol .stp{gap:2px}
+.bcol .lstep{width:34px;height:34px;font-size:1.25rem}
+.bcol .lnum{min-width:1em;font-size:1.6rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div id="app" class="wrap" dir="rtl" lang="ar"></div>
+<script>
+(function(){
+'use strict';
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+
+/* ---------- helpers ---------- */
+var AR='٠١٢٣٤٥٦٧٨٩';
+var ar=function(n){return String(n).replace(/\d/g,function(d){return AR[+d];});};
+var toLat=function(s){return String(s).replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d));}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x06F0);});};
+var rnd=function(a,b){return Math.floor(Math.random()*(b-a+1))+a;};
+var pick=function(a){return a[rnd(0,a.length-1)];};
+var shuffle=function(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=rnd(0,i);var t=x[i];x[i]=x[j];x[j]=t;}return x;};
+var uniq=function(a){return a.filter(function(v,i){return a.indexOf(v)===i;});};
+var eq=function(s){return '<span class="eq" dir="ltr">'+s+'</span>';};
+var eqi=function(s){return '<bdi dir="ltr">'+s+'</bdi>';};
+var MINUS='−', TIMES='×';
+var tiles=function(arr,cls){return '<div class="row-ltr">'+arr.map(function(v){return '<span class="tile '+(cls||'')+'">'+ar(v)+'</span>';}).join('')+'</div>';};
+
+function choiceQ(prompt,correct,wrongs,explain,x){
+  x=x||{};
+  var labels=uniq([correct].concat(wrongs));
+  if(!x.keepOrder) labels=shuffle(labels);
+  return {kind:'choice',prompt:prompt,body:x.body||'',options:labels.map(function(l){return {t:l,v:l};}),
+          answer:correct,explain:explain||'',optClass:x.optClass||''};
+}
+function fillQ(prompt,body,answers,explain){
+  return {kind:'fill',prompt:prompt,body:body,answers:answers.map(String),explain:explain||''};
+}
+function numLabels(correct,pool,n){
+  var others=shuffle(pool.filter(function(v){return v!==correct;})).slice(0,n);
+  return others.map(ar);
+}
+
+/* ---------- shapes ---------- */
+function poly(p,cls){return '<polygon class="'+(cls||'sh1')+'" points="'+p.map(function(q){return q.join(',');}).join(' ')+'"/>';}
+function reg(nv,r,cx,cy,st){
+  var out=[];for(var i=0;i<nv;i++){var a=st+i*2*Math.PI/nv;out.push([(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)]);}
+  return out;
+}
+function svgWrap(inner,cls){return '<svg class="shape '+(cls||'')+'" viewBox="0 0 120 120" aria-hidden="true">'+inner+'</svg>';}
+function svg2d(k){
+  var i='';
+  if(k==='circle') i='<circle class="sh1" cx="60" cy="60" r="44"/>';
+  else if(k==='tri') i=poly([[60,14],[108,104],[12,104]]);
+  else if(k==='sq') i=poly([[24,24],[96,24],[96,96],[24,96]]);
+  else if(k==='rect') i=poly([[8,32],[112,32],[112,88],[8,88]]);
+  else if(k==='pent') i=poly(reg(5,46,60,64,-Math.PI/2));
+  else i=poly(reg(6,48,60,60,0));
+  return svgWrap(i);
+}
+function svg3d(k){
+  var i='';
+  if(k==='cube') i=poly([[20,45],[75,45],[75,100],[20,100]],'sh1')+poly([[20,45],[40,25],[95,25],[75,45]],'sh2')+poly([[75,45],[95,25],[95,80],[75,100]],'sh3');
+  else if(k==='cuboid') i=poly([[10,52],[82,52],[82,102],[10,102]],'sh1')+poly([[10,52],[30,32],[102,32],[82,52]],'sh2')+poly([[82,52],[102,32],[102,82],[82,102]],'sh3');
+  else if(k==='sphere') i='<circle class="sh1" cx="60" cy="60" r="44"/><ellipse class="hl" cx="45" cy="41" rx="15" ry="9" transform="rotate(-30 45 41)"/>';
+  else if(k==='cyl') i='<path class="sh1" d="M24,34 V86 A36,13 0 0 0 96,86 V34 Z"/><ellipse class="sh2" cx="60" cy="34" rx="36" ry="13"/>';
+  else if(k==='cone') i='<path class="sh1" d="M60,10 L22,88 A38,14 0 0 0 98,88 Z"/><path class="dash" d="M22,88 A38,14 0 0 1 98,88"/>';
+  else i='<polygon class="sh1" points="58,12 18,86 68,106"/><polygon class="sh3" points="58,12 68,106 106,84"/><polyline class="dash" points="18,86 56,70 106,84"/><line class="dash" x1="58" y1="12" x2="56" y2="70"/>';
+  return svgWrap(i);
+}
+
+/* ---------- generators ---------- */
+function subPair(lv,n){
+  var lo=Math.pow(10,n-1),hi=Math.pow(10,n)-1,a,b,k;
+  for(k=0;k<800;k++){
+    a=rnd(lo,hi);b=rnd(lo,hi);
+    if(a<=b) continue;
+    var da=String(a).split('').map(Number),db=String(b).split('').map(Number);
+    var nb=da.every(function(d,i){return d>=db[i];});
+    if((lv==='easy')===nb) return [a,b];
+  }
+  return lv==='easy'?[87,26]:[64,28];
+}
+function genSub(level){
+  var lv=level==='mix'?pick(['easy','borrow']):level;
+  var p=subPair(lv,pick([2,3,3])),a=p[0],b=p[1],ans=a-b;
+  var line=ar(a)+' '+MINUS+' '+ar(b)+' = '+ar(ans);
+  if(Math.random()<0.4){
+    var da=String(a).split('').map(Number),db=String(b).split('').map(Number);
+    var wrongCol=Number(da.map(function(d,i){return Math.abs(d-db[i]);}).join(''));
+    var cand=uniq([ans+10,ans-10,ans+1,ans-1,ans+100,wrongCol]).filter(function(x){return x!==ans&&x>0;});
+    var wr=shuffle(cand).slice(0,3).map(ar);
+    return choiceQ('ما ناتج الطرح؟',ar(ans),wr,eqi(line),{body:eq(ar(a)+' '+MINUS+' '+ar(b)+' = ؟')});
+  }
+  return fillQ('احسب:',eq(ar(a)+' '+MINUS+' '+ar(b)+' = [[0]]'),[ans],eqi(line));
+}
+function genMultiples(){
+  var n=pick([2,3,4,5,6,10,2,3,4,5]),t=rnd(1,4);
+  if(t===1){
+    var list=[1,2,3,4,5].map(function(k){return n*k;});
+    var parts=list.map(function(v,i){return i<2?'<span class="tile">'+ar(v)+'</span>':'[['+(i-2)+']]';});
+    return fillQ('أكمل مضاعفات العدد '+ar(n)+':','<div class="row-ltr">'+parts.join('')+'</div>',list.slice(2),'مضاعفات '+ar(n)+': '+eqi(list.map(ar).join(' ، ')));
+  }
+  if(t===2){
+    var c=n*rnd(2,10);
+    var offs=shuffle([1,2,3,-1,-2,-3,4,-4,5,-5]);
+    var wr=[];offs.forEach(function(o){var v=c+o;if(v>0&&v%n!==0&&wr.indexOf(v)<0&&wr.length<3)wr.push(v);});
+    return choiceQ('أي عدد من الأعداد التالية هو من مضاعفات '+ar(n)+'؟',ar(c),wr.map(ar),ar(c)+' = '+ar(n)+' '+TIMES+' '+ar(c/n));
+  }
+  if(t===3){
+    var yes=Math.random()<0.5,x;
+    if(yes){x=n*rnd(2,10);}else{do{x=n*rnd(2,10)+pick([1,2,3,-1,-2]);}while(x%n===0||x<=0);}
+    return choiceQ('هل العدد '+ar(x)+' من مضاعفات '+ar(n)+'؟',yes?'نعم':'لا',[yes?'لا':'نعم'],
+      yes?ar(x)+' يظهر في جدول '+ar(n):ar(x)+' لا يظهر في جدول '+ar(n),{optClass:''});
+  }
+  var ord={3:'الثالث',4:'الرابع',5:'الخامس',6:'السادس'},k=rnd(3,6);
+  return fillQ('ما المضاعف '+ord[k]+' للعدد '+ar(n)+'؟','[[0]]',[n*k],ar(n)+' '+TIMES+' '+ar(k)+' = '+ar(n*k));
+}
+function tfQ(body,truth,explain,prompt){
+  return {kind:'choice',prompt:prompt||'هل هذه العملية صحيحة؟',body:body,
+    options:[{t:'صحيحة ✓',v:'T'},{t:'خطأ ✗',v:'F'}],answer:truth?'T':'F',optClass:'',explain:explain||''};
+}
+function stmt(s){return '<div class="stmt">'+s+'</div>';}
+function genSubX(level,n,mode){
+  var lv=level==='mix'?pick(['easy','borrow']):level;
+  var p=subPair(lv,n),a=p[0],b=p[1],ans=a-b;
+  var m=mode==='mix'?pick(['fill','choice','tf']):mode;
+  var line=ar(a)+' '+MINUS+' '+ar(b)+' = '+ar(ans);
+  var da=String(a).split('').map(Number),db=String(b).split('').map(Number);
+  var wrongCol=Number(da.map(function(d,i){return Math.abs(d-db[i]);}).join(''));
+  var wrongs=uniq([ans+10,ans-10,ans+1,ans-1,ans+100,ans-100,wrongCol]).filter(function(x){return x!==ans&&x>0;});
+  if(m==='choice'){
+    return choiceQ('ما ناتج الطرح؟',ar(ans),shuffle(wrongs).slice(0,3).map(ar),eqi(line),{body:eq(ar(a)+' '+MINUS+' '+ar(b)+' = ؟')});
+  }
+  if(m==='tf'){
+    var truth=Math.random()<0.5,shown=truth?ans:pick(wrongs);
+    return tfQ(eq(ar(a)+' '+MINUS+' '+ar(b)+' = '+ar(shown)),truth,eqi(line),'اكتشف الخطأ: هل الناتج صحيح؟');
+  }
+  return fillQ('احسب:',eq(ar(a)+' '+MINUS+' '+ar(b)+' = [[0]]'),[ans],eqi(line));
+}
+function tfAddQ(){
+  var a=rnd(100,499),b=rnd(100,499),s=a+b,truth=Math.random()<0.5,sh=truth?s:pick([s+10,s-10,s+100,s-100,s+1]);
+  return tfQ(eq(ar(a)+' + '+ar(b)+' = '+ar(sh)),truth,eqi(ar(a)+' + '+ar(b)+' = '+ar(s)),'اكتشف الخطأ: هل الناتج صحيح؟');
+}
+function tfMultQ(){
+  var a=pick([2,3,4,5,10]),b=rnd(2,10),pr=a*b,truth=Math.random()<0.5,sh=truth?pr:pick([pr+a,pr-a,pr+1,pr+b]);
+  return tfQ(eq(ar(a)+' '+TIMES+' '+ar(b)+' = '+ar(sh)),truth,eqi(ar(a)+' '+TIMES+' '+ar(b)+' = '+ar(pr)));
+}
+function tfRoundQ(){
+  var n,ans,unit=Math.random()<0.55?10:100;
+  if(unit===10){do{n=rnd(11,994);}while(n%10===0);ans=Math.floor((n+5)/10)*10;}
+  else{do{n=rnd(101,949);}while(n%100===0);ans=Math.floor((n+50)/100)*100;}
+  var truth=Math.random()<0.5,sh=truth?ans:ans+pick([unit,-unit]);
+  return tfQ(eq(ar(n)+' ≈ '+ar(sh)),truth,eqi(ar(n)+' ≈ '+ar(ans)),'هل هذا التقريب إلى أقرب '+ar(unit)+' صحيح؟');
+}
+function tfDHQ(){
+  var truth=Math.random()<0.5;
+  if(Math.random()<0.5){
+    var n=rnd(12,499),sh=truth?n*2:n*2+pick([10,-10,2,-2,20]);
+    return tfQ(stmt('ضعف العدد '+ar(n)+' يساوي '+ar(sh)),truth,'ضعف '+ar(n)+' = '+ar(n*2),'هل الجملة صحيحة؟');
+  }
+  var m=2*rnd(6,249),h=m/2,sh2=truth?h:h+pick([10,-10,1,-1,20]);
+  return tfQ(stmt('نصف العدد '+ar(m)+' يساوي '+ar(sh2)),truth,'نصف '+ar(m)+' = '+ar(h),'هل الجملة صحيحة؟');
+}
+function tfEOQ(){
+  var n=rnd(10,999),claim=pick(['زوجي','فردي']),truth=(n%2===0)===(claim==='زوجي');
+  return tfQ(stmt('العدد '+ar(n)+' '+claim),truth,'رقم الآحاد '+ar(n%10)+': العدد '+(n%2===0?'زوجي':'فردي'),'هل الجملة صحيحة؟');
+}
+function tfPlaceQ(){
+  var ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),n=ds[0]*100+ds[1]*10+ds[2],mult=[100,10,1];
+  var p=rnd(0,2),d=ds[p],val=d*mult[p],truth=Math.random()<0.5;
+  var sh=truth?val:d*mult[(p+pick([1,2]))%3];
+  return tfQ(stmt('القيمة المكانية للرقم '+ar(d)+' في العدد '+ar(n)+' هي '+ar(sh)),truth,'القيمة المكانية للرقم '+ar(d)+' هي '+ar(val),'هل الجملة صحيحة؟');
+}
+function tfCompareQ(){
+  var a=rnd(100,999),b=Math.random()<0.6?Math.floor(a/100)*100+rnd(0,99):rnd(100,999);
+  var sym=pick(['<','=','>']),real=a>b?'>':a<b?'<':'=',truth=sym===real;
+  return tfQ('<div class="eq" dir="ltr">'+ar(a)+' '+sym.replace('<','&lt;').replace('>','&gt;')+' '+ar(b)+'</div>',truth,eqi(ar(a)+' '+real.replace('<','&lt;').replace('>','&gt;')+' '+ar(b)),'هل المقارنة صحيحة؟');
+}
+var SH2=[{k:'circle',n:'الدائرة',s:0,v:0},{k:'tri',n:'المثلث',s:3,v:3},{k:'sq',n:'المربع',s:4,v:4},
+         {k:'rect',n:'المستطيل',s:4,v:4},{k:'pent',n:'الخماسي',s:5,v:5},{k:'hex',n:'السداسي',s:6,v:6}];
+var PROPS2=[
+  ['ما الشكل الذي ليس له أضلاع؟','الدائرة'],['ما الشكل الذي له ٣ أضلاع؟','المثلث'],
+  ['ما الشكل الذي له ٥ أضلاع؟','الخماسي'],['ما الشكل الذي له ٦ أضلاع؟','السداسي'],
+  ['ما الشكل الذي له ٤ أضلاع متساوية في الطول؟','المربع'],
+  ['ما الشكل الذي له ٤ أضلاع: ضلعان طويلان وضلعان قصيران؟','المستطيل']
+];
+function genShapes2d(){
+  var t=rnd(1,4),s=pick(SH2),fig='<div class="figure">'+svg2d(s.k)+'</div>';
+  if(t===1){
+    var wr=shuffle(SH2.filter(function(x){return x!==s;})).slice(0,3).map(function(x){return x.n;});
+    return choiceQ('ما اسم هذا الشكل؟',s.n,wr,'هذا الشكل هو '+s.n,{body:fig});
+  }
+  var pool=[0,3,4,5,6];
+  if(t===2) return choiceQ('كم ضلعًا لهذا الشكل؟',ar(s.s),numLabels(s.s,pool,3),s.n+' له '+ar(s.s)+' من الأضلاع',{body:fig});
+  if(t===3) return choiceQ('كم رأسًا لهذا الشكل؟',ar(s.v),numLabels(s.v,pool,3),s.n+' له '+ar(s.v)+' من الرؤوس',{body:fig});
+  var p=pick(PROPS2);
+  var wr2=shuffle(SH2.filter(function(x){return x.n!==p[1];})).slice(0,3).map(function(x){return x.n;});
+  return choiceQ(p[0],p[1],wr2,'');
+}
+var SH3=[{k:'cube',n:'المكعب'},{k:'cuboid',n:'متوازي المستطيلات'},{k:'sphere',n:'الكرة'},
+         {k:'cyl',n:'الأسطوانة'},{k:'cone',n:'المخروط'},{k:'pyr',n:'الهرم'}];
+var OBJ3=[
+  {e:'⚽',t:'كرة القدم',a:'الكرة',ex:[]},{e:'🎲',t:'حجر النرد',a:'المكعب',ex:['متوازي المستطيلات']},
+  {e:'🥫',t:'علبة معدنية',a:'الأسطوانة',ex:[]},{e:'📦',t:'صندوق كرتون',a:'متوازي المستطيلات',ex:['المكعب']},
+  {e:'🍦',t:'قمع الآيس كريم',a:'المخروط',ex:[]}
+];
+var PROPS3=[
+  {q:'كم وجهًا للمكعب؟',a:6,pool:[4,6,8,12],d:'cube'},
+  {q:'كم رأسًا للمكعب؟',a:8,pool:[4,6,8,12],d:'cube'},
+  {q:'كم حرفًا (حافة) للمكعب؟',a:12,pool:[4,6,8,12],d:'cube'},
+  {q:'كم وجهًا لمتوازي المستطيلات؟',a:6,pool:[4,6,8,12],d:'cuboid'},
+  {q:'ما المجسم الذي ليس له أوجه مستوية ولا رؤوس؟',n:'الكرة'},
+  {q:'ما المجسم الذي له وجهان دائريان؟',n:'الأسطوانة'},
+  {q:'ما المجسم الذي له وجه دائري واحد ورأس واحد؟',n:'المخروط'},
+  {q:'ما المجسم الذي له ٥ أوجه و٥ رؤوس؟',n:'الهرم'}
+];
+function genShapes3d(){
+  var t=rnd(1,3);
+  if(t===1){
+    var s=pick(SH3);
+    var wr=shuffle(SH3.filter(function(x){return x!==s;})).slice(0,3).map(function(x){return x.n;});
+    return choiceQ('ما اسم هذا المجسم؟',s.n,wr,'هذا المجسم هو '+s.n,{body:'<div class="figure">'+svg3d(s.k)+'</div>'});
+  }
+  if(t===2){
+    var o=pick(OBJ3);
+    var wr2=shuffle(SH3.filter(function(x){return x.n!==o.a&&o.ex.indexOf(x.n)<0;})).slice(0,3).map(function(x){return x.n;});
+    return choiceQ('أي مجسم يشبه هذا الشيء؟',o.a,wr2,o.t+' يشبه '+o.a,
+      {body:'<div class="objbig">'+o.e+'</div><div class="objname">'+o.t+'</div>'});
+  }
+  var p=pick(PROPS3);
+  if(p.n){
+    var wr3=shuffle(SH3.filter(function(x){return x.n!==p.n;})).slice(0,3).map(function(x){return x.n;});
+    return choiceQ(p.q,p.n,wr3,'');
+  }
+  return choiceQ(p.q,ar(p.a),numLabels(p.a,p.pool,3),'',{body:'<div class="figure">'+svg3d(p.d)+'</div>'});
+}
+function genSeq(){
+  var step=pick([1,10,100]),start=rnd(100,999-4*step);
+  var terms=[0,1,2,3,4].map(function(i){return start+i*step;});
+  if(Math.random()<0.2){
+    return {kind:'choice',prompt:'ما قاعدة هذه السلسلة؟',
+      body:tiles(terms.slice(0,4))+'',optClass:'',
+      options:[1,10,100].map(function(s){return {t:'نضيف '+ar(s),v:String(s)};}),
+      answer:String(step),explain:'الفرق بين كل عددين '+ar(step)};
+  }
+  var given=pick([2,3]);
+  var parts=terms.map(function(v,i){return i<given?'<span class="tile">'+ar(v)+'</span>':'[['+(i-given)+']]';});
+  return fillQ('أكمل السلسلة:','<div class="row-ltr">'+parts.join('')+'</div>',terms.slice(given),
+    'القاعدة: نضيف '+ar(step)+' في كل مرة. '+eqi(terms.map(ar).join(' ، ')));
+}
+function genPlace(){
+  var t=rnd(1,5),ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3);
+  var n=ds[0]*100+ds[1]*10+ds[2],mult=[100,10,1],names=['المئات','العشرات','الآحاد'];
+  if(t===1||t===2){
+    var p=rnd(0,2),d=ds[p],val=d*mult[p];
+    var q='ما القيمة المكانية للرقم '+ar(d)+' في العدد '+ar(n)+'؟';
+    var ex=ar(d)+' في خانة '+names[p]+' ← قيمته '+ar(val);
+    if(t===1) return choiceQ(q,ar(val),[d,d*10,d*100].filter(function(v){return v!==val;}).map(ar),ex,{body:eq(ar(n))});
+    return fillQ(q,eq(ar(n))+'<div style="height:10px"></div>[[0]]',[val],ex);
+  }
+  if(t===3){
+    return fillQ('اكتب العدد بالمئات والعشرات والآحاد:',
+      '<div class="expand">'+eq(ar(n))+'<span>=</span>[[0]]<span>مئات</span><span>+</span>[[1]]<span>عشرات</span><span>+</span>[[2]]<span>آحاد</span></div>',
+      ds,ar(ds[0])+' مئات + '+ar(ds[1])+' عشرات + '+ar(ds[2])+' آحاد');
+  }
+  if(t===4){
+    var p2=rnd(0,2),extra=pick([1,2,3,4,5,6,7,8,9].filter(function(x){return ds.indexOf(x)<0;}));
+    return choiceQ('ما الرقم الذي في خانة '+names[p2]+' في العدد '+ar(n)+'؟',ar(ds[p2]),ds.filter(function(_,i){return i!==p2;}).concat([extra]).map(ar),'',{body:eq(ar(n))});
+  }
+  return fillQ('ما العدد المكوَّن من '+ar(ds[0])+' مئات و'+ar(ds[1])+' عشرات و'+ar(ds[2])+' آحاد؟','[[0]]',[n],ar(n));
+}
+function genCompare(){
+  var t=rnd(1,5),lv,rv,Ls,Rs,why='';
+  function plain(v){return '<span>'+ar(v)+'</span>';}
+  if(t<=3){
+    var a=rnd(100,999),b,m=rnd(1,6);
+    if(m===1) b=a;
+    else if(m<=3) b=Math.floor(a/100)*100+rnd(0,99);
+    else if(m===4) b=Math.floor(a/10)*10+rnd(0,9);
+    else b=rnd(100,999);
+    lv=a;rv=b;Ls=plain(a);Rs=plain(b);
+  }else if(t===4){
+    var k=rnd(11,60),n=k*10+pick([-50,-10,0,0,30,100]);if(n<100)n=k*10+30;
+    lv=k*10;rv=n;Ls='<span class="wd" dir="rtl">'+ar(k)+' عشرة</span>';Rs=plain(n);
+    why=ar(k)+' عشرة = '+ar(k*10);
+  }else{
+    var m2=rnd(2,8),n2=m2*100+pick([-60,-10,0,0,50,120]);
+    lv=m2*100;rv=n2;Ls='<span class="wd" dir="rtl">'+ar(m2)+' مئات</span>';Rs=plain(n2);
+    why=ar(m2)+' مئات = '+ar(m2*100);
+  }
+  var sym=lv>rv?'>':lv<rv?'<':'=';
+  return {kind:'choice',prompt:'اختر الإشارة الصحيحة:',
+    body:'<div class="eq cmp" dir="ltr">'+Ls+'<span class="slot">؟</span>'+Rs+'</div>',
+    options:[{t:'&lt;',v:'<'},{t:'=',v:'='},{t:'&gt;',v:'>'}],answer:sym,optClass:'sym',
+    explain:why};
+}
+function genMult(){
+  var t=pick([1,1,2,3]);
+  if(t===2){
+    var a=pick([2,3,4,5,10]),b=rnd(1,10),sw=Math.random()<0.5;
+    var x=sw?a:b,y=sw?b:a;
+    return fillQ('احسب:',eq(ar(x)+' '+TIMES+' '+ar(y)+' = [[0]]'),[a*b],eqi(ar(x)+' '+TIMES+' '+ar(y)+' = '+ar(a*b)));
+  }
+  var r=rnd(2,5),c=rnd(2,6);while(c===r)c=rnd(2,6);
+  var em=pick(['🍊','🍎','⭐','🌸','🍪']),p=r*c,cells='';
+  for(var i=0;i<p;i++)cells+='<span>'+em+'</span>';
+  var arr='<div class="array" style="grid-template-columns:repeat('+c+',auto)">'+cells+'</div>';
+  if(t===3) return fillQ('كم عدد العناصر في المصفوفة؟',arr+'<div style="height:12px"></div>[[0]]',[p],
+    'عدد الصفوف '+ar(r)+' وفي كل صف '+ar(c)+': '+eqi(ar(r)+' '+TIMES+' '+ar(c)+' = '+ar(p)));
+  var lab=function(s){return '<span dir="ltr">'+s+'</span>';};
+  var correct=lab(ar(r)+' '+TIMES+' '+ar(c)+' = '+ar(p));
+  var wr=[lab(ar(r)+' + '+ar(c)+' = '+ar(r+c)),lab(ar(r)+' '+TIMES+' '+ar(r)+' = '+ar(r*r)),lab(ar(c)+' '+TIMES+' '+ar(c)+' = '+ar(c*c))];
+  return choiceQ('ما جملة الضرب المناسبة للمصفوفة؟',correct,wr,'عدد الصفوف '+ar(r)+' وفي كل صف '+ar(c),{body:arr,optClass:'wide'});
+}
+function genRound(){
+  var toTen=Math.random()<0.55,n,ans,d,why,unit;
+  if(toTen){
+    do{n=rnd(11,994);}while(n%10===0);
+    ans=Math.floor((n+5)/10)*10;d=n%10;unit=10;
+    why='رقم الآحاد '+ar(d)+(d>=5?': نرفع إلى العشرة التالية':': نبقى على العشرة السابقة');
+  }else{
+    do{n=rnd(101,949);}while(n%100===0);
+    ans=Math.floor((n+50)/100)*100;d=Math.floor(n/10)%10;unit=100;
+    why='رقم العشرات '+ar(d)+(d>=5?': نرفع إلى المئة التالية':': نبقى على المئة السابقة');
+  }
+  var q='قرّب العدد إلى أقرب '+ar(unit)+':';
+  if(Math.random()<0.3){
+    var lo=Math.floor(n/unit)*unit,hi=lo+unit;
+    var wr=[ans===lo?hi:lo,lo-unit>0?lo-unit:hi+unit,hi+unit].filter(function(v){return v!==ans;});
+    return choiceQ(q,ar(ans),uniq(wr).slice(0,3).map(ar),why,{body:eq(ar(n))});
+  }
+  return fillQ(q,eq(ar(n)+' ≈ [[0]]'),[ans],why);
+}
+function genEO(){
+  var t=rnd(1,4),n;
+  if(t===1){
+    n=rnd(10,999);var ev=n%2===0;
+    return choiceQ('هل العدد '+ar(n)+' زوجي أم فردي؟',ev?'زوجي':'فردي',[ev?'فردي':'زوجي'],'رقم الآحاد '+ar(n%10)+': العدد '+(ev?'زوجي':'فردي'),{body:eq(ar(n))});
+  }
+  if(t===2){
+    var wantEven=Math.random()<0.5,set=[],good,bad=[];
+    do{good=rnd(10,999);}while((good%2===0)!==wantEven);
+    while(bad.length<3){var v=rnd(10,999);if((v%2===0)!==wantEven&&bad.indexOf(v)<0)bad.push(v);}
+    return choiceQ('أي الأعداد التالية '+(wantEven?'زوجي':'فردي')+'؟',ar(good),bad.map(ar),'رقم الآحاد '+ar(good%10));
+  }
+  if(t===3){n=rnd(10,495)*2;return fillQ('ما العدد الزوجي التالي بعد '+ar(n)+'؟','[[0]]',[n+2],ar(n)+' ثم '+ar(n+2));}
+  n=rnd(10,494)*2+1;
+  return fillQ('ما العدد الفردي التالي بعد '+ar(n)+'؟','[[0]]',[n+2],ar(n)+' ثم '+ar(n+2));
+}
+function genBigSmall(){
+  var three=Math.random()<0.35,ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,three?3:4),big=Math.random()<0.5;
+  var sorted=ds.slice().sort(function(a,b){return b-a;});
+  var ans=big?sorted.slice(0,3):sorted.slice().reverse().slice(0,3);
+  var num=Number(ans.join(''));
+  var q=three?'كوّن '+(big?'أكبر':'أصغر')+' عدد باستخدام البطاقات الثلاث:'
+              :'كوّن '+(big?'أكبر':'أصغر')+' عدد من ٣ أرقام باستخدام ٣ بطاقات من البطاقات الأربع:';
+  return fillQ(q,tiles(ds,'card2')+'<div style="height:14px"></div>[[0]]',[num],
+    (big?'نضع الأكبر أولًا: ':'نضع الأصغر أولًا: ')+eqi(ar(num)));
+}
+function genAddSub(){
+  var t=rnd(1,5);
+  if(t<=2){
+    var a,b;
+    if(Math.random()<0.3){a=rnd(21,89);b=rnd(11,89);}else{a=rnd(100,499);b=rnd(100,499);}
+    return fillQ('احسب:',eq(ar(a)+' + '+ar(b)+' = [[0]]'),[a+b],eqi(ar(a)+' + '+ar(b)+' = '+ar(a+b)));
+  }
+  if(t<=4){
+    var p=subPair(pick(['easy','borrow']),pick([2,3,3]));
+    return fillQ('احسب:',eq(ar(p[0])+' '+MINUS+' '+ar(p[1])+' = [[0]]'),[p[0]-p[1]],eqi(ar(p[0])+' '+MINUS+' '+ar(p[1])+' = '+ar(p[0]-p[1])));
+  }
+  var a2=rnd(100,499),x=rnd(100,499);
+  return fillQ('ما العدد الناقص؟',eq(ar(a2)+' + [[0]] = '+ar(a2+x)),[x],eqi(ar(a2)+' + '+ar(x)+' = '+ar(a2+x)));
+}
+function genOrdering(){
+  var asc=Math.random()<0.5,nums=[],h=rnd(1,9);
+  var sameH=Math.random()<0.5;
+  while(nums.length<4){var v=sameH?h*100+rnd(0,99):rnd(100,999);if(nums.indexOf(v)<0)nums.push(v);}
+  var sorted=nums.slice().sort(function(a,b){return asc?a-b:b-a;});
+  var dir=asc?'تصاعديًا (من الأصغر إلى الأكبر)':'تنازليًا (من الأكبر إلى الأصغر)';
+  var line=function(a){return '<span dir="ltr">'+a.map(ar).join(' ، ')+'</span>';};
+  if(Math.random()<0.6){
+    return {kind:'order',prompt:'رتّب الأعداد '+dir+' بالضغط عليها بالترتيب:',items:shuffle(nums),answer:sorted,explain:line(sorted)};
+  }
+  var rev=sorted.slice().reverse(),wr=[line(rev)],tries=0;
+  while(wr.length<3&&tries++<50){var s=shuffle(nums);var l=line(s);if(l!==line(sorted)&&wr.indexOf(l)<0)wr.push(l);}
+  return choiceQ('أي ترتيب '+dir+' صحيح؟',line(sorted),wr,'',{optClass:'wide'});
+}
+function genDH(){
+  var t=pick([1,1,2,2,3]);
+  if(t===1){var n=rnd(12,499);return fillQ('ما ضعف العدد '+ar(n)+'؟','[[0]]',[n*2],'ضعف '+ar(n)+' = '+ar(n*2));}
+  if(t===2){var m=2*rnd(6,249);return fillQ('ما نصف العدد '+ar(m)+'؟','[[0]]',[m/2],'نصف '+ar(m)+' = '+ar(m/2));}
+  if(Math.random()<0.5){var k=rnd(6,249);return fillQ('ضعف عدد يساوي '+ar(2*k)+'. ما هذا العدد؟','[[0]]',[k],'ضعف '+ar(k)+' = '+ar(2*k));}
+  var j=rnd(6,249);return fillQ('نصف عدد يساوي '+ar(j)+'. ما هذا العدد؟','[[0]]',[j*2],'نصف '+ar(j*2)+' = '+ar(j));
+}
+
+function genMult10(){
+  var t=pick([1,1,2,3,4,5]),n;
+  if(t===1){
+    n=rnd(2,99);var sw=Math.random()<0.3;
+    var line=sw?ar(10)+' '+TIMES+' '+ar(n):ar(n)+' '+TIMES+' '+ar(10);
+    return fillQ('احسب:',eq(line+' = [[0]]'),[n*10],eqi(line+' = '+ar(n*10))+' (نضيف صفرًا على يمين العدد)');
+  }
+  if(t===2){
+    n=rnd(2,99);var ans=n*10;
+    var wr=shuffle(uniq([n*100,n+10,ans+10,ans-10,n*10+n]).filter(function(v){return v!==ans&&v>0;})).slice(0,3).map(ar);
+    return choiceQ('ما ناتج الضرب؟',ar(ans),wr,eqi(ar(n)+' '+TIMES+' '+ar(10)+' = '+ar(ans)),{body:eq(ar(n)+' '+TIMES+' '+ar(10)+' = ؟')});
+  }
+  if(t===3){
+    var k=rnd(2,99);
+    return fillQ('كم عشرة في العدد '+ar(k*10)+'؟',eq(ar(k*10))+'<div style="height:10px"></div>[[0]]',[k],ar(k*10)+' = '+ar(k)+' عشرة، لأن '+eqi(ar(k)+' '+TIMES+' '+ar(10)+' = '+ar(k*10)));
+  }
+  if(t===4){
+    var m=rnd(2,99);
+    return fillQ('ما العدد الناقص؟',eq('[[0]] '+TIMES+' '+ar(10)+' = '+ar(m*10)),[m],eqi(ar(m)+' '+TIMES+' '+ar(10)+' = '+ar(m*10)));
+  }
+  var a=rnd(2,99),truth=Math.random()<0.5,sh=truth?a*10:pick([a*100,a+10,a*10+10,a*10-10]);
+  return tfQ(eq(ar(a)+' '+TIMES+' '+ar(10)+' = '+ar(sh)),truth,eqi(ar(a)+' '+TIMES+' '+ar(10)+' = '+ar(a*10)));
+}
+
+/* ---------- topics ---------- */
+var T={
+ sub1:{t:'طرح بدون استلاف',ex:'٣٧ − ٢٦',gen:function(){return genSub('easy');},
+   tips:['نبدأ بطرح الآحاد، ثم العشرات، ثم المئات.','كل عمود له طرحه الخاص.']},
+ sub2:{t:'طرح مع استلاف',ex:'٦٤ − ٢٨',gen:function(){return genSub('borrow');},
+   tips:['نبدأ بالآحاد. إذا كان الرقم العلوي أصغر نستلف عشرة من خانة العشرات.','بعد الاستلاف ينقص رقم العشرات واحدًا.','للتأكد: الناتج + العدد المطروح = العدد الأصلي.']},
+ multiples:{t:'دروس المضاعفات',ex:'٤ ، ٨ ، ١٢',gen:genMultiples,
+   tips:['مضاعفات العدد هي ناتج ضربه في ١ ثم ٢ ثم ٣ ثم ٤ ...','مضاعفات ٣: '+eqi('٣ ، ٦ ، ٩ ، ١٢ ، ١٥'),'مضاعفات ٥ تنتهي بـ ٥ أو بصفر.']},
+ shapes2d:{t:'الأشكال الثنائية الأبعاد',ex:svg2d('tri')+svg2d('sq')+svg2d('circle'),gen:genShapes2d,
+   tips:['المثلث ٣ أضلاع. المربع والمستطيل ٤ أضلاع.','المربع أضلاعه الأربعة متساوية. المستطيل ضلعان طويلان وضلعان قصيران.','الخماسي ٥ أضلاع، والسداسي ٦ أضلاع.','الدائرة ليس لها أضلاع ولا رؤوس.']},
+ shapes3d:{t:'الأشكال الثلاثية الأبعاد',ex:svg3d('cube')+svg3d('cyl'),gen:genShapes3d,
+   tips:['المكعب ومتوازي المستطيلات: ٦ أوجه و٨ رؤوس و١٢ حرفًا.','الكرة: لا أوجه مستوية ولا رؤوس.','الأسطوانة: وجهان دائريان. المخروط: وجه دائري ورأس واحد.','الهرم الرباعي: ٥ أوجه و٥ رؤوس.']},
+ ordering:{t:'ترتيب الأعداد تصاعديًا وتنازليًا',ex:'٢١٣ ، ٢٣٠ ، ٣٢٠',gen:genOrdering,
+   tips:['تصاعدي: من الأصغر إلى الأكبر.','تنازلي: من الأكبر إلى الأصغر.','نقارن المئات أولًا، ثم العشرات، ثم الآحاد.']},
+ compare:{t:'المقارنة بين الأعداد',ex:'٢٣٦ < ٢٦٥',gen:genCompare,
+   tips:['نبدأ بالمئات. إذا تساوت ننتقل إلى العشرات، ثم الآحاد.','فتحة الإشارة تكون دائمًا تجاه العدد الأكبر.','٣٠ عشرة = ٣٠٠ ، و٣ مئات = ٣٠٠ .']},
+ seq:{t:'إكمال سلاسل الأعداد',ex:'٢١٣ ، ٢١٤ ، ٢١٥ …',gen:genSeq,
+   tips:['نحسب الفرق بين أول عددين لنعرف القاعدة.','عند إضافة ١ يتغير رقم الآحاد، وعند إضافة ١٠ يتغير رقم العشرات، وعند إضافة ١٠٠ يتغير رقم المئات.']},
+ place:{t:'القيمة المكانية',ex:'٢<b>٦</b>٥ → ٦٠',gen:genPlace,
+   tips:['من اليمين: آحاد، ثم عشرات، ثم مئات.','في العدد ٢٦٥ الرقم ٦ في خانة العشرات، فقيمته ٦٠.']},
+ mult:{t:'الضرب',ex:'٣ × ٤ = ١٢',gen:genMult,
+   tips:['المصفوفة صفوف وأعمدة. جملة الضرب: عدد الصفوف × عدد العناصر في كل صف.','مثال: ٣ صفوف في كل صف ٤ ← '+eqi('٣ × ٤ = ١٢')]},
+ round:{t:'تقريب الأعداد لأقرب ١٠ و١٠٠',ex:'٦٣ ≈ ٦٠',note:'تُدرَس هذا الأسبوع',gen:genRound,
+   tips:['رقم الآحاد ٥ أو أكثر: نرفع إلى العشرة التالية.','رقم الآحاد أقل من ٥: نبقى على العشرة السابقة.','لأقرب ١٠٠ ننظر إلى رقم العشرات بنفس القاعدة.']},
+ evenodd:{t:'الأعداد الزوجية والفردية',ex:'<span dir="rtl">٤٦ زوجي</span>',gen:genEO,
+   tips:['الزوجي ينتهي بـ ٠ أو ٢ أو ٤ أو ٦ أو ٨.','الفردي ينتهي بـ ١ أو ٣ أو ٥ أو ٧ أو ٩.','ننظر إلى رقم الآحاد فقط.']},
+ bigsmall:{t:'تكوين أكبر عدد وأصغر عدد',ex:'٧٤٢ · ١٢٤',gen:genBigSmall,
+   tips:['الأكبر: أكبر رقم في خانة المئات، ثم الذي يليه.','الأصغر: أصغر رقم في خانة المئات، ثم الذي يليه.','البطاقات '+eqi('٤ ، ٢ ، ٧ ، ١')+' ← الأكبر ٧٤٢ والأصغر ١٢٤.']},
+ addsub:{t:'الجمع والطرح',ex:'٣٤٥ + ٢٧٨',gen:genAddSub,
+   tips:['نبدأ دائمًا من خانة الآحاد.','في الجمع: إذا زاد المجموع عن ٩ نحمل واحدًا إلى الخانة التالية.','في الطرح: إذا كان الرقم العلوي أصغر نستلف.']},
+ doublehalf:{t:'الضعف والنصف',ex:'٢٣ → ٤٦',gen:genDH,
+   tips:['الضعف: نضرب في ٢ أو نجمع العدد مع نفسه.','النصف: نقسم على ٢.','ضعف ٢٣ = ٤٦ ، ونصف ٤٦٨ = ٢٣٤ .']},
+ mult10:{t:'الضرب في ١٠',ex:'٤ × ١٠ = ٤٠',gen:genMult10,
+   tips:['الضرب في ١٠: نضيف صفرًا على يمين العدد.','٣٤ × ١٠ = ٣٤٠ ، و٧ × ١٠ = ٧٠ .','كل عشرة = ١٠ ، لذلك ٥ عشرات = ٥٠ .','عدد العشرات في ٢٣٠ هو ٢٣ .']}
+};
+var NAME='عامر';
+var RANKS=[[0,'مبتدئ'],[100,'حسّاب'],[300,'خبير'],[600,'بطل الرياضيات']];
+var STAGES=[
+ {n:1,t:'الانطلاق',len:5,pass:80,gen:function(){return genSubX('easy',2,'fill');}},
+ {n:2,t:'ثلاث منازل',len:5,pass:80,gen:function(){return genSubX('easy',3,'fill');}},
+ {n:3,t:'اكتشف الخطأ',len:5,pass:80,gen:function(){return genSubX(pick(['easy','easy','borrow']),pick([2,3]),pick(['tf','choice']));}},
+ {n:4,t:'الاستلاف الأول',len:5,pass:80,gen:function(){return genSubX('borrow',2,'fill');}},
+ {n:5,t:'الاستلاف الكبير',len:5,pass:80,gen:function(){return genSubX('borrow',3,'fill');}},
+ {n:6,t:'بدون أخطاء',len:5,pass:80,gen:function(){return genSubX('mix',pick([2,3]),'mix');}},
+ {n:7,t:'سباق السرعة',timed:90,target:6,gen:function(){return genSubX('mix',pick([2,3]),pick(['fill','fill','choice']));}},
+ {n:8,t:'بطل احسبها صح',len:10,pass:90,gen:function(){return genSubX('mix',pick([2,3]),'mix');}}
+];
+STAGES.forEach(function(st){
+  T['stg'+st.n]={t:'المرحلة '+ar(st.n)+' · '+st.t,gen:st.gen,
+    tips:st.n<=3?T.sub1.tips:T.sub2.tips};
+});
+function withTF(g,t,p){return function(){return Math.random()<p?t():g();};}
+T.addsub.gen=withTF(T.addsub.gen,function(){return Math.random()<0.5?tfAddQ():genSubX('mix',pick([2,3]),'tf');},0.3);
+T.mult.gen=withTF(T.mult.gen,tfMultQ,0.2);
+T.round.gen=withTF(T.round.gen,tfRoundQ,0.2);
+T.doublehalf.gen=withTF(T.doublehalf.gen,tfDHQ,0.25);
+T.evenodd.gen=withTF(T.evenodd.gen,tfEOQ,0.25);
+T.place.gen=withTF(T.place.gen,tfPlaceQ,0.2);
+T.compare.gen=withTF(T.compare.gen,tfCompareQ,0.2);
+var SECTIONS=[
+ {id:'comp',title:'مسابقة «احسبها صح»',sub:'الموضوع: الطرح · ٨ مراحل، اعبر كل مرحلة لتفتح التالية',keys:[],timed:true},
+ {id:'math',title:'اختبار الرياضيات',sub:'شرح تفاعلي ثم تدريب · الأشكال ثنائية وثلاثية الأبعاد · الضعف والنصف · الضرب في ١٠ · القيمة المكانية',keys:['shapes2d','shapes3d','doublehalf','mult10','place'],mock:'math',mockN:15,mockPer:3},
+ {id:'ach',title:'الاختبار التحصيلي',sub:'التاريخ: '+eqi('١٢/٩'),keys:['seq','place','compare','mult','round','evenodd','bigsmall','addsub','ordering','doublehalf'],mock:'ach',mockN:20,mockPer:2}
+];
+var MOCKS={math:{title:'اختبار تجريبي · الرياضيات',key:'mock-math'},ach:{title:'اختبار تجريبي · التحصيلي',key:'mock-ach'}};
+
+/* ---------- storage ---------- */
+var STORE='mazakara-math3';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){return {};}}
+function saveBest(k,v){try{var d=readStore();if(!(d[k]>=v)){d[k]=v;localStorage.setItem(STORE,JSON.stringify(d));}}catch(e){}}
+function starsFor(p){return p>=90?3:p>=70?2:p>=50?1:0;}
+function starStr(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
+
+/* ---------- state + views ---------- */
+var app=document.getElementById('app');
+var S={view:'home'};
+
+function cardHtml(key){
+  var tp=T[key],p=readStore()[key];
+  var foot=p===undefined?'<span class="stars none">لم تبدأ بعد</span>':'<span class="stars" aria-label="'+ar(starsFor(p))+' من ٣ نجوم">'+starStr(starsFor(p))+'</span>';
+  return '<button class="card" data-act="'+(LESSONS[key]?'learn':'topic')+'" data-key="'+key+'"><span class="ex">'+tp.ex+'</span><span class="ct">'+tp.t+'</span>'+
+    (tp.note?'<span class="note">'+tp.note+'</span>':'')+foot+'</button>';
+}
+function timedCard(){
+  var b=readStore().timed;
+  return '<button class="card" data-act="timed"><span class="ex">٢:٠٠</span><span class="ct">تحدّي دقيقتين</span><span class="note">أكبر عدد من الإجابات الصحيحة</span>'+
+    (b===undefined?'<span class="stars none">لم تبدأ بعد</span>':'<span class="stars none">أفضل نتيجة: '+ar(b)+'</span>')+'</button>';
+}
+function stageStars(st,p){return st.timed?(p>=150?3:p>=100?2:p>=60?1:0):starsFor(p);}
+function stagePassed(st,p){return p!==undefined&&p>=(st.timed?100:st.pass);}
+function rankOf(p){var r=0;RANKS.forEach(function(x,i){if(p>=x[0])r=i;});return r;}
+function getPts(){return readStore().pts||0;}
+function addPts(n){try{var d=readStore();d.pts=(d.pts||0)+n;localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}
+function greetHtml(){
+  var p=getPts(),r=rankOf(p),nx=RANKS[r+1],st=readStore();
+  var keys=uniq([].concat.apply([],SECTIONS.map(function(x){return x.keys;})));
+  var mastered=keys.filter(function(k){return st[k]!==undefined&&starsFor(st[k])>=2;}).length;
+  var w=nx?(p-RANKS[r][0])/(nx[0]-RANKS[r][0])*100:100;
+  return '<div class="hi"><div class="row1"><span>أهلًا يا <span class="name">'+NAME+'</span></span><span class="rank">الرتبة: '+RANKS[r][1]+'</span></div>'+
+    '<div class="xp"><i style="width:'+w+'%"></i></div>'+
+    '<div class="hint">النقاط: '+ar(p)+' · '+(nx?'باقي '+ar(nx[0]-p)+' نقطة لرتبة «'+nx[1]+'»':'وصلت إلى أعلى رتبة')+' · دروس متقنة: '+ar(mastered)+' من '+ar(keys.length)+'</div></div>';
+}
+function mapHtml(){
+  var st=readStore(),prev=true,h='<div class="map">';
+  STAGES.forEach(function(s){
+    var p=st['stg'+s.n],done=stagePassed(s,p),open=prev,cur=open&&!done;
+    var cls=done?'done':cur?'cur':open?'open':'lock';
+    var foot=done||p!==undefined?'<span class="ns st" aria-label="'+ar(stageStars(s,p))+' من ٣ نجوم">'+starStr(stageStars(s,p))+'</span>':
+             open?'<span class="ns">ابدأ هنا</span>':'<span class="ns">مقفلة</span>';
+    h+='<button class="node '+cls+'" '+(open?'data-act="stage" data-n="'+s.n+'"':'disabled')+'><span class="dot">'+ar(s.n)+'</span><span class="nt">'+s.t+'</span>'+foot+'</button>';
+    prev=done;
+  });
+  return h+'</div>';
+}
+function renderHome(){
+  var h='<header class="hero"><div class="eyebrow">الصف الثالث الأساسي</div><h1>مذاكرة الرياضيات</h1>'+
+    '<p class="lead">كل الدروس الواردة في رسالة المعلمة. اضغط على الدرس لتبدأ بالشرح ثم تتدرب. في كل مرة تظهر أسئلة جديدة.</p></header>'+greetHtml();
+  SECTIONS.forEach(function(sec){
+    h+='<section class="sec"><div class="sechead"><div><h2>'+sec.title+'</h2><p>'+sec.sub+'</p></div>';
+    if(sec.mock) h+='<button class="btn" data-act="mock" data-kind="'+sec.mock+'">اختبار تجريبي · '+ar(sec.mockN)+' سؤالًا</button>';
+    h+='</div>'+(sec.id==='comp'?mapHtml():'')+'<div class="cards">'+sec.keys.map(cardHtml).join('')+(sec.timed?timedCard():'')+'</div></section>';
+  });
+  h+='<p class="foot">أفضل نتيجة لكل درس تُحفظ في هذا المتصفح.</p>';
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+function begin(opts){
+  if(S.iv) clearInterval(S.iv);
+  S=Object.assign({view:'quiz',i:0,score:0,log:[],picked:[],answered:false,streak:0,pts:0},opts);
+  if(S.timed){
+    S.left=S.timed;
+    S.iv=setInterval(tick,1000);
+  }
+  nextQ();
+}
+function nextQ(){
+  S.cur=S.timed?(S.stage?'stg'+S.stage:pick(['sub1','sub2'])):S.plan[S.i];
+  S.q=T[S.cur].gen();
+  S.answered=false;S.picked=[];
+  S.view='quiz';
+  renderQuiz();
+}
+function fmt(s){return ar(Math.floor(s/60))+':'+ar(String(s%60).padStart(2,'0'));}
+function tick(){
+  S.left--;
+  var tm=document.getElementById('tm'),bar=document.getElementById('tbar');
+  if(tm) tm.textContent=fmt(Math.max(S.left,0));
+  if(bar) bar.style.width=Math.max(S.left,0)/S.timed*100+'%';
+  if(S.left<=0) endQuiz();
+}
+function bodyWithInputs(b){
+  return b.replace(/\[\[(\d+)\]\]/g,function(m,i){
+    return '<input class="blank" data-i="'+i+'" inputmode="numeric" autocomplete="off" enterkeyhint="done" dir="ltr" aria-label="الإجابة">';
+  });
+}
+function renderQuiz(){
+  var q=S.q,tp=T[S.cur],total=S.timed?null:S.plan.length;
+  var head;
+  if(S.timed){
+    head='<div class="qmeta"><strong>'+S.title+'</strong><span>الوقت <b id="tm">'+fmt(Math.max(S.left,0))+'</b> · صحيحة: '+ar(S.score)+'</span></div>';
+  }else{
+    head='<div class="qmeta"><strong>'+S.title+'</strong><span>السؤال '+ar(S.i+1)+' من '+ar(total)+'</span></div>';
+  }
+  var barW=S.timed?(Math.max(S.left,0)/S.timed*100):(S.i/total*100);
+  var h='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button>'+head+'</div>'+
+    '<div class="bar"><i id="'+(S.timed?'tbar':'pbar')+'" style="width:'+barW+'%"></i></div><div class="chips" id="chips"></div>'+
+    '<details class="tips"'+(S.openTips?' open':'')+'><summary>تذكير سريع: '+tp.t+'</summary><ul>'+tp.tips.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></details>'+
+    '<section class="qcard"><div class="prompt">'+q.prompt+'</div>';
+  if(q.body) h+='<div class="qbody">'+bodyWithInputs(q.body)+'</div>';
+  if(q.kind==='choice'){
+    h+='<div class="options '+(q.optClass||'')+'">'+q.options.map(function(o,i){return '<button class="opt" data-act="opt" data-i="'+i+'">'+o.t+'</button>';}).join('')+'</div>';
+  }else if(q.kind==='fill'){
+    h+='<div class="actions"><button class="btn" data-act="check">تحقق</button></div><div class="msg" id="msg" aria-live="polite"></div>';
+  }else{
+    h+='<div id="ord"></div>';
+  }
+  h+='<div id="fb" aria-live="polite"></div></section>';
+  app.innerHTML=h;updChips();
+  if(q.kind==='order') drawOrder();
+  if(q.kind==='fill'){var f=app.querySelector('.blank');if(f)f.focus({preventScroll:true});}
+}
+function drawOrder(){
+  var q=S.q,box=document.getElementById('ord');if(!box)return;
+  var slots='<div class="row-ltr">'+q.items.map(function(_,i){
+    return S.picked[i]!==undefined?'<span class="tile pickedtile">'+ar(S.picked[i])+'</span>':'<span class="tile empty">'+ar(i+1)+'</span>';
+  }).join('')+'</div>';
+  var pool='<div class="row-ltr" style="margin-top:14px">'+q.items.map(function(v){
+    var used=S.picked.indexOf(v)>=0||S.answered;
+    return '<button class="tile" data-act="pick" data-v="'+v+'"'+(used?' disabled':'')+'>'+ar(v)+'</button>';
+  }).join('')+'</div>';
+  var undo=S.answered?'':'<div class="actions" style="justify-content:center"><button class="minibtn" data-act="undo">تراجع</button></div>';
+  box.innerHTML=slots+pool+undo;
+}
+var OKMSG=['أحسنت يا '+NAME+'!','ممتاز يا '+NAME+'!','رائع! استمر يا بطل','إجابة صحيحة، أنت نجم!','يا سلام يا '+NAME+'!'];
+var NOMSG=['قريب جدًا يا '+NAME+'! الخطأ يعلّمنا.','لا بأس يا '+NAME+'، ركّز في السؤال القادم.','محاولة شجاعة! نتعلم من الإجابة الصحيحة.'];
+function updChips(){
+  var c=document.getElementById('chips');if(!c)return;
+  c.innerHTML='<span class="chip2">النقاط: '+ar(getPts())+'</span>'+(S.streak>=2?'<span class="chip2 hot">سلسلة '+ar(S.streak)+' متتالية</span>':'');
+}
+function reduced(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function pop(t){
+  if(reduced())return;
+  var d=document.createElement('div');d.className='pop';d.textContent=t;document.body.appendChild(d);
+  setTimeout(function(){d.remove();},950);
+}
+function confetti(){
+  if(reduced())return;
+  var cols=['#F2C040','#43CBC3','#FF7A7A','#7BA7FF','#9BE58B'];
+  for(var i=0;i<46;i++){
+    var d=document.createElement('i');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cols);
+    d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*0.5)+'s';
+    document.body.appendChild(d);(function(x){setTimeout(function(){x.remove();},4200);})(d);
+  }
+}
+function showFeedback(ok,correctHtml,gain){
+  var q=S.q,last=!S.timed&&S.i>=S.plan.length-1;
+  var fb=document.getElementById('fb');if(!fb)return;
+  var h;
+  if(ok){
+    var msg=S.streak>=3?'سلسلة '+ar(S.streak)+' متتالية! أنت مشتعل يا '+NAME:pick(OKMSG);
+    h='<div class="fb ok">'+msg+'<span class="hint2">+'+ar(gain)+' نقطة</span></div>';
+  }else{
+    h='<div class="fb no">'+pick(NOMSG)+'<div class="why">الإجابة الصحيحة: <bdi>'+correctHtml+'</bdi></div>'+(q.explain?'<div class="why">'+q.explain+'</div>':'')+'</div>';
+  }
+  var auto=S.timed&&ok;
+  if(!auto) h+='<div class="fb-go"><div class="actions"><button class="btn" data-act="next" id="nextbtn">'+(last?'عرض النتيجة':'السؤال التالي')+'</button></div></div>';
+  fb.innerHTML=h;
+  if(auto) setTimeout(function(){if(S.view==='quiz'&&S.answered)nextStep();},650);
+  else {var nb=document.getElementById('nextbtn');if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest'});}}
+}
+function record(ok,correctHtml){
+  if(S.answered)return;
+  S.answered=true;S.log.push({key:S.cur,ok:ok});
+  var gain=0;
+  if(ok){S.score++;S.streak++;gain=10+(S.streak>=3?5:0);S.pts+=gain;addPts(gain);pop('+'+ar(gain));}
+  else S.streak=0;
+  if(!S.timed){var pb=document.getElementById('pbar');if(pb)pb.style.width=((S.i+1)/S.plan.length*100)+'%';}
+  else{var tm=document.querySelector('.qmeta span');if(tm)tm.innerHTML='الوقت <b id="tm">'+fmt(Math.max(S.left,0))+'</b> · صحيحة: '+ar(S.score);}
+  updChips();
+  showFeedback(ok,correctHtml,gain);
+}
+function nextStep(){
+  if(S.timed){S.i++;nextQ();return;}
+  if(S.i>=S.plan.length-1){endQuiz();return;}
+  S.i++;nextQ();
+}
+function endQuiz(){
+  if(S.iv){clearInterval(S.iv);S.iv=null;}
+  if(S.stage){
+    var st=STAGES[S.stage-1];
+    S.pct=st.timed?Math.round(S.score/st.target*100):Math.round(S.score/S.plan.length*100);
+    S.passed=S.pct>=(st.timed?100:st.pass);
+    saveBest('stg'+S.stage,S.pct);
+  }else if(S.timed){saveBest('timed',S.score);}
+  else if(S.saveKey){saveBest(S.saveKey,Math.round(S.score/S.plan.length*100));}
+  S.view='result';renderResult();
+}
+function renderResult(){
+  var n=S.log.length,st=S.stage?STAGES[S.stage-1]:null,pct,stars,msg;
+  if(st){pct=S.pct;stars=stageStars(st,pct);}
+  else{pct=S.timed?(n?S.score/n*100:0):S.score/S.plan.length*100;stars=starsFor(pct);}
+  if(st){
+    if(S.passed) msg=S.stage===8?'مبروك يا '+NAME+'! أنت الآن بطل «احسبها صح»':'أحسنت يا '+NAME+'! فتحت المرحلة '+ar(S.stage+1);
+    else msg=st.timed?'تحتاج '+ar(st.target)+' إجابات صحيحة للعبور. أنت قريب يا '+NAME+'!':'تحتاج '+ar(Math.ceil(S.plan.length*st.pass/100))+' إجابات صحيحة للعبور. أنت قريب يا '+NAME+'!';
+  }else msg=pct>=90?'ممتاز يا '+NAME+'! مستوى رائع.':pct>=70?'جيد جدًا يا '+NAME+'. قليل من التدريب وتصبح النتيجة ممتازة.':pct>=50?'بداية جيدة يا '+NAME+'. التكرار يصنع الفرق.':'لا بأس يا '+NAME+'. التدريب المستمر يصنع الفرق.';
+  var h='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+S.title+'</strong><span>النتيجة</span></div></div><section class="res">';
+  if(S.timed) h+='<div class="score">'+ar(S.score)+'</div><div>إجابة صحيحة من '+ar(n)+' سؤالًا</div>';
+  else h+='<div class="score">'+ar(S.score)+' من '+ar(S.plan.length)+'</div>';
+  h+='<div class="bigstars" aria-hidden="true">'+starStr(stars)+'</div><div class="verdict">'+msg+'</div>'+
+     '<div class="hint">نقاط هذه الجولة: +'+ar(S.pts)+' · المجموع: '+ar(getPts())+'</div>';
+  if(S.mockKind){
+    var by={};S.log.forEach(function(e){by[e.key]=by[e.key]||{c:0,n:0};by[e.key].n++;if(e.ok)by[e.key].c++;});
+    h+='<div class="rows">'+Object.keys(by).map(function(k){
+      var r=by[k],good=r.c===r.n;
+      return '<div class="row"><span>'+T[k].t+'</span><span><span class="chip '+(good?'g':'w')+'">'+ar(r.c)+' من '+ar(r.n)+'</span> '+
+        (good?'':'<button class="minibtn" data-act="'+(LESSONS[k]?'learn':'topic')+'" data-key="'+k+'">'+(LESSONS[k]?'شرح الدرس':'تدريب على الدرس')+'</button>')+'</span></div>';
+    }).join('')+'</div>';
+  }
+  h+='<div class="centeracts" style="margin-top:16px">';
+  if(st&&S.passed&&S.stage<8) h+='<button class="btn" data-act="stage" data-n="'+(S.stage+1)+'">المرحلة التالية</button>';
+  h+='<button class="btn'+(st&&S.passed&&S.stage<8?' ghost':'')+'" data-act="again">'+(st?'إعادة المرحلة':'إعادة التدريب')+'</button><button class="btn ghost" data-act="home">الرئيسية</button></div></section>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  if((st&&S.passed)||(!st&&pct>=90))confetti();
+}
+
+/* ---------- interactive lessons ---------- */
+function lb(a,v,t,cls){return '<button class="'+(cls||'lb')+'" data-act="lw" data-a="'+a+'" data-v="'+v+'">'+t+'</button>';}
+function clampN(x,lo,hi){return Math.max(lo,Math.min(hi,x));}
+function mq(items){
+  return {
+    r:function(st){
+      st.i=st.i||0;var h='';
+      if(st.last)h+='<div class="lgood">'+st.last+'</div>';
+      if(st.i>=items.length)return h+'<div class="lgood big">أحسنت يا '+NAME+'! أجبت عن كل الأسئلة ✓</div>';
+      var it=items[st.i];
+      return h+'<div class="lq">'+(it.body||'')+'<div class="lqt">'+it.q+'</div><div class="lopts">'+it.o.map(function(o){return lb('mq',encodeURIComponent(o),o,'lopt');}).join('')+'</div>'+(st.bad?'<div class="lbad">جرّب مرة ثانية، أنت تقدر!</div>':'')+'<div class="hint" style="text-align:center;margin-top:8px">السؤال '+ar(st.i+1)+' من '+ar(items.length)+'</div></div>';
+    },
+    c:function(st,a,v){
+      if(a!=='mq')return;
+      var it=items[st.i||0];if(!it)return;
+      if(decodeURIComponent(v)===it.a){st.last='صحيح! '+(it.w||'');st.i=(st.i||0)+1;st.bad=false;}
+      else st.bad=true;
+    },
+    ok:function(st){return (st.i||0)>=items.length;}
+  };
+}
+function gallery(items,need){
+  return {
+    r:function(st){
+      st.seen=st.seen||{};var cur=st.sel!==undefined?items[st.sel]:null;
+      return '<div class="gal">'+items.map(function(x,i){return '<button class="gi'+(st.sel===i?' on':'')+'" data-act="lw" data-a="g" data-v="'+i+'"><span class="gsv">'+x.svg+'</span><span>'+x.name+'</span></button>';}).join('')+'</div>'+
+        '<div class="ginfo">'+(cur?cur.info:'اضغط على أي شكل لتعرف عنه 👆')+'</div><div class="hint" style="text-align:center">شاهدت '+ar(Math.min(Object.keys(st.seen).length,need))+' من '+ar(need)+'</div>';
+    },
+    c:function(st,a,v){if(a==='g'){st.sel=+v;st.seen=st.seen||{};st.seen[v]=1;}},
+    ok:function(st){return !!st.seen&&Object.keys(st.seen).length>=need;}
+  };
+}
+function sideCounter(){
+  var pts=reg(6,48,60,60,0).map(function(p){return [+p[0],+p[1]];});
+  return {
+    r:function(st){
+      st.m=st.m||{};var cnt=Object.keys(st.m).length;
+      var s='<svg class="cnt" viewBox="0 0 120 120" role="img" aria-label="شكل سداسي"><polygon points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" style="fill:var(--s2)"/>';
+      pts.forEach(function(a,i){
+        var b=pts[(i+1)%6],on=st.m[i];
+        s+='<line data-act="lw" data-a="e" data-v="'+i+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="stroke:'+(on?'#F2C040':'var(--accent)')+';stroke-width:'+(on?9:7)+';stroke-linecap:round;cursor:pointer"/>';
+      });
+      pts.forEach(function(a,i){
+        var b=pts[(i+1)%6],on=st.m[i];if(!on)return;
+        var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+        s+='<circle cx="'+mx+'" cy="'+my+'" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5;pointer-events:none"/><text x="'+mx+'" y="'+my+'" text-anchor="middle" dominant-baseline="central" style="font:700 11px sans-serif;fill:var(--ink);pointer-events:none">'+ar(on)+'</text>';
+      });
+      s+='</svg>';
+      return s+(cnt>=6?'<div class="lgood">عددت '+ar(6)+' أضلاع، فالسداسي له '+ar(6)+' أضلاع و'+ar(6)+' رؤوس ✓</div>':'<div class="ginfo">عدد الأضلاع التي عددتها: '+ar(cnt)+'</div>');
+    },
+    c:function(st,a,v){st.m=st.m||{};if(a==='e'&&!st.m[v])st.m[v]=Object.keys(st.m).length+1;},
+    ok:function(st){return !!st.m&&Object.keys(st.m).length>=6;}
+  };
+}
+function cubeTerms(){
+  var tx={f:'الوجه: سطح مسطّح من أسطح المكعب. للمكعب '+ar(6)+' أوجه.',e:'الحرف: الخط الذي يلتقي عنده وجهان. للمكعب '+ar(12)+' حرفًا.',v:'الرأس: النقطة التي تلتقي فيها الحروف. للمكعب '+ar(8)+' رؤوس.'};
+  return {
+    r:function(st){
+      st.s=st.s||{};
+      var base=poly([[20,45],[75,45],[75,100],[20,100]],'sh1')+poly([[20,45],[40,25],[95,25],[75,45]],'sh2')+poly([[75,45],[95,25],[95,80],[75,100]],'sh3'),ov='';
+      if(st.t==='f')ov='<polygon points="20,45 75,45 75,100 20,100" style="fill:#F2C040;opacity:.85"/>';
+      if(st.t==='e')ov='<line x1="20" y1="45" x2="75" y2="45" style="stroke:#F2C040;stroke-width:7;stroke-linecap:round"/>';
+      if(st.t==='v')ov='<circle cx="75" cy="45" r="7" style="fill:#F2C040"/>';
+      var btn=function(k,n){return lb('t',k,n,'lb'+(st.t===k?' on':''));};
+      return '<div class="figure">'+svgWrap(base+ov)+'</div><div class="groups">'+btn('f','وجه')+btn('e','حرف')+btn('v','رأس')+'</div><div class="ginfo">'+(st.t?tx[st.t]:'اضغط على كلمة لترى مكانها على المكعب 👆')+'</div><div class="hint" style="text-align:center">شاهدت '+ar(Object.keys(st.s).length)+' من '+ar(3)+'</div>';
+    },
+    c:function(st,a,v){st.s=st.s||{};if(a==='t'){st.t=v;st.s[v]=1;}},
+    ok:function(st){return !!st.s&&Object.keys(st.s).length>=3;}
+  };
+}
+function starsW(mode){
+  var d=mode==='d',lo=d?1:2,hi=d?9:12,sp=d?1:2,def=d?3:8;
+  var row=function(k){return '<span class="grp">'+new Array(k+1).join('⭐')+'</span>';};
+  return {
+    r:function(st){
+      if(st.n===undefined)st.n=def;
+      var n=st.n,h='<div class="stp">'+lb('n','-1','−','lstep')+'<span class="lnum">'+ar(n)+'</span>'+lb('n','1','+','lstep')+'</div>';
+      if(d){
+        h+='<div class="groups">'+row(n)+(st.go?'<span class="plus">+</span>'+row(n):'')+'</div>';
+        h+=st.go?'<div class="lgood"><bdi dir="ltr">'+ar(n)+' + '+ar(n)+' = '+ar(2*n)+'</bdi><br>ضعف '+ar(n)+' هو '+ar(2*n)+'</div>':'<div class="actions" style="justify-content:center">'+lb('go','1','ضاعف! ✨','lbig')+'</div>';
+      }else{
+        h+='<div class="groups">'+(st.go?row(n/2)+'<span class="plus">|</span>'+row(n/2):row(n))+'</div>';
+        h+=st.go?'<div class="lgood">نصف '+ar(n)+' هو '+ar(n/2)+'<br>لأن <bdi dir="ltr">'+ar(n/2)+' + '+ar(n/2)+' = '+ar(n)+'</bdi></div>':'<div class="actions" style="justify-content:center">'+lb('go','1','وزّع بالتساوي ✂️','lbig')+'</div>';
+      }
+      return h+'<div class="hint" style="text-align:center">غيّر العدد بالأزرار ثم جرّب مرة ثانية ('+ar(Math.min(st.did||0,2))+' من '+ar(2)+')</div>';
+    },
+    c:function(st,a,v){
+      if(st.n===undefined)st.n=def;
+      if(a==='n'){st.n=clampN(st.n+(+v)*sp,lo,hi);st.go=false;}
+      else if(a==='go'){st.go=true;st.did=(st.did||0)+1;}
+    },
+    ok:function(st){return (st.did||0)>=2;}
+  };
+}
+function bundlesW(){
+  var nm=function(n){return n===1?'عشرة':n===2?'عشرتان':ar(n)+' عشرات';};
+  return {
+    r:function(st){
+      if(st.n===undefined)st.n=3;
+      var n=st.n,b='';for(var i=0;i<n;i++)b+='<span class="bundle">●●●●●●●●●●</span>';
+      return '<div class="stp">'+lb('n','-1','−','lstep')+'<span class="lnum">'+ar(n)+'</span>'+lb('n','1','+','lstep')+'</div><div class="hint" style="text-align:center">في كل مربع عشرة</div><div class="groups">'+b+'</div><div class="lgood"><bdi dir="ltr">'+ar(n)+' × '+ar(10)+' = '+ar(n*10)+'</bdi><br>'+nm(n)+' = '+ar(n*10)+'</div><div class="hint" style="text-align:center">غيّر العدد مرتين ('+ar(Math.min(st.m||0,2))+' من '+ar(2)+')</div>';
+    },
+    c:function(st,a,v){if(st.n===undefined)st.n=3;if(a==='n'){st.n=clampN(st.n+(+v),1,9);st.m=(st.m||0)+1;}},
+    ok:function(st){return (st.m||0)>=2;}
+  };
+}
+function shiftW(){
+  var nums=[7,34,52,85],nm=['مئات','عشرات','آحاد'];
+  return {
+    r:function(st){
+      if(st.n===undefined)st.n=34;
+      var val=st.sh?st.n*10:st.n,d=String(val).split('');while(d.length<3)d.unshift('');
+      var cols=[0,1,2].map(function(i){return '<div class="pcol"><span class="pbox'+(st.sh&&i===2?' newz':'')+'">'+(d[i]===''?'':ar(d[i]))+'</span><span>'+nm[i]+'</span></div>';}).join('');
+      var chips=nums.map(function(x){return lb('n',x,ar(x),'lchip'+(st.n===x?' on':''));}).join(' ');
+      return '<div class="groups">'+chips+'</div><div class="pcols">'+cols+'</div>'+(st.sh?'<div class="lgood"><bdi dir="ltr">'+ar(st.n)+' × '+ar(10)+' = '+ar(val)+'</bdi><br>كل رقم انتقل خانة إلى اليسار، وجاء صفر في خانة الآحاد.</div>':'<div class="actions" style="justify-content:center">'+lb('sh','1','× ١٠ ✨','lbig')+'</div>')+'<div class="hint" style="text-align:center">جرّب مع عددين مختلفين ('+ar(Math.min(st.p||0,2))+' من '+ar(2)+')</div>';
+    },
+    c:function(st,a,v){if(st.n===undefined)st.n=34;if(a==='n'){st.n=+v;st.sh=false;}else if(a==='sh'){st.sh=true;st.p=(st.p||0)+1;}},
+    ok:function(st){return (st.p||0)>=2;}
+  };
+}
+function builderW(){
+  var targets=[253,406],cols=['مئات','عشرات','آحاد'],cls=['h','t','o'],mult=[100,10,1];
+  return {
+    r:function(st){
+      st.d=st.d||[0,0,0];st.k=st.k||0;
+      var val=st.d[0]*100+st.d[1]*10+st.d[2];
+      var cs=[0,1,2].map(function(i){
+        var b='';for(var j=0;j<st.d[i];j++)b+='<i class="bk '+cls[i]+'"></i>';
+        return '<div class="bcol"><div class="bname">'+cols[i]+'</div><div class="bblocks">'+b+'</div><div class="stp">'+lb('p',i+':-1','−','lstep')+'<span class="lnum">'+ar(st.d[i])+'</span>'+lb('p',i+':1','+','lstep')+'</div></div>';
+      }).join('');
+      var top=st.k<2?'<div class="ginfo">المطلوب: كوّن العدد <b>'+ar(targets[st.k])+'</b></div>':'<div class="lgood big">أحسنت يا '+NAME+'! كوّنت الأعداد المطلوبة ✓</div>';
+      return top+(st.msg?'<div class="lgood">'+st.msg+'</div>':'')+'<div class="bld">'+cs+'</div><div class="lnum big" style="text-align:center">'+ar(val)+'</div><div class="hint" style="text-align:center">المربع الكبير = مئة · العمود = عشرة · النقطة = واحد</div>';
+    },
+    c:function(st,a,v){
+      st.d=st.d||[0,0,0];st.k=st.k||0;
+      if(a!=='p')return;
+      var pr=v.split(':'),i=+pr[0];st.d[i]=clampN(st.d[i]+(+pr[1]),0,9);
+      var val=st.d[0]*100+st.d[1]*10+st.d[2];
+      if(st.k<2&&val===targets[st.k]){st.msg='ممتاز! كوّنت '+ar(val)+' ✓';st.k++;st.d=[0,0,0];}
+      else st.msg='';
+    },
+    ok:function(st){return (st.k||0)>=2;}
+  };
+}
+function digitsW(){
+  var ds=[3,6,5],nm=['المئات','العشرات','الآحاد'],mult=[100,10,1];
+  return {
+    r:function(st){
+      st.s=st.s||{};
+      var btns=ds.map(function(d,i){return '<button class="dg'+(st.sel===i?' on':'')+'" data-act="lw" data-a="d" data-v="'+i+'">'+ar(d)+'</button>';}).join('');
+      var info=st.sel!==undefined?'الرقم '+ar(ds[st.sel])+' في خانة '+nm[st.sel]+' ← قيمته <b>'+ar(ds[st.sel]*mult[st.sel])+'</b>':'اضغط على كل رقم من أرقام العدد '+ar(365)+' 👆';
+      var done=Object.keys(st.s).length>=3;
+      return '<div class="pcols">'+btns+'</div><div class="pcols" style="margin-top:6px">'+nm.map(function(n){return '<div class="pcol" style="width:72px">'+n+'</div>';}).join('')+'</div><div class="ginfo">'+info+'</div>'+(done?'<div class="lgood"><bdi dir="ltr">'+ar(365)+' = '+ar(300)+' + '+ar(60)+' + '+ar(5)+'</bdi></div>':'<div class="hint" style="text-align:center">شاهدت '+ar(Object.keys(st.s).length)+' من '+ar(3)+'</div>');
+    },
+    c:function(st,a,v){st.s=st.s||{};if(a==='d'){st.sel=+v;st.s[v]=1;}},
+    ok:function(st){return !!st.s&&Object.keys(st.s).length>=3;}
+  };
+}
+var fig2=function(k){return '<div class="figure">'+svg2d(k)+'</div>';};
+var g2=SH2.map(function(x){
+  var extra=x.k==='sq'?' أضلاعه الأربعة متساوية.':x.k==='rect'?' ضلعان طويلان وضلعان قصيران.':'';
+  return {svg:svg2d(x.k),name:x.n,info:x.s?x.n+': '+ar(x.s)+' أضلاع و'+ar(x.v)+' رؤوس.'+extra:'الدائرة: ليس لها أضلاع ولا رؤوس، وحافتها كلها منحنية.'};
+});
+var g3=[
+ {k:'cube',n:'المكعب',i:'المكعب: '+ar(6)+' أوجه و'+ar(12)+' حرفًا و'+ar(8)+' رؤوس. مثل حجر النرد 🎲'},
+ {k:'cuboid',n:'متوازي المستطيلات',i:'متوازي المستطيلات: '+ar(6)+' أوجه و'+ar(12)+' حرفًا و'+ar(8)+' رؤوس. مثل صندوق الكرتون 📦'},
+ {k:'sphere',n:'الكرة',i:'الكرة: سطحها منحنٍ كله، بلا رؤوس ولا حروف. مثل كرة القدم ⚽'},
+ {k:'cyl',n:'الأسطوانة',i:'الأسطوانة: لها وجهان دائريان وسطح منحنٍ. مثل علبة المعدن 🥫'},
+ {k:'cone',n:'المخروط',i:'المخروط: له وجه دائري واحد ورأس واحد. مثل قمع الآيس كريم 🍦'},
+ {k:'pyr',n:'الهرم',i:'الهرم: '+ar(5)+' أوجه و'+ar(5)+' رؤوس.'}
+].map(function(x){return {svg:svg3d(x.k),name:x.n,info:x.i};});
+var LESSONS={
+ shapes2d:{steps:[
+  {h:'تعرّف على الأشكال',p:'هذه أشكال مسطّحة، نراها على الورقة. اضغط على الأشكال لتعرف اسم كل شكل وعدد أضلاعه ورؤوسه.',w:gallery(g2,4)},
+  {h:'عُدّ الأضلاع',p:'الضلع هو الخط المستقيم الذي يحيط بالشكل. الرأس هو الزاوية التي يلتقي فيها ضلعان. اضغط على كل ضلع لتعدّه.',w:sideCounter()},
+  {h:'اختبر نفسك',p:'المربع أضلاعه الأربعة متساوية. المستطيل له ضلعان طويلان وضلعان قصيران. الدائرة ليس لها أضلاع.',w:mq([
+    {body:fig2('sq'),q:'أضلاعه الأربعة متساوية. ما اسمه؟',o:['المربع','المستطيل','المثلث'],a:'المربع',w:'المربع أضلاعه الأربعة متساوية.'},
+    {body:fig2('rect'),q:'ضلعان طويلان وضلعان قصيران. ما اسمه؟',o:['المربع','المستطيل','الخماسي'],a:'المستطيل',w:'هذا المستطيل.'},
+    {body:fig2('circle'),q:'كم ضلعًا للدائرة؟',o:['٠','٣','٤'],a:'٠',w:'الدائرة ليس لها أضلاع.'},
+    {body:fig2('tri'),q:'كم رأسًا للمثلث؟',o:['٣','٤','٦'],a:'٣',w:'المثلث له ٣ أضلاع و٣ رؤوس.'}
+  ])}
+ ]},
+ shapes3d:{steps:[
+  {h:'تعرّف على المجسّمات',p:'المجسّم شكل نمسكه بأيدينا، ولا يكون مسطّحًا. اضغط على كل مجسّم لتعرف عنه.',w:gallery(g3,4)},
+  {h:'الوجه والحرف والرأس',p:'هذه الكلمات الثلاث تصف المكعب. اضغط على كل كلمة لترى مكانها.',w:cubeTerms()},
+  {h:'اختبر نفسك',p:'ابحث عن الأشكال في البيت: النرد مكعب، والكرة كرة، وعلبة المعدن أسطوانة.',w:mq([
+    {body:'<div class="objbig">🎲</div>',q:'حجر النرد يشبه أي مجسّم؟',o:['المكعب','الكرة','المخروط'],a:'المكعب',w:'النرد مكعب.'},
+    {body:'<div class="objbig">⚽</div>',q:'كرة القدم تشبه أي مجسّم؟',o:['الأسطوانة','الكرة','المكعب'],a:'الكرة',w:'سطحها منحنٍ كله.'},
+    {body:'<div class="objbig">🥫</div>',q:'علبة المعدن تشبه أي مجسّم؟',o:['المخروط','الكرة','الأسطوانة'],a:'الأسطوانة',w:'لها وجهان دائريان.'},
+    {body:'<div class="objbig">🍦</div>',q:'قمع الآيس كريم يشبه أي مجسّم؟',o:['المخروط','الأسطوانة','الهرم'],a:'المخروط',w:'له رأس واحد.'},
+    {q:'كم وجهًا للمكعب؟',o:['٤','٦','٨'],a:'٦',w:'للمكعب ٦ أوجه.'}
+  ])}
+ ]},
+ doublehalf:{steps:[
+  {h:'الضعف',p:'ضعف العدد يعني أن نأخذه مرتين. غيّر عدد النجوم ثم اضغط «ضاعف».',w:starsW('d')},
+  {h:'النصف',p:'نصف العدد يعني أن نقسمه إلى مجموعتين متساويتين. غيّر العدد ثم اضغط «وزّع».',w:starsW('h')},
+  {h:'أعداد أكبر',p:'نفصل العشرات عن الآحاد. ضعف ٢٣: ضعف ٢٠ = ٤٠ ، وضعف ٣ = ٦ ، ثم ٤٠ + ٦ = ٤٦ . ونفعل الشيء نفسه مع النصف.',w:mq([
+    {q:'ما ضعف ١٤؟',o:['٢٨','٢٤','٣٤'],a:'٢٨',w:'ضعف ١٠ = ٢٠ وضعف ٤ = ٨ ← ٢٨.'},
+    {q:'ما ضعف ٢٦؟',o:['٤٦','٥٢','٦٢'],a:'٥٢',w:'ضعف ٢٠ = ٤٠ وضعف ٦ = ١٢ ← ٥٢.'},
+    {q:'ما نصف ٤٨؟',o:['٢٢','٢٤','٤٤'],a:'٢٤',w:'نصف ٤٠ = ٢٠ ونصف ٨ = ٤ ← ٢٤.'},
+    {q:'ما نصف ٦٦؟',o:['٣٣','٣٠','٣٦'],a:'٣٣',w:'نصف ٦٠ = ٣٠ ونصف ٦ = ٣ ← ٣٣.'}
+  ])},
+  {h:'العكس',p:'الضعف والنصف عكس بعضهما: ضعف ٥ = ١٠ ، ونصف ١٠ = ٥ .',w:mq([
+    {q:'ضعف عدد يساوي ٢٠. ما هذا العدد؟',o:['١٠','٤٠','٢٢'],a:'١٠',w:'ضعف ١٠ = ٢٠.'},
+    {q:'نصف عدد يساوي ٦. ما هذا العدد؟',o:['٣','١٢','٦'],a:'١٢',w:'نصف ١٢ = ٦.'}
+  ])}
+ ]},
+ mult10:{steps:[
+  {h:'عشرة في كل مجموعة',p:'الضرب في ١٠ يعني أن نأخذ العدد من العشرات. ٣ × ١٠ تعني ٣ مجموعات في كل مجموعة ١٠.',w:bundlesW()},
+  {h:'السرّ: صفر على اليمين',p:'عند الضرب في ١٠ تنتقل أرقام العدد خانة إلى اليسار، ويأتي صفر في الآحاد. اختر عددًا ثم اضغط «× ١٠».',w:shiftW()},
+  {h:'كم عشرة؟',p:'لنعرف كم عشرة في عدد، ننظر إلى رقم العشرات: ٧٠ = ٧ عشرات.',w:mq([
+    {q:'كم عشرة في ٥٠؟',o:['٥','١٥','٥٠'],a:'٥',w:'٥٠ = ٥ عشرات.'},
+    {q:'كم عشرة في ٨٠؟',o:['٨','١٨','٨٠'],a:'٨',w:'٨٠ = ٨ عشرات.'},
+    {q:'كم عشرة في ٢٣٠؟',o:['٢٣','٣٢','٢٣٠'],a:'٢٣',w:'٢٣٠ = ٢٣ عشرة.'}
+  ])},
+  {h:'اختبر نفسك',p:'انتبه: ٦ × ١٠ = ٦٠ ، وليس ١٦ ولا ٦٠٠ .',w:mq([
+    {q:'٦ × ١٠ = ؟',o:['٦٠','١٦','٦٠٠'],a:'٦٠',w:'نضيف صفرًا: ٦٠.'},
+    {q:'٣٧ × ١٠ = ؟',o:['٣٧٠٠','٣٧٠','٤٧'],a:'٣٧٠',w:'نضيف صفرًا: ٣٧٠.'},
+    {q:'٩٠ = ؟ × ١٠',o:['٩','٩٠٠','١٠٠'],a:'٩',w:'٩ × ١٠ = ٩٠.'}
+  ])}
+ ]},
+ place:{steps:[
+  {h:'ابنِ العدد بالمكعبات',p:'العدد من ٣ خانات: مئات وعشرات وآحاد. استخدم الأزرار + و − لتكوّن العدد المطلوب.',w:builderW()},
+  {h:'قيمة الرقم حسب مكانه',p:'الرقم نفسه تتغير قيمته حسب الخانة التي يقف فيها. اضغط على أرقام العدد ٣٦٥.',w:digitsW()},
+  {h:'اختبر نفسك',p:'قيمة الرقم = الرقم × قيمة خانته. مثلًا ٤ في خانة العشرات قيمته ٤٠.',w:mq([
+    {q:'ما قيمة الرقم ٤ في العدد ٢٤٧؟',o:['٤','٤٠','٤٠٠'],a:'٤٠',w:'٤ في العشرات ← ٤٠.'},
+    {q:'ما قيمة الرقم ٥ في العدد ٥١٢؟',o:['٥','٥٠','٥٠٠'],a:'٥٠٠',w:'٥ في المئات ← ٥٠٠.'},
+    {q:'ما قيمة الرقم ٧ في العدد ٣٨٧؟',o:['٧','٧٠','٧٠٠'],a:'٧',w:'٧ في الآحاد ← ٧.'}
+  ])},
+  {h:'اكتب العدد',p:'اجمع المئات والعشرات والآحاد لتكوّن العدد.',w:mq([
+    {q:'٥ مئات + ٣ عشرات + ٧ آحاد = ؟',o:['٥٣٧','٧٣٥','٣٧٥'],a:'٥٣٧',w:'٥٠٠ + ٣٠ + ٧ = ٥٣٧.'},
+    {q:'٢٠٠ + ٦٠ + ١ = ؟',o:['٢١٦','٢٦١','٦٢١'],a:'٢٦١',w:'٢ مئات و٦ عشرات وواحد.'},
+    {q:'ما الرقم في خانة العشرات في العدد ٨٤٦؟',o:['٨','٤','٦'],a:'٤',w:'٨ مئات و٤ عشرات و٦ آحاد.'}
+  ])}
+ ]}
+};
+function startLearn(key){if(S.iv){clearInterval(S.iv);S.iv=null;}S={view:'learn',key:key,step:0,st:[]};renderLearn();}
+function renderLearn(){
+  var L=LESSONS[S.key],n=L.steps.length,i=S.step,tp=T[S.key];
+  var h='<div class="qtop"><button class="back" data-act="home">→ الرئيسية</button><div class="qmeta"><strong>'+tp.t+'</strong><span>'+(i>=n?'انتهى الشرح':'الشرح · '+ar(i+1)+' من '+ar(n))+'</span></div></div><div class="bar"><i style="width:'+Math.min(100,i/n*100)+'%"></i></div>';
+  if(i>=n){
+    h+='<section class="qcard lesson"><div class="lh">أحسنت يا '+NAME+'! 🎉</div><p class="lp">خلّصت شرح «'+tp.t+'». هذا ملخّص سريع:</p><ul class="lsum">'+tp.tips.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="lgood">الآن جرّب بنفسك: ٣ أسئلة معها تلميحات، ثم التدريب الكامل.</div><div class="actions"><button class="btn" data-act="try" data-key="'+S.key+'">جرّب ٣ أسئلة</button><button class="btn" data-act="topic" data-key="'+S.key+'">ابدأ التدريب (١٠ أسئلة)</button><button class="btn ghost" data-act="ln" data-v="-99">أعد الشرح</button></div></section>';
+    app.innerHTML=h;window.scrollTo(0,0);confetti();return;
+  }
+  var s=L.steps[i];S.st[i]=S.st[i]||{};
+  h+='<section class="qcard lesson"><div class="lh">'+s.h+'</div><p class="lp">'+s.p+'</p><div class="lw" id="lw">'+(s.w?s.w.r(S.st[i]):'')+'</div><div class="lhint" id="lhint"></div><div class="actions lnav">'+(i>0?'<button class="btn ghost" data-act="ln" data-v="-1">السابق →</button>':'<span></span>')+'<button class="btn" id="lnext" data-act="ln" data-v="1">'+(i===n-1?'أنهِ الشرح':'← التالي')+'</button></div></section>';
+  app.innerHTML=h;window.scrollTo(0,0);syncNext();
+}
+function syncNext(){
+  var s=LESSONS[S.key].steps[S.step],st=S.st[S.step],ok=!s.w||s.w.ok(st),b=document.getElementById('lnext'),hh=document.getElementById('lhint');
+  if(b)b.disabled=!ok;if(hh)hh.textContent=ok?'':'جرّب بنفسك أولًا، ثم يفتح زر «التالي».';
+}
+function lessonClick(a,v){
+  var s=LESSONS[S.key].steps[S.step],st=S.st[S.step];if(!s||!s.w)return;
+  s.w.c(st,a,v);var lw=document.getElementById('lw');if(lw)lw.innerHTML=s.w.r(st);syncNext();
+}
+function startTry(key){begin({title:'جرّب بنفسك · '+T[key].t,plan:[key,key,key],openTips:true,again:{type:'try',key:key}});}
+
+/* ---------- events ---------- */
+function startTopic(key){begin({title:T[key].t,plan:Array.apply(null,Array(10)).map(function(){return key;}),saveKey:key,again:{type:'topic',key:key}});}
+function startMock(kind){
+  var sec=SECTIONS.filter(function(s){return s.mock===kind;})[0],plan=[];
+  sec.keys.forEach(function(k){for(var i=0;i<sec.mockPer;i++)plan.push(k);});
+  begin({title:MOCKS[kind].title,plan:shuffle(plan),saveKey:MOCKS[kind].key,mockKind:kind,again:{type:'mock',kind:kind}});
+}
+function startTimed(){begin({title:'تحدّي دقيقتين',timed:120,again:{type:'timed'}});}
+function startStage(n){
+  var st=STAGES[n-1],o={title:'المرحلة '+ar(n)+' · '+st.t,stage:n,again:{type:'stage',n:n}};
+  if(st.timed)o.timed=st.timed;
+  else o.plan=Array.apply(null,Array(st.len)).map(function(){return 'stg'+n;});
+  begin(o);
+}
+
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  var act=b.getAttribute('data-act'),q=S.q;
+  if(act==='home'){if(S.iv){clearInterval(S.iv);S.iv=null;}S={view:'home'};renderHome();}
+  else if(act==='topic')startTopic(b.getAttribute('data-key'));
+  else if(act==='learn')startLearn(b.getAttribute('data-key'));
+  else if(act==='lw')lessonClick(b.getAttribute('data-a'),b.getAttribute('data-v'));
+  else if(act==='ln'){var lv=+b.getAttribute('data-v');if(lv===-99){S.step=0;S.st=[];}else S.step=Math.max(0,S.step+lv);renderLearn();}
+  else if(act==='try')startTry(b.getAttribute('data-key'));
+  else if(act==='mock')startMock(b.getAttribute('data-kind'));
+  else if(act==='timed')startTimed();
+  else if(act==='stage')startStage(+b.getAttribute('data-n'));
+  else if(act==='again'){var a=S.again;if(a.type==='topic')startTopic(a.key);else if(a.type==='try')startTry(a.key);else if(a.type==='mock')startMock(a.kind);else if(a.type==='stage')startStage(a.n);else startTimed();}
+  else if(act==='next')nextStep();
+  else if(act==='opt'&&!S.answered){
+    var o=q.options[+b.getAttribute('data-i')],ok=o.v===q.answer;
+    var btns=app.querySelectorAll('.opt');
+    btns.forEach(function(x,i){x.disabled=true;if(q.options[i].v===q.answer)x.classList.add('correct');});
+    if(!ok)b.classList.add('wrong');
+    var right=q.options.filter(function(x){return x.v===q.answer;})[0];
+    record(ok,right.t);
+  }
+  else if(act==='check'&&!S.answered)checkFill();
+  else if(act==='pick'&&!S.answered){
+    var v=+b.getAttribute('data-v');
+    if(S.picked.indexOf(v)<0)S.picked.push(v);
+    if(S.picked.length===q.items.length){
+      var ok2=S.picked.join()===q.answer.join();
+      S.answered=false;
+      drawOrder();
+      var ans='<span dir="ltr">'+q.answer.map(ar).join(' ، ')+'</span>';
+      record(ok2,ans);
+      drawOrder();
+      app.querySelectorAll('#ord .pickedtile').forEach(function(t){t.style.borderColor=ok2?'var(--good)':'var(--bad)';});
+    }else drawOrder();
+  }
+  else if(act==='undo'&&!S.answered){S.picked.pop();drawOrder();}
+});
+function checkFill(){
+  var q=S.q,inputs=[].slice.call(app.querySelectorAll('.blank')),msg=document.getElementById('msg');
+  var empty=inputs.filter(function(i){return !i.value.trim();})[0];
+  if(empty){if(msg)msg.textContent='اكتب الإجابة في كل مربع أولًا.';empty.focus();return;}
+  var ok=true;
+  inputs.forEach(function(inp,idx){
+    var good=toLat(inp.value).replace(/\D/g,'')===q.answers[idx];
+    inp.classList.add(good?'ok':'no');inp.disabled=true;if(!good)ok=false;
+  });
+  if(msg)msg.textContent='';
+  var chk=app.querySelector('[data-act="check"]');if(chk)chk.disabled=true;
+  record(ok,'<span dir="ltr">'+q.answers.map(ar).join(' ، ')+'</span>');
+}
+app.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('blank')){t.value=ar(toLat(t.value).replace(/\D/g,'').slice(0,4));}
+});
+app.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(e.key==='Enter'&&t.classList&&t.classList.contains('blank')){
+    e.preventDefault();
+    var all=[].slice.call(app.querySelectorAll('.blank')),i=all.indexOf(t);
+    if(i<all.length-1)all[i+1].focus();else checkFill();
+  }
+});
+
+renderHome();
+})();
+</script>
+
+</body></html>
