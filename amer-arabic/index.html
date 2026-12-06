@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مذاكرة لغتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e8;--ink:#23304a;--mut:#6b7690;--card:#fff;--line:#eadfc4;--pri:#0f8b8d;--ok:#1e9e5a;--bad:#d64545;--gold:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:19px;line-height:1.7;padding:14px max(14px,env(safe-area-inset-left)) 40px}
+#app{max-width:680px;margin:auto}
+h1,h2,h3{margin:.2em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.hello{font-size:1.5rem;font-weight:800}
+.rank{background:var(--pri);color:#fff;border-radius:99px;padding:2px 14px;font-size:.9rem;font-weight:700;white-space:nowrap}
+.bar{height:12px;background:#efe6cf;border-radius:9px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#0f8b8d);border-radius:9px;transition:width .4s}
+.small{font-size:.85rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.lc{border:3px solid var(--c,#0f8b8d);border-radius:20px;background:#fff;padding:12px;text-align:right;cursor:pointer;font:inherit;color:inherit;display:block;width:100%}
+.lc:active{transform:scale(.98)}
+.lc b{font-size:1.05rem;display:block}.lc .em{font-size:2rem}
+.st{letter-spacing:2px;color:var(--gold);font-size:1.1rem}
+.btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer;margin:6px 4px 0 0;font-size:1.05rem}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.btn:disabled{opacity:.4}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1.2rem;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#e3f7ea;border-color:var(--ok)}.opt.no{background:#fde8e8;border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.q{font-size:1.3rem;font-weight:800}
+.pass{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.3rem;line-height:2.1;background:#fffdf4;border:2px dashed #e5cf8e;border-radius:16px;padding:12px 14px;margin:8px 0}
+details.pp summary{cursor:pointer;color:var(--pri);font-weight:800}
+.fb{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.fb.ok{background:#e3f7ea;color:#146c3e}.fb.no{background:#fde8e8;color:#8f2b2b}
+.big{font-size:3.2rem;text-align:center}
+.ex{font-size:1.5rem;font-weight:800;text-align:center;color:var(--pri);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:44px}
+.chip{font:inherit;font-weight:800;font-size:1.15rem;background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--pri);background:#e2f5f5}.chip.bad{border-color:var(--bad);background:#fde8e8}.chip.ok{border-color:var(--ok);background:#e3f7ea}
+.bk{border:3px solid var(--bc,#0f8b8d);border-radius:16px;padding:8px;margin:8px 0;cursor:pointer;background:#fff}
+.bk h4{margin:0 0 2px;color:var(--bc,#0f8b8d)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt .chip{width:100%}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{background:none;border:0;font:inherit;color:var(--pri);font-weight:800;cursor:pointer;padding:4px}
+.tag{display:inline-block;background:#fff1cf;border-radius:10px;padding:0 10px;font-size:.85rem;font-weight:700}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);const app=$('#app');
+function load(){try{return Object.assign({pts:0,stars:{}},JSON.parse(localStorage.getItem('amer-arabic')||'{}'))}catch(e){return{pts:0,stars:{}}}}
+let S=load();function save(){try{localStorage.setItem('amer-arabic',JSON.stringify(S))}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RANKS=[[0,'مبتدئ 🌱'],[80,'نشيط ⭐'],[200,'متميز 🌟'],[400,'بطل اللغة 🏆']];
+const rank=()=>{let r=RANKS[0],n=null;for(const x of RANKS){if(S.pts>=x[0])r=x}n=RANKS.find(x=>x[0]>S.pts);return{r:r[1],n}};
+const F=(q,a,w,e,p)=>({t:'mcq',q,a,o:[a,...w],e,p});
+const M=(title,pairs,p)=>({t:'match',q:title,pairs,p});
+const SO=(q,b,items,e)=>({t:'sort',q,b,items,e});
+/* ---------- النصوص ---------- */
+const P={
+bee:{h:'النَّحْلَةُ الصَّغِيرَةُ',x:'أَنَا نَحْلَةٌ صَغِيرَةٌ. أَنَا دَائِمًا سَعِيدَةٌ. أَطِيرُ بَيْنَ الزُّهُورِ. أَصْنَعُ الْعَسَلَ اللَّذِيذَ. أَلْعَبُ مَعَ صَدِيقَتِي الْفَرَاشَةِ. أُحِبُّ الْجَمِيعَ مَا عَدَا الدُّبَّ الطَّمَّاعَ، فَهُوَ يَسْرِقُ الْعَسَلَ. عِنْدَمَا أَرَاهُ، أُلَاحِقُهُ لِأَقْرِصَهُ.'},
+omar:{h:'عُمَرُ وَعَنْتَرُ',x:'عُمَرُ وَلَدٌ صَغِيرٌ وَعَنْتَرُ كَلْبٌ كَبِيرٌ. هُمَا يَعِيشَانِ فِي غُرْفَةٍ وَاحِدَةٍ. عُمَرُ يَنَامُ عَلَى سَرِيرٍ صَغِيرٍ، أَمَّا عَنْتَرُ فَيَنَامُ عَلَى سَرِيرٍ كَبِيرٍ. عُمَرُ يَجْلِسُ عَلَى كُرْسِيٍّ صَغِيرٍ، أَمَّا عَنْتَرُ فَيَجْلِسُ عَلَى كُرْسِيٍّ كَبِيرٍ. عُمَرُ يَأْكُلُ فِي صَحْنٍ صَغِيرٍ، أَمَّا عَنْتَرُ فَيَأْكُلُ فِي صَحْنٍ كَبِيرٍ. وَلَكِنْ، عِنْدَمَا تَخْبِزُ مَامَا كَعْكَةَ الشُّوكُولَاتَةِ، فَإِنَّ عُمَرَ يَأْخُذُ قِطْعَةً كَبِيرَةً، أَمَّا عَنْتَرُ فَيَأْخُذُ قِطْعَةً صَغِيرَةً.'},
+fisher:{h:'قِصَّةُ الصَّيَّادِ',x:'خَالِدٌ صَيَّادٌ مَاهِرٌ. يَرْكَبُ قَارِبَهُ فِي النَّهْرِ وَيُلْقِي شَبَكَةَ الصَّيْدِ. ثُمَّ يَنْتَظِرُ أَنْ يَقَعَ السَّمَكُ فِي الشَّبَكَةِ. وَفِي يَوْمٍ مِنَ الْأَيَّامِ، انْتَظَرَ خَالِدٌ وَانْتَظَرَ، وَلَكِنَّهُ لَمْ يَصْطَدْ أَيَّ سَمَكَةٍ. وَبَعْدَ وَقْتٍ طَوِيلٍ، شَاهَدَ خَالِدٌ فَقَاقِيعَ تَسْبَحُ نَحْوَ الْقَارِبِ. مَا هَذَا الشَّيْءُ الْكَبِيرُ؟ إِنَّهُ تِمْسَاحٌ جَائِعٌ يُرِيدُ أَكْلَ خَالِدٍ. أَسْرَعَ خَالِدٌ بِالتَّجْدِيفِ هَارِبًا مِنَ التِّمْسَاحِ حَتَّى وَصَلَ إِلَى ضِفَّةِ النَّهْرِ. عَادَ خَالِدٌ إِلَى الْمَنْزِلِ بِدُونِ سَمَكٍ، وَلَكِنَّهُ لَمْ يَكُنْ حَزِينًا. بَلْ كَانَ سَعِيدًا، لِأَنَّهُ نَجَحَ فِي الْهَرَبِ مِنَ التِّمْسَاحِ الْجَائِعِ.'},
+tree:{h:'الشَّيْخُ وَالصَّبِيُّ',x:'مَرَّ وَلَدٌ صَغِيرٌ بِشَيْخٍ كَبِيرٍ يَغْرِسُ شَجَرَةً. قَالَ الْوَلَدُ: الشَّجَرَةُ تَحْتَاجُ إِلَى سَنَوَاتٍ قَبْلَ أَنْ تُثْمِرَ وَأَنْتَ شَيْخٌ عَجُوزٌ. قَالَ الشَّيْخُ: الْكِبَارُ يَغْرِسُونَ الْأَشْجَارَ وَالصِّغَارُ يَأْكُلُونَ الثَّمَرَ؛ وَقَدْ غَرَسَ النَّاسُ قَبْلِي فَأَكَلْتُ، وَأَنَا الْآنَ أَغْرِسُ لِيَأْكُلَ الْآخَرُونَ مِنْ غَرْسِي.'},
+trip:{h:'رِحْلَةُ حَمَدٍ',x:'خَرَجَ حَمَدٌ مَعَ أَصْحَابِهِ فِي رِحْلَةٍ سِيَاحِيَّةٍ مَمْلُوءَةٍ بِالْفَرَحِ وَالسُّرُورِ إِلَى مُحَافَظَةِ مُسَنْدَمَ مُتَوَجِّهِينَ إِلَى وِلَايَةِ خَصَبَ.'}
+};
+/* ---------- الدرس 1: مفرد / مثنى / جمع ---------- */
+const T=[['كتاب','كتابان','كتب'],['صديق','صديقان','أصدقاء'],['مدرسة','مدرستان','مدارس'],['ولد','ولدان','أولاد'],['علبة','علبتان','علب'],['شجرة','شجرتان','أشجار'],['قلم','قلمان','أقلام'],['بنت','بنتان','بنات'],['طالب','طالبان','طلاب']];
+const N=['مفرد','مثنى','جمع'];const NE=['تدل على واحد','تدل على اثنين','تدل على ثلاثة فأكثر'];
+const tq=(i,f,t)=>F(`ما ${N[t]} كلمة (${T[i][f]})؟`,T[i][t],T[i].filter((_,k)=>k!=t),`${N[t]} (${T[i][f]}) هو: ${T[i][t]}`);
+const ty=(i,k)=>F(`ما نوع كلمة (${T[i][k]})؟`,N[k],N.filter((_,j)=>j!=k),`(${T[i][k]}) ${NE[k]}، فهي ${N[k]}.`);
+const L1=[ty(3,2),ty(1,1),ty(2,0),tq(0,2,0),tq(1,0,1),tq(5,0,2),tq(4,1,0),tq(3,0,1),tq(8,0,2),
+ F('ما مفرد (تلاميذ)؟','تلميذ',['تلميذان','تلميذات'],'مفرد (تلاميذ) هو تلميذ'),
+ F('ما مفرد (ناجحات)؟','ناجحة',['ناجحتان','ناجحون'],'مفرد (ناجحات) هو ناجحة'),
+ F('ما مفرد (جديدان)؟','جديد',['جديدة','جدد'],'(جديدان) مثنى، ومفردها جديد'),
+ SO('صنّف الكلمات: ضع كل كلمة في مكانها',['مفرد','مثنى','جمع'],[['بنت',0],['قطة',0],['كتاب',0],['شجرتان',1],['قلمان',1],['ولدين',1],['زهور',2],['أطباء',2],['عصافير',2]],'المفرد واحد، والمثنى ينتهي بـ (ان) أو (ين)، والجمع ثلاثة فأكثر.'),
+ M('صِل المفرد بجمعه',[['كتاب','كتب'],['ولد','أولاد'],['شجرة','أشجار'],['بنت','بنات']])];
+/* ---------- الدرس 2: التنوين ---------- */
+const W=[['سيف','سيفٌ','سيفٍ','سيفًا'],['جميل','جميلٌ','جميلٍ','جميلًا'],['حديقة','حديقةٌ','حديقةٍ','حديقةً'],['سماء','سماءٌ','سماءٍ','سماءً'],['معلم','معلمٌ','معلمٍ','معلمًا'],['عالم','عالمٌ','عالمٍ','عالمًا'],['صورة','صورةٌ','صورةٍ','صورةً'],['نوم','نومٌ','نومٍ','نومًا']];
+const TN=['بالضم','بالكسر','بالفتح'];
+const wq=(i,k)=>F(`أيّ كلمة منوّنة تنوينًا ${TN[k]}؟`,W[i][k+1],[1,2,3].filter(j=>j!=k+1).map(j=>W[i][j]).concat([]),`تنوين ${TN[k]} في (${W[i][0]}): ${W[i][k+1]}`);
+const wt=(i,k)=>F(`ما نوع التنوين في (${W[i][k+1]})؟`,'تنوين '+TN[k],TN.filter((_,j)=>j!=k).map(x=>'تنوين '+x),`(${W[i][k+1]}) آخرها علامة تنوين ${TN[k]}.`);
+const L2=[wq(0,0),wq(1,1),wq(2,2),wq(3,2),wq(4,0),wq(5,1),wq(7,2),wt(6,2),wt(1,2),wt(4,1),wt(0,0),
+ F('كلمة (حديقة) تنتهي بتاء مربوطة. كيف ننوّنها بالفتح؟','حديقةً',['حديقةًا','حديقًا'],'مع التاء المربوطة نضع فتحتين فقط من غير ألف: حديقةً'),
+ SO('ضع كل كلمة تحت نوع تنوينها',['تنوين بالضم','تنوين بالكسر','تنوين بالفتح'],[['سيفٌ',0],['معلمٌ',0],['نومٌ',0],['جميلٍ',1],['عالمٍ',1],['حديقةٍ',1],['مسجدًا',2],['سماءً',2],['صورةً',2]],'الضم ـٌ ، الكسر ـٍ ، الفتح ـً')];
+/* ---------- القصص ---------- */
+const L3=[
+ F('من صديقة النحلة؟','الفراشة',['الدب','الزهرة'],'«ألعب مع صديقتي الفراشة»','bee'),
+ F('ماذا تصنع النحلة؟','العسل اللذيذ',['الكعك','الخبز'],'«أصنع العسل اللذيذ»','bee'),
+ F('لماذا لا تحب النحلة الدب؟','لأنه يسرق العسل',['لأنه صغير','لأنه يطير'],'«فهو يسرق العسل»','bee'),
+ F('أين تطير النحلة؟','بين الزهور',['بين الكتب','فوق الماء'],'«أطير بين الزهور»','bee'),
+ M('صِل الكلمة بمعناها من القصة',[['مسرورة','سعيدة'],['أحلّق','أطير'],['أطارده','ألاحقه']],'bee'),
+ F('أكمل: نحلة ___','صغيرة',['كبيرة','حزينة'],'نحلة صغيرة','bee'),
+ F('أكمل: الدب ___','الطمّاع',['اللذيذ','الصغير'],'الدب الطمّاع','bee'),
+ F('أكمل: العسل ___','اللذيذ',['الطمّاع','الكبير'],'العسل اللذيذ','bee'),
+ F('ما ضد كلمة (سعيدة)؟','حزينة',['مسرورة','فرحانة'],'ضد سعيدة: حزينة','bee')];
+const L4=[
+ F('من هو عنتر؟','كلب كبير',['ولد صغير','قطة صغيرة'],'«عنتر كلب كبير»','omar'),
+ F('أين ينام عمر؟','على سرير صغير',['على سرير كبير','على كرسي صغير'],'«عمر ينام على سرير صغير»','omar'),
+ F('ماذا تخبز ماما؟','كعكة الشوكولاتة',['خبز العسل','كعكة الفراولة'],'«تخبز ماما كعكة الشوكولاتة»','omar'),
+ F('من يأخذ قطعة كبيرة من الكعكة؟','عمر',['عنتر','ماما'],'«عمر يأخذ قطعة كبيرة»','omar'),
+ F('أين يعيش عمر وعنتر؟','في غرفة واحدة',['في غرفتين','في حديقة'],'«يعيشان في غرفة واحدة»','omar'),
+ M('صِل الكلمة بمعناها من القصة',[['فتى','ولد'],['مقعد','كرسي'],['طبق','صحن']],'omar'),
+ F('أكمل: صحن ___','صغير',['حزين','سعيد'],'صحن صغير (صحن عمر)','omar'),
+ F('أكمل: كلب ___','كبير',['صغير','قليل'],'كلب كبير','omar'),
+ F('ما ضد كلمة (صغير)؟','كبير',['قصير','قليل'],'ضد صغير: كبير','omar')];
+const L5=[
+ F('ماذا يركب خالد في النهر؟','قاربه',['سيارته','حصانه'],'«يركب قاربه في النهر»','fisher'),
+ F('ماذا رأى خالد بعد وقت طويل؟','تمساحًا جائعًا',['سمكة كبيرة','شبكة جديدة'],'«إنه تمساح جائع»','fisher'),
+ F('كيف هرب خالد من التمساح؟','أسرع بالتجديف',['نزل في الماء','نام في القارب'],'«أسرع خالد بالتجديف»','fisher'),
+ F('هل اصطاد خالد سمكًا؟','لا، لم يصطد أي سمكة',['نعم، اصطاد كثيرًا','نعم، اصطاد سمكة واحدة'],'«لم يصطد أي سمكة»','fisher'),
+ F('لماذا عاد خالد سعيدًا؟','لأنه نجا من التمساح',['لأنه اصطاد سمكًا','لأنه وصل متأخرًا'],'«لأنه نجح في الهرب»','fisher'),
+ M('صِل الكلمة بمعناها من القصة',[['بارع','ماهر'],['رأى','شاهد'],['رجع','عاد'],['فرحًا','سعيدًا']],'fisher'),
+ F('ما ضد كلمة (حزينًا)؟','سعيدًا',['هاربًا','جائعًا'],'ضد حزين: سعيد','fisher')];
+/* ---------- نصوص الفهم ---------- */
+const L6=[
+ F('ماذا كان يفعل الشيخ الكبير؟','كان يغرس شجرة',['كان يقطف ثمرًا','كان ينام'],'«شيخ كبير يغرس شجرة»','tree'),
+ F('ماذا قال الولد للشيخ؟','الشجرة تحتاج سنوات حتى تثمر',['الشجرة جميلة','أنا أحب الثمر'],'الولد رأى أن الشجرة تحتاج سنوات قبل أن تثمر','tree'),
+ F('ماذا ردّ الشيخ؟','الناس غرسوا قبلي فأكلتُ، وأنا أغرس ليأكل غيري',['أنا لا أحب الأشجار','سآكل الثمر غدًا'],'الشيخ يغرس ليأكل الآخرون','tree'),
+ F('من يأكل الثمر كما قال الشيخ؟','الصغار',['الكبار','الشجرة'],'«الصغار يأكلون الثمر»','tree'),
+ F('اختر عنوانًا مناسبًا للنص','نغرس ليأكل الآخرون',['الولد الصغير والبحر','رحلة إلى الجبل'],'العنوان يعبّر عن فكرة النص: الغرس للآخرين','tree'),
+ F('اكتب المفرد: (الصغار)','الصغير',['الصغيرة','الصغيران'],'مفرد الصغار: الصغير','tree'),
+ F('اكتب المفرد: (الأشجار)','الشجرة',['الأشجر','الشجرتان'],'مفرد الأشجار: الشجرة','tree'),
+ F('اكتب المفرد: (الثمر)','الثمرة',['الثمار','الثمرتان'],'مفرد الثمر: الثمرة','tree'),
+ F('اكتب المفرد: (الآخرون)','الآخر',['الآخران','الأواخر'],'مفرد الآخرون: الآخر','tree')];
+const L7=[
+ F('إلى أين خرج حمد وأصحابه؟','في رحلة سياحية',['إلى المدرسة','إلى السوق'],'«خرج حمد مع أصحابه في رحلة سياحية»','trip'),
+ F('إلى أي ولاية توجّهوا؟','خصب',['صحار','نزوى'],'«متوجهين إلى ولاية خصب»','trip'),
+ F('في أي محافظة تقع ولاية خصب؟','مسندم',['مسقط','ظفار'],'ولاية خصب في محافظة مسندم','trip'),
+ F('كلمة فيها مدّ بالألف','أصحابه',['حمد','خرج'],'في (أصحابه) حرف الحاء بعده ألف مدّ: حا','trip'),
+ F('كلمة فيها مدّ بالياء','متوجهين',['رحلة','خرج'],'(متوجهين) فيها هـِي: مدّ بالياء','trip'),
+ F('كلمة فيها مدّ بالواو','السرور',['الفرح','رحلة'],'(السرور) فيها رُو: مدّ بالواو','trip'),
+ F('كلمة تنتهي بتاء مربوطة','رحلة',['خرج','أصحابه'],'(رحلة) آخرها ة تاء مربوطة','trip'),
+ F('كلمة فيها تنوين بالكسر','رحلةٍ',['حمدٌ','مسندمَ'],'(رحلةٍ) آخرها كسرتان','trip'),
+ F('كلمة فيها شدّة','سياحيّة',['رحلة','أصحاب'],'(سياحيّة) فيها شدّة على الياء','trip'),
+ F('ما ضد كلمة (السرور)؟','الحزن',['الفرح','الضحك'],'ضد السرور: الحزن','trip'),
+ F('أيّ جملة مفيدة فيها كلمة (الفرح)؟','شعر الأطفال بالفرح في العيد',['الفرح أكل السيارة','الفرح كتب الشجرة'],'الجملة المفيدة لها معنى مفهوم','trip')];
+/* ---------- الدروس ---------- */
+const LES=[
+ {id:'num',h:'المفرد والمثنى والجمع',em:'✏️',c:'#0f8b8d',items:L1,intro:[
+  {h:'المفرد',d:'يدلّ على واحد أو واحدة',x:'قلمٌ ✏️ — طالبٌ — كتابٌ'},
+  {h:'المثنى',d:'يدلّ على اثنين أو اثنتين، وينتهي بـ (ـان) أو (ـين)',x:'قلمانِ ✏️✏️ — طالبانِ'},
+  {h:'الجمع',d:'يدلّ على ثلاثة فأكثر',x:'أقلامٌ ✏️✏️✏️ — كتبٌ'},
+  {h:'أتذكّر 💡',d:'المفرد: واحد • المثنى: اثنان • الجمع: ثلاثة فأكثر',x:'كتاب ← كتابان ← كتب'}]},
+ {id:'tan',h:'التنوين',em:'🔤',c:'#7b4fc4',items:L2,intro:[
+  {h:'ما هو التنوين؟',d:'نون ساكنة تُنطق في آخر الاسم ولا تُكتب',x:'مسجدٌ — مسجدٍ — مسجدًا'},
+  {h:'ثلاثة أنواع',d:'بالضم ـٌ  •  بالكسر ـٍ  •  بالفتح ـً',x:'سيفٌ — سيفٍ — سيفًا'},
+  {h:'انتبه! 👀',d:'التاء المربوطة (ة) والهمزة: نضع فتحتين من غير ألف',x:'حديقةً — سماءً'}]},
+ {id:'bee',h:'النحلة الصغيرة',em:'🐝',c:'#e8a000',items:L3,p:'bee',intro:[
+  {h:'كلمات جديدة 📘',d:'مسرورة = سعيدة  •  أحلّق = أطير  •  أطارده = ألاحقه',x:'ضد سعيدة ← حزينة'}]},
+ {id:'omar',h:'عمر وعنتر',em:'🐶',c:'#c0562c',items:L4,p:'omar',intro:[
+  {h:'كلمات جديدة 📘',d:'فتى = ولد  •  مقعد = كرسي  •  طبق = صحن',x:'ضد صغير ← كبير'}]},
+ {id:'fisher',h:'قصة الصياد',em:'🎣',c:'#1f78c1',items:L5,p:'fisher',intro:[
+  {h:'كلمات جديدة 📘',d:'بارع = ماهر  •  رأى = شاهد  •  رجع = عاد  •  فرحًا = سعيدًا',x:'ضد حزين ← سعيد'}]},
+ {id:'tree',h:'الشيخ والصبي',em:'🌳',c:'#2e8b57',items:L6,p:'tree',intro:[
+  {h:'تذكّر 💡',d:'المفرد واحد، والجمع ثلاثة فأكثر. اكتب المفرد بحذف علامة الجمع.',x:'الأشجار ← الشجرة'}]},
+ {id:'trip',h:'رحلة حمد',em:'🚌',c:'#d6457a',items:L7,p:'trip',intro:[
+  {h:'المدّ',d:'مدّ الألف: كتاب • مدّ الياء: كبير • مدّ الواو: سرور',x:'ا — ي — و'},
+  {h:'التاء المربوطة والشدّة',d:'التاء المربوطة ة تأتي في آخر الاسم: مدرسة. والشدّة ّ تعني حرفًا مكرّرًا: سيّارة',x:'رحلة — سياحيّة'}]}
+];
+/* ---------- واجهة ---------- */
+let V={v:'home'};
+const pct=()=>{const t=LES.length;const d=LES.filter(l=>S.stars[l.id]>0).length;return Math.round(d/t*100)};
+function stars(n){return '★'.repeat(n||0)+'☆'.repeat(3-(n||0))}
+function home(){
+ const k=rank();
+ app.innerHTML=`<div class="card"><div class="top"><div class="hello">أهلًا يا عامر 👋</div><span class="rank">${k.r}</span></div>
+ <div class="bar"><i style="width:${pct()}%"></i></div>
+ <div class="small">النقاط: ${S.pts}${k.n?` • باقي ${k.n[0]-S.pts} نقطة للرتبة «${k.n[1]}»`:' • أنت في أعلى رتبة!'} • دروس مكتملة: ${LES.filter(l=>S.stars[l.id]>0).length} من ${LES.length}</div></div>
+ <h3>اختر درسًا للتدريب</h3><div class="grid">${LES.map(l=>`<button class="lc" style="--c:${l.c}" data-a="open" data-i="${l.id}"><span class="em">${l.em}</span><b>${l.h}</b><span class="st">${stars(S.stars[l.id])}</span></button>`).join('')}
+ <button class="lc" style="--c:#222" data-a="exam"><span class="em">🏁</span><b>اختبار الغد الشامل</b><span class="small">١٥ سؤالًا مختلطًا</span></button></div>`;
+}
+function openL(id){const l=LES.find(x=>x.id==id);V={v:'learn',l,s:0};learn()}
+function cards(l){const a=[];if(l.p)a.push({pass:l.p});return a.concat(l.intro)}
+function learn(){
+ const l=V.l,cs=cards(l),c=cs[V.s],last=V.s==cs.length-1;
+ let body;
+ if(c.pass){const p=P[c.p||c.pass];body=`<h2>${l.em} ${p.h}</h2><div class="pass">${p.x}</div><button class="btn alt" data-a="say" data-p="${c.pass}">🔊 استمع</button><div class="small">اقرأ القصة بهدوء، ثم تدرّب.</div>`}
+ else body=`<h2>${c.h}</h2><div style="font-size:1.25rem">${c.d}</div><div class="ex">${c.x}</div>`;
+ app.innerHTML=`<div class="nav"><button class="link" data-a="home">← الرئيسية</button><span class="tag">${l.h}</span></div><div class="card">${body}</div>
+ <div>${V.s>0?'<button class="btn alt" data-a="prev">السابق</button>':''}${last?'<button class="btn" data-a="start">ابدأ التدريب ✏️</button>':'<button class="btn" data-a="next">التالي</button>'}</div>`;
+}
+function startQuiz(items,mode,l){V={v:'quiz',l,mode,items:items,i:0,ok:0,wrong:[],st:null};quiz()}
+function passBox(it,open){if(!it.p)return '';const p=P[it.p];return `<details class="pp" ${open?'open':''}><summary>📖 اقرأ النص: ${p.h}</summary><div class="pass">${p.x}</div></details>`}
+function quiz(){
+ const it=V.items[V.i],n=V.items.length;
+ const head=`<div class="nav"><button class="link" data-a="home">← خروج</button><span class="tag">سؤال ${V.i+1} من ${n}</span></div><div class="bar"><i style="width:${V.i/n*100}%"></i></div>`;
+ V.st={done:false,first:true};
+ if(it.t=='mcq'){V.st.o=shuf(it.o);
+  app.innerHTML=`${head}<div class="card">${passBox(it,V.mode!='exam'||true)}<div class="q">${it.q}</div>${V.st.o.map((o,j)=>`<button class="opt" data-a="ans" data-j="${j}">${o}</button>`).join('')}<div id="fb"></div></div>`}
+ else if(it.t=='sort'){V.st.pool=shuf(it.items.map((_,i)=>i));V.st.pl={};V.st.sel=null;V.st.mis=false;sortR(head)}
+ else{V.st.L=shuf(it.pairs.map((_,i)=>i));V.st.R=shuf(it.pairs.map((_,i)=>i));V.st.done=new Set();V.st.sel=null;V.st.mis=false;V.st.bad=null;matchR(head)}
+ window.scrollTo(0,0);
+}
+function fin(correct,msg){ // يستدعى مرة واحدة لكل سؤال
+ const it=V.items[V.i];
+ if(correct){V.ok++;if(V.mode!='retry'){S.pts+=10;save()}}else V.wrong.push(it);
+ const fb=$('#fb');fb.innerHTML=`<div class="fb ${correct?'ok':'no'}">${correct?'✅ أحسنت! +10 نقاط':'❌ '+msg}</div><button class="btn" data-a="nextq">${V.i==V.items.length-1?'النتيجة 🎉':'التالي'}</button>`;
+ if(!correct&&it.e)fb.firstChild.innerHTML+=`<br><span class="small" style="color:inherit">${it.e}</span>`;
+}
+function ans(j){
+ if(V.st.done)return;V.st.done=true;const it=V.items[V.i],pick=V.st.o[j];const right=pick==it.a;
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(V.st.o[k]==it.a)b.classList.add('ok');else if(k==j)b.classList.add('no')});
+ fin(right,`الإجابة الصحيحة: ${it.a}`);
+}
+function sortR(head){
+ const it=V.items[V.i],s=V.st,h=head||'';
+ const chip=(i,cls)=>`<button class="chip ${cls||''}" data-a="${cls=='x'?'':'schip'}" data-i="${i}">${it.items[i][0]}</button>`;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط على الكلمة ثم اضغط على المكان الصحيح</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip ${s.sel===i?'sel':''} ${s.bad&&s.bad.includes(i)?'bad':''}" data-a="spick" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div>
+ ${it.b.map((b,bi)=>`<div class="bk" data-a="sput" data-b="${bi}"><h4>${b}</h4><div class="chips" style="min-height:30px;margin:0">${Object.keys(s.pl).filter(i=>s.pl[i]==bi).map(i=>`<button class="chip" data-a="sback" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div></div>`).join('')}
+ <button class="btn" data-a="scheck" ${s.pool.length?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head!==undefined&&head!=='')app.innerHTML=`${h}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function matchR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`${passBox(it,true)}<div class="q">${it.q}</div><div class="small">اضغط كلمة من اليمين ثم معناها من اليسار</div><div class="mt"><div>${s.L.map(i=>`<button class="chip ${s.done.has(i)?'ok':''} ${s.sel&&s.sel.s=='L'&&s.sel.i==i?'sel':''} ${s.bad&&s.bad.L==i?'bad':''}" data-a="mpick" data-s="L" data-i="${i}" style="margin:4px 0">${it.pairs[i][0]}</button>`).join('')}</div><div>${s.R.map(i=>`<button class="chip ${s.done.has(i)?'ok':''} ${s.sel&&s.sel.s=='R'&&s.sel.i==i?'sel':''} ${s.bad&&s.bad.R==i?'bad':''}" data-a="mpick" data-s="R" data-i="${i}" style="margin:4px 0">${it.pairs[i][1]}</button>`).join('')}</div></div><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function result(){
+ const n=V.items.length,p=V.ok/n,st=p>=.9?3:p>=.7?2:p>=.4?1:0;
+ if(V.mode=='lesson'){const id=V.l.id;if(st>(S.stars[id]||0))S.stars[id]=st;save()}
+ const w=V.wrong.length;
+ app.innerHTML=`<div class="card"><div class="big">${st==3?'🏆':st==2?'🌟':st==1?'👍':'💪'}</div><h2 style="text-align:center">${st==3?'ممتاز يا بطل!':st==2?'أحسنت!':st==1?'بداية جيدة':'حاول مرة أخرى'}</h2><div class="ex">${V.ok} من ${n}</div><div class="st" style="text-align:center;font-size:2rem">${stars(st)}</div>
+ <div style="text-align:center">${w?'<button class="btn" data-a="retry">أعد الأسئلة التي أخطأت فيها</button>':''}<button class="btn alt" data-a="again">أعد من البداية</button><button class="btn alt" data-a="home">الرئيسية</button></div></div>`;
+}
+function exam(){
+ const pool=[];LES.forEach(l=>l.items.forEach(i=>{if(i.t=='mcq')pool.push(i)}));
+ startQuiz(shuf(pool).slice(0,15),'exam',{id:'exam',h:'الاختبار الشامل'});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='home'){V={v:'home'};home()}
+ else if(a=='open')openL(b.dataset.i);
+ else if(a=='next'){V.s++;learn()}else if(a=='prev'){V.s--;learn()}
+ else if(a=='start')startQuiz(shuf(V.l.items.slice()).sort((x,y)=>0),'lesson',V.l);
+ else if(a=='exam')exam();
+ else if(a=='ans')ans(+b.dataset.j);
+ else if(a=='nextq'){if(V.i==V.items.length-1)result();else{V.i++;quiz()}}
+ else if(a=='retry'){startQuiz(V.wrong.slice(),'retry',V.l)}
+ else if(a=='again'){if(V.mode=='exam')exam();else startQuiz(shuf(V.l.items.slice()),'lesson',V.l)}
+ else if(a=='say'){try{const u=new SpeechSynthesisUtterance(P[b.dataset.p].x);u.lang='ar-SA';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
+ else if(a=='spick'){const s=V.st;s.bad=null;s.sel=s.sel==+b.dataset.i?null:+b.dataset.i;sortR()}
+ else if(a=='sput'){const s=V.st;if(s.sel==null||s.done)return;s.pl[s.sel]=+b.dataset.b;s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR()}
+ else if(a=='sback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel!=null){s.pl[s.sel]=s.pl[i];s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR();return}delete s.pl[i];s.pool.push(i);s.bad=null;sortR()}
+ else if(a=='scheck'){const s=V.st,it=V.items[V.i];const bad=Object.keys(s.pl).filter(i=>s.pl[i]!=it.items[i][1]).map(Number);
+  if(s.done===true)return;if(!bad.length){s.done=true;sortR();fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى');}
+  else{s.mis=true;bad.forEach(i=>{delete s.pl[i];s.pool.push(i)});s.bad=bad;sortR();$('#fb').innerHTML='<div class="fb no">❌ الكلمات الحمراء في مكان غير صحيح، حاول مرة أخرى</div>'}}
+ else if(a=='mpick'){const s=V.st,it=V.items[V.i],side=b.dataset.s,i=+b.dataset.i;if(s.done===true||s.done.has&&s.done.has(i)&&false)return;if(s.done.has(i))return;s.bad=null;
+  if(!s.sel||s.sel.s==side){s.sel={s:side,i};matchR();return}
+  const L=side=='L'?i:s.sel.i,R=side=='R'?i:s.sel.i;s.sel=null;
+  if(L==R){s.done.add(L);if(s.done.size==it.pairs.length){matchR();fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى');return}matchR()}
+  else{s.mis=true;s.bad={L,R};matchR()}}
+});
+home();
+window.__app={LES,P,get V(){return V}};
+</script></body></html>
