@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مذاكرة التربية الإسلامية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e8;--ink:#23304a;--mut:#6b7690;--card:#fff;--line:#eadfc4;--pri:#0f8b8d;--ok:#1e9e5a;--bad:#d64545;--gold:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:19px;line-height:1.7;padding:14px max(14px,env(safe-area-inset-left)) 40px}
+#app{max-width:680px;margin:auto}
+h1,h2,h3{margin:.2em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.hello{font-size:1.5rem;font-weight:800}
+.rank{background:var(--pri);color:#fff;border-radius:99px;padding:2px 14px;font-size:.9rem;font-weight:700;white-space:nowrap}
+.bar{height:12px;background:#efe6cf;border-radius:9px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#0f8b8d);border-radius:9px;transition:width .4s}
+.small{font-size:.85rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.lc{border:3px solid var(--c,#0f8b8d);border-radius:20px;background:#fff;padding:12px;text-align:right;cursor:pointer;font:inherit;color:inherit;display:block;width:100%}
+.lc:active{transform:scale(.98)}
+.lc b{font-size:1.05rem;display:block}.lc .em{font-size:2rem}
+.st{letter-spacing:2px;color:var(--gold);font-size:1.1rem}
+.btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer;margin:6px 4px 0 0;font-size:1.05rem}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.btn:disabled{opacity:.4}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1.2rem;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#e3f7ea;border-color:var(--ok)}.opt.no{background:#fde8e8;border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.q{font-size:1.3rem;font-weight:800}
+.pass{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.3rem;line-height:2.1;background:#fffdf4;border:2px dashed #e5cf8e;border-radius:16px;padding:12px 14px;margin:8px 0}
+details.pp summary{cursor:pointer;color:var(--pri);font-weight:800}
+.fb{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.fb.ok{background:#e3f7ea;color:#146c3e}.fb.no{background:#fde8e8;color:#8f2b2b}
+.big{font-size:3.2rem;text-align:center}
+.ex{font-size:1.5rem;font-weight:800;text-align:center;color:var(--pri);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:44px}
+.chip{font:inherit;font-weight:800;font-size:1.15rem;background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--pri);background:#e2f5f5}.chip.bad{border-color:var(--bad);background:#fde8e8}.chip.ok{border-color:var(--ok);background:#e3f7ea}
+.bk{border:3px solid var(--bc,#0f8b8d);border-radius:16px;padding:8px;margin:8px 0;cursor:pointer;background:#fff}
+.bk h4{margin:0 0 2px;color:var(--bc,#0f8b8d)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt .chip{width:100%}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{background:none;border:0;font:inherit;color:var(--pri);font-weight:800;cursor:pointer;padding:4px}
+.tag{display:inline-block;background:#fff1cf;border-radius:10px;padding:0 10px;font-size:.85rem;font-weight:700}
+.chip.miss{border-color:var(--gold);background:#fff4d6}
+.verse{font-size:1.5rem;line-height:2.4}
+.tapv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tapv .chip{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.45rem;padding:2px 12px}
+.ordline{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;align-items:center}
+.ordline .chip,.chips .chip.v{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.35rem}
+mark.g{background:#ffe08a;border-radius:8px;padding:0 6px;color:#23304a}
+.hot{border-width:4px;box-shadow:0 0 0 4px #ffe9b0}
+.flag{display:inline-block;background:#f5a623;color:#fff;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:800}
+.model{background:#fff4d6;color:#7a5a00}
+.fb.model{font-weight:700}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);const app=$('#app');
+function load(){try{return Object.assign({pts:0,stars:{}},JSON.parse(localStorage.getItem('amer-islamic')||'{}'))}catch(e){return{pts:0,stars:{}}}}
+let S=load();function save(){try{localStorage.setItem('amer-islamic',JSON.stringify(S))}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RANKS=[[0,'مبتدئ 🌱'],[80,'نشيط ⭐'],[200,'متميز 🌟'],[400,'بطل الغنّة 🏆']];
+const rank=()=>{let r=RANKS[0];for(const x of RANKS){if(S.pts>=x[0])r=x}const n=RANKS.find(x=>x[0]>S.pts);return{r:r[1],n}};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+/* ---------- كشف الغنّة تلقائيًا: نون أو ميم عليها شدّة ---------- */
+const strip=w=>w.replace(/[\u064B-\u0650\u0652-\u065F\u0670\u06D6-\u06ED]/g,'');
+const gh=w=>/[نم]\u0651/.test(strip(w));
+const ghL=w=>{const s=strip(w),a=[];if(/ن\u0651/.test(s))a.push('النون');if(/م\u0651/.test(s))a.push('الميم');return a};
+const F=(q,a,w,e,p,m)=>({t:'mcq',q,a,o:[a,...w],e,p,m});
+const TF=(q,truth,e,p,m)=>F(q,truth?'✔ صحيحة':'✘ خاطئة',[truth?'✘ خاطئة':'✔ صحيحة'],e,p,m);
+const JD=(q,ok,e,p,m)=>F(q,ok?'✔ صحيح':'✘ خاطئ',[ok?'✘ خاطئ':'✔ صحيح'],e,p,m);
+const M=(title,pairs,p)=>({t:'match',q:title,pairs,p});
+const SO=(q,b,items,e)=>({t:'sort',q,b,items,e});
+const TAP=(q,text)=>{const words=text.split(' ');const g=words.filter(gh);
+ const e=g.length?'الغنّة في: '+g.map(w=>`${w} (${ghL(w).join(' و')} المشدّدة)`).join('، '):'لا توجد في الآية نون أو ميم عليها شدّة، فلا غنّة فيها.';
+ return{t:'tap',q,words,e}};
+const ORD=(q,text)=>({t:'ord',q,words:text.split(' ')});
+const gx=w=>[w,gh(w)?0:1];
+/* ---------- النصوص ---------- */
+const FJ={17:'كَلَّا بَلْ لَا تُكْرِمُونَ الْيَتِيمَ',18:'وَلَا تَحَاضُّونَ عَلَىٰ طَعَامِ الْمِسْكِينِ',19:'وَتَأْكُلُونَ التُّرَاثَ أَكْلًا لَّمًّا',20:'وَتُحِبُّونَ الْمَالَ حُبًّا جَمًّا',21:'كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا',22:'وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا',23:'وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ يَوْمَئِذٍ يَتَذَكَّرُ الْإِنسَانُ وَأَنَّىٰ لَهُ الذِّكْرَىٰ',24:'يَقُولُ يَا لَيْتَنِي قَدَّمْتُ لِحَيَاتِي',25:'فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُ أَحَدٌ',26:'وَلَا يُوثِقُ وَثَاقَهُ أَحَدٌ',27:'يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ',28:'ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً',29:'فَادْخُلِي فِي عِبَادِي',30:'وَادْخُلِي جَنَّتِي'};
+const P={
+fajr:{h:'سورة الفجر (الآيات ١٧ – ٣٠)',v:FJ},
+salem:{h:'موقف سالم',x:'يحصل سالم على مصروفه اليومي، فيسارع كل يوم إلى شراء الحلوى والألعاب الصغيرة حتى لا يبقى معه أي مبلغ، وعندما احتاج إلى شراء كتاب قصصي ممّيز طلبته المدرسة، لم يجد معه مالًا لشرائه.'},
+tariq:{h:'موقف طارق',x:'رأى طارق صديقه يواجه صعوبة في فهم مادة دراسية ويتعرّض للسخرية، فابتعد عنه ورفض مساندته أو الدفاع عنه كي لا يؤذيه الآخرون.'},
+phone:{h:'موقف في المسجد',x:'طفل ينشغل باللعب بهاتفه أو الحديث مع صديقه في المسجد أثناء إلقاء الإمام لخطبة الجمعة.'},
+hide:{h:'موقف في الظلام',x:'طفل يبتعد عن أعين الناس في مكان مظلم، ويُسارّ صديقه في الحديث عن زملائه بالكلمات السيئة (الغيبة)، معتقدًا أن لا أحد يسمعهما.'},
+omar:{h:'موقف عمر',x:'رأى عمر زميله اليتيم في الساحة المدرسية يجلس حزينًا لأنه لا يملك شراء وجبة الإفطار، فمضى عمر وتركه دون أن يشاركه طعامه أو يخفف عنه.'}
+};
+/* ================= الغنّة ١: سورة الفجر ================= */
+const vs=n=>FJ[n];
+const G1=[];
+for(let n=17;n<=30;n++)G1.push(TAP('استخرج الكلمات التي فيها غنّة من الآية:',FJ[n]));
+const gq=(q,ans,oth,e)=>F(q,vs(ans),oth.map(vs),e);
+G1.push(
+ gq('الآية التي تحتوي على ميم مشدّدة تُطبَّق فيها «الغنّة» عند التلاوة هي:',19,[22,21,24],'في (لَمًّا) ميم عليها شدّة، فنُظهر الغنّة.'),
+ gq('الآية التي تحتوي على نون مشدّدة تُطبَّق فيها «الغنّة» هي:',27,[21,25,29],'في (الْمُطْمَئِنَّةُ) نون عليها شدّة.'),
+ gq('الآية التي فيها غنّة هي:',20,[22,26,29],'في (جَمًّا) ميم مشدّدة.'),
+ gq('الآية التي ليس فيها غنّة هي:',22,[20,19,27],'(رَبُّكَ) الشدّة على الباء، و(صَفًّا) الشدّة على الفاء، وليس فيها نون أو ميم مشدّدة.'),
+ gq('الآية التي فيها كلمتان فيهما غنّة هي:',23,[19,21,25],'(جَهَنَّمَ) و(أَنَّىٰ) فيهما نون مشدّدة.'),
+ gq('الآية التي فيها كلمة (جَنَّتِي) هي:',30,[29,26,24],'(جَنَّتِي) فيها نون مشدّدة، فتظهر فيها الغنّة.'),
+ F('كم كلمة فيها غنّة في الآية: ﴿'+FJ[23]+'﴾؟','كلمتان',['كلمة واحدة','ثلاث كلمات'],'(جَهَنَّمَ) و(أَنَّىٰ).'),
+ F('كم كلمة فيها غنّة في الآية: ﴿'+FJ[20]+'﴾؟','كلمة واحدة',['كلمتان','لا توجد'],'(جَمًّا) فقط، أما (حُبًّا) فالشدّة على الباء.'),
+ F('في كلمة (لَمًّا) تظهر الغنّة مع حرف:','الميم',['اللام','الألف'],'الغنّة للميم أو النون المشدّدتين فقط، والميم في (لَمًّا) عليها شدّة.'),
+ F('في كلمة (جَهَنَّمَ) تظهر الغنّة مع حرف:','النون',['الميم','الهاء'],'الشدّة فوق النون، أما الميم في آخر الكلمة ففتحة فقط.'),
+ F('في كلمة (أَنَّىٰ) تظهر الغنّة مع حرف:','النون',['الألف','الهمزة'],'الشدّة فوق النون.'),
+ F('في كلمة (الْمُطْمَئِنَّةُ) تظهر الغنّة مع حرف:','النون',['الميم','الطاء'],'الشدّة فوق النون في آخرها، أما الميم ففي أولها بلا شدّة.'),
+ F('في كلمة (جَنَّتِي) تظهر الغنّة مع حرف:','النون',['الجيم','التاء'],'الشدّة فوق النون.'),
+ F('في كلمة (مَّرْضِيَّةً) تظهر الغنّة مع حرف:','الميم',['الراء','الياء'],'الميم في أولها عليها شدّة. الياء مشدّدة أيضًا لكن لا غنّة فيها.'),
+ F('الحرفان اللذان تظهر معهما الغنّة إذا كانا مشدّدين هما:','النون والميم',['الباء والتاء','اللام والراء'],'الغنّة تكون مع النون المشدّدة والميم المشدّدة.'),
+ F('نُطيل الغنّة بمقدار:','حركتين',['حركة واحدة','ست حركات'],'نعدّ: ١ ... ٢ بصوت لطيف من الأنف.'),
+ TF('كلمة (جَمًّا) فيها غنّة',true,'الميم عليها شدّة.'),
+ TF('كلمة (قَدَّمْتُ) فيها غنّة',false,'الشدّة على الدال، والغنّة للميم والنون المشدّدتين فقط.'),
+ TF('كلمة (الْمَلَكُ) فيها غنّة',false,'الميم بلا شدّة.'),
+ TF('كلمة (رَبُّكَ) فيها غنّة',false,'الشدّة على الباء.'),
+ TF('كلمة (صَفًّا) فيها غنّة',false,'الشدّة على الفاء.'),
+ TF('كلمة (دَكًّا) فيها غنّة',false,'الشدّة على الكاف.'),
+ TF('كلمة (الْإِنسَانُ) فيها غنّة',false,'النون ساكنة وليس عليها شدّة.'),
+ TF('كلمة (جَنَّتِي) فيها غنّة',true,'النون عليها شدّة.'),
+ SO('صنّف كلمات سورة الفجر: فيها غنّة أم لا؟',['فيها غنّة','ليس فيها غنّة'],['جَمًّا','جَهَنَّمَ','الْمُطْمَئِنَّةُ','أَنَّىٰ','دَكًّا','رَبُّكَ','قَدَّمْتُ','صَفًّا','الْمَلَكُ'].map(gx),'الغنّة عند النون المشدّدة والميم المشدّدة فقط.')
+);
+/* ================= الغنّة ٢: سور أخرى ================= */
+const OT=[['سورة الناس','قُلْ أَعُوذُ بِرَبِّ النَّاسِ'],['سورة الناس','مِنَ الْجِنَّةِ وَالنَّاسِ'],['سورة الناس','مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ'],['سورة الكوثر','إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ'],['سورة الكوثر','إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ'],['سورة الكوثر','فَصَلِّ لِرَبِّكَ وَانْحَرْ'],['سورة النبأ','عَمَّ يَتَسَاءَلُونَ'],['سورة العصر','إِنَّ الْإِنسَانَ لَفِي خُسْرٍ'],['سورة الإخلاص','قُلْ هُوَ اللَّهُ أَحَدٌ'],['سورة الفاتحة','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ'],['سورة التكاثر','ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ']];
+const G2=OT.map(o=>TAP('من '+o[0]+': استخرج الكلمات التي فيها غنّة',o[1]));
+G2.push(
+ TF('كلمة (النَّاسِ) فيها غنّة',true,'النون عليها شدّة.'),
+ TF('كلمة (إِنَّ) فيها غنّة',true,'النون عليها شدّة.'),
+ TF('كلمة (ثُمَّ) فيها غنّة',true,'الميم عليها شدّة.'),
+ TF('كلمة (عَمَّ) فيها غنّة',true,'الميم عليها شدّة.'),
+ TF('كلمة (إِيَّاكَ) فيها غنّة',false,'الشدّة على الياء.'),
+ TF('كلمة (اللَّهُ) فيها غنّة',false,'الشدّة على اللام.'),
+ TF('كلمة (الصَّمَدُ) فيها غنّة',false,'الشدّة على الصاد.'),
+ TF('كلمة (لِرَبِّكَ) فيها غنّة',false,'الشدّة على الباء.'),
+ F('أيّ كلمة فيها غنّة؟','الْخَنَّاسِ',['الْوَسْوَاسِ','شَرِّ'],'(الْخَنَّاسِ) فيها نون مشدّدة.'),
+ F('أيّ كلمة فيها غنّة؟','إِنَّا',['أَعْطَيْنَا','الْكَوْثَرَ'],'(إِنَّا) فيها نون مشدّدة.'),
+ F('أيّ كلمة ليس فيها غنّة؟','إِيَّاكَ',['إِنَّ','ثُمَّ'],'(إِيَّاكَ) الشدّة على الياء.'),
+ SO('صنّف الكلمات: فيها غنّة أم لا؟',['فيها غنّة','ليس فيها غنّة'],['النَّاسِ','إِنَّ','ثُمَّ','عَمَّ','الْخَنَّاسِ','اللَّهُ','إِيَّاكَ','الصَّمَدُ','لِرَبِّكَ','شَرِّ'].map(gx),'ابحث عن نون أو ميم عليها شدّة.')
+);
+/* ================= سورة الفجر: المعاني والحفظ ================= */
+const FA=[
+ F('ما معنى (تَحَاضُّونَ)؟','يحثّ بعضكم بعضًا',['يأكل بعضكم بعضًا','يُكرم بعضكم بعضًا'],'تحاضّون = يحثّ بعضكم بعضًا.','fajr'),
+ F('ما معنى (التُّرَاثَ)؟','الميراث',['الطعام','الجنّة'],'التراث = الميراث.','fajr'),
+ F('الكلمة التي بمعنى (الميراث) في سورة الفجر هي:','التُّرَاثَ',['الْمَالَ','الذِّكْرَىٰ'],'التراث = الميراث.','fajr'),
+ F('ما معنى (أَكْلًا لَّمًّا)؟','أكلًا شديدًا دون تفريق بين حلال وحرام',['أكلًا قليلًا','أكلًا من الحلال فقط'],'أكلًا لمًّا = أكلًا شديدًا دون تفريق بين حلال وحرام.','fajr'),
+ F('ما معنى (حُبًّا جَمًّا)؟','حبًّا كثيرًا',['حبًّا قليلًا','كُرهًا شديدًا'],'حبًّا جمًّا = حبًّا كثيرًا.','fajr'),
+ F('ما معنى (دُكَّتِ الْأَرْضُ)؟','زُلزلت وهُدمت',['أضاءت','ارتفعت'],'دُكّت = زُلزلت وهُدمت.','fajr'),
+ M('صِل الكلمة بمعناها',[['تحاضّون','يحثّ بعضكم بعضًا'],['التراث','الميراث'],['حبًّا جمًّا','حبًّا كثيرًا'],['دُكّت','زُلزلت وهُدمت']],'fajr'),
+ F('ما الذي لا يفعله الناس في قوله تعالى: ﴿بَلْ لَا تُكْرِمُونَ الْيَتِيمَ﴾؟','لا يكرمون اليتيم',['لا يأكلون الطعام','لا يحبّون المال'],'الآية تلوم من لا يكرم اليتيم.','fajr'),
+ F('ماذا يقول الإنسان يوم القيامة؟','يا ليتني قدّمتُ لحياتي',['يا ليتني نمتُ','يا ليتني أكلتُ'],'﴿يَقُولُ يَا لَيْتَنِي قَدَّمْتُ لِحَيَاتِي﴾','fajr'),
+ F('أكمل: ﴿وَتُحِبُّونَ الْمَالَ ...﴾','حُبًّا جَمًّا',['أَكْلًا لَّمًّا','دَكًّا دَكًّا'],'﴿وَتُحِبُّونَ الْمَالَ حُبًّا جَمًّا﴾'),
+ F('أكمل: ﴿وَتَأْكُلُونَ التُّرَاثَ ...﴾','أَكْلًا لَّمًّا',['حُبًّا جَمًّا','صَفًّا صَفًّا'],'﴿وَتَأْكُلُونَ التُّرَاثَ أَكْلًا لَّمًّا﴾'),
+ F('أكمل: ﴿كَلَّا إِذَا دُكَّتِ الْأَرْضُ ...﴾','دَكًّا دَكًّا',['صَفًّا صَفًّا','حُبًّا جَمًّا'],'﴿كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا﴾'),
+ F('أكمل: ﴿وَجَاءَ رَبُّكَ وَالْمَلَكُ ...﴾','صَفًّا صَفًّا',['دَكًّا دَكًّا','أَكْلًا لَّمًّا'],'﴿وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا﴾'),
+ F('أكمل: ﴿يَا أَيَّتُهَا النَّفْسُ ...﴾','الْمُطْمَئِنَّةُ',['الْعَاصِيَةُ','الْمُسْرِفَةُ'],'﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ﴾'),
+ JD('يُنادي اللهُ تعالى يوم القيامة النفسَ العاصيةَ لتدخل في عباده الصالحين وتدخل جنّته. ضع علامة:',false,'الصواب: النفس المطمئنّة.','fajr'),
+ F('ما الكلمة الصحيحة بدل (العاصية) في النداء؟','المطمئنّة',['الغاضبة','الحزينة'],'﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ﴾','fajr'),
+ ORD('رتّب كلمات الآية',FJ[17]),
+ ORD('رتّب كلمات الآية',FJ[19]),
+ ORD('رتّب كلمات الآية',FJ[20]),
+ ORD('رتّب كلمات الآية',FJ[21]),
+ ORD('رتّب كلمات الآية',FJ[22]),
+ ORD('رتّب كلمات الآية',FJ[24]),
+ ORD('رتّب كلمات الآية',FJ[27])
+];
+/* ================= الإدخار ================= */
+const SV=[
+ F('يُقصد بـ(الإدخار) في حياتنا اليومية:','توفير جزء من المال وحفظه للاستفادة منه عند الحاجة',['إنفاق جميع المال في شراء الألعاب والحلوى','بخل الإنسان وعدم شراء احتياجاته الأساسية','إعطاء المال كاملًا للآخرين'],'الإدخار: أوفّر جزءًا من مالي وأحفظه لوقت الحاجة.'),
+ F('من الفوائد العظيمة للإدخار:','الشعور بالأمان والقدرة على شراء الأشياء المهمة في المستقبل',['التبذير والإسراف في المال','ضياع المال دون فائدة','الاعتماد الدائم على الآخرين'],'من فوائد الإدخار: الأمان والقدرة على شراء الأشياء المهمة.'),
+ JD('تقويم الموقف: سالم يصرف كل مصروفه اليومي على الحلوى والألعاب',false,'لأنه لم يدّخر شيئًا، فلم يجد مالًا عندما احتاج الكتاب.','salem','الموقف خاطئ.'),
+ F('بماذا تنصح سالمًا ليصبح طفلًا مُدّخرًا ومعتمدًا على نفسه؟','أن يدّخر جزءًا من مصروفه في الحصّالة ويشتري بالباقي ما يحتاجه',['أن يصرف مصروفه كله كل يوم','أن يطلب المال من أصدقائه دائمًا','أن يترك شراء كل شيء'],'النصيحة: أدّخر جزءًا من مصروفي كل يوم.','salem','نصيحتي لسالم: ادّخر جزءًا من مصروفك كل يوم في الحصّالة، واشترِ بالباقي ما تحتاجه فقط، فتكون مُدّخرًا ومعتمدًا على نفسك.'),
+ F('أيّ طفل يدّخر؟','ناصر يضع جزءًا من مصروفه في الحصّالة كل أسبوع',['خالد يشتري الحلوى بكل مصروفه','سلمى تضيّع مصروفها في اللعب'],'المُدّخر يحتفظ بجزء من ماله.'),
+ TF('الإدخار يعني ألّا أشتري شيئًا أبدًا',false,'الإدخار أن أوفّر جزءًا من مالي، وأشتري ما أحتاجه.'),
+ TF('الإدخار يساعدني على شراء الأشياء المهمة في المستقبل',true,'هذه من فوائد الإدخار.'),
+ TF('التبذير والإسراف من فوائد الإدخار',false,'التبذير والإسراف ضدّ الإدخار.'),
+ F('لماذا نحتاج إلى الإدخار؟','لنشتري ما نحتاجه عند الحاجة',['لنُضيّع أموالنا','لنتخلّص من مالنا'],'ندّخر لنستفيد من المال وقت الحاجة.'),
+ M('صِل المعنى',[['الإدخار','توفير جزء من المال'],['التبذير','إنفاق المال دون فائدة'],['الأمان','الشعور بالاطمئنان']])
+];
+/* ================= إسلام أبي بكر الصديق ================= */
+const AB=[
+ F('يُعتبر أبو بكر الصدّيق رضي الله عنه أول من أسلم من:','الرجال',['الصبيان','النساء','الموالي'],'أبو بكر رضي الله عنه أول من أسلم من الرجال.'),
+ F('لقّب النبيُّ ﷺ أبا بكر رضي الله عنه بـ(الصدّيق) لأنه:','كان صديقًا له منذ الطفولة وسارع إلى تصديقه والإيمان به',['كان يتاجر في المال','كان أكبر الصحابة سنًّا','سافر معه في التجارة'],'لُقّب بالصدّيق لأنه سارع إلى تصديق النبي ﷺ والإيمان به.'),
+ JD('تقويم الموقف: طارق رأى صديقه يتعرّض للسخرية فابتعد عنه ورفض مساندته',false,'الصديق الحقيقي يقف مع صديقه ويدافع عنه، كما فعل أبو بكر رضي الله عنه.','tariq','موقف طارق خاطئ.'),
+ F('ما نصيحتك لطارق؟','أن يساند صديقه ويدافع عنه ويساعده في فهم الدرس',['أن يبتعد عنه حتى لا يسخر منه أحد','أن يضحك مع الساخرين'],'نقتدي بأبي بكر رضي الله عنه في الوقوف مع الصديق.','tariq','نصيحتي لطارق: ساند صديقك وادفع عنه الأذى وساعده على فهم الدرس، فالصديق الصادق يقف مع صديقه كما فعل أبو بكر الصدّيق رضي الله عنه.'),
+ TF('سارع أبو بكر إلى تصديق النبي ﷺ والإيمان به',true,'هذا سبب لقبه بالصدّيق.'),
+ TF('تردّد أبو بكر كثيرًا قبل أن يؤمن بالنبي ﷺ',false,'بل سارع إلى الإيمان به.'),
+ TF('لُقّب أبو بكر بالصدّيق لأنه كان يتاجر في المال',false,'لُقّب به لأنه كان صديق النبي ﷺ وسارع إلى تصديقه والإيمان به.'),
+ F('من هو الصدّيق؟','أبو بكر رضي الله عنه',['عمر رضي الله عنه','علي رضي الله عنه'],'لقب (الصدّيق) هو لأبي بكر رضي الله عنه.'),
+ F('ماذا نتعلّم من أبي بكر رضي الله عنه؟','أن نقف مع الصديق ونصدّق الحقّ',['أن نبتعد عن صديقنا إذا احتاج','أن نسخر ممّن يواجه صعوبة'],'أبو بكر مثال للصديق الوفيّ.')
+];
+/* ================= صلاة الجمعة ================= */
+const JM=[
+ F('عدد ركعات صلاة الجمعة ........','ركعتان',['الخطبتين','جهرية','الأذان الأول'],'صلاة الجمعة ركعتان.'),
+ F('تُؤدّى صلاة الجمعة بصوت مسموع، فهي صلاة ........','جهرية',['ركعتان','الخطبتين','الأذان الأول'],'تُقرأ فيها القراءة جهرًا (بصوت مسموع)، فهي صلاة جهرية.'),
+ F('يُشترط لصحة صلاة الجمعة أن تكون بعد الإصغاء إلى ........ اللتين يقدّمهما الإمام.','الخطبتين',['ركعتان','جهرية','الأذان الأول'],'تكون الصلاة بعد الإصغاء إلى الخطبتين.'),
+ F('يُستحبّ للمسلم التبكير والذهاب إلى المسجد عند سماع ........','الأذان الأول',['ركعتان','جهرية','الخطبتين'],'نبكّر إلى المسجد عند الأذان الأول.'),
+ JD('تقويم الموقف: طفل ينشغل باللعب بهاتفه في المسجد أثناء خطبة الجمعة',false,'يجب الإنصات للخطبة بهدوء وعدم الانشغال بشيء آخر.','phone','الموقف خاطئ.'),
+ F('اكتب نصيحة تقدّمها له مستفيدًا ممّا تعلّمته عن آداب صلاة الجمعة:','أن ينصت للخطبة بهدوء ويغلق هاتفه ولا يتحدّث',['أن يكمل لعبه بصوت منخفض','أن يتحدّث مع صديقه بهدوء'],'من آداب الجمعة: الإنصات للخطبة.','phone','نصيحتي: أنصتْ للخطبة بهدوء، وأغلقْ هاتفك، ولا تتحدّث مع صديقك، فالإنصات من آداب صلاة الجمعة.'),
+ TF('صلاة الجمعة أربع ركعات',false,'صلاة الجمعة ركعتان.'),
+ TF('نُنصت للخطبة بهدوء',true,'الإنصات من آداب الجمعة.'),
+ TF('يجوز اللعب بالهاتف أثناء الخطبة',false,'نُنصت للخطبة ولا ننشغل بغيرها.'),
+ TF('يُستحبّ التبكير إلى المسجد يوم الجمعة',true,'نبكّر عند سماع الأذان الأول.')
+];
+/* ================= الله تعالى السميع ================= */
+const SM=[
+ F('يُقصد باسم الله تعالى (السميع) أنه سبحانه:','يسمع كلّ المخلوقات في وقت واحد دون أن يشغله صوتٌ عن صوت',['يسمع الأصوات العالية فقط','يسمع كلام الإنسان ولا يسمع نجوى الصدور','يسمع من يتكلّم باللغة العربية فقط'],'الله السميع يسمع كل شيء، الجهر والسرّ.'),
+ F('عندما يمشي النمل الأسود في الليل الظالم على الصخرة الصمّاء، فإنّ الله تعالى:','يسمع دبيبه وحركته ويعلم مكانه',['لا يسمع حركته لأنه صغير جدًّا','يسمعه إذا أصدر صوتًا عاليًا فقط','يسمعه عندما يراه الإنسان'],'الله يسمع أخفى الأصوات.'),
+ JD('تقويم الموقف: طفل يبتعد عن الناس في مكان مظلم ويتحدّث عن زملائه بكلمات سيئة (الغيبة) معتقدًا أنّ أحدًا لا يسمعهما',false,'الله السميع يسمع كلّ شيء، والغيبة حرام.','hide','الموقف خاطئ.'),
+ F('اكتب نصيحة تقدّمها له مستفيدًا من إيمانك باسم الله (السميع):','أن يترك الغيبة لأن الله يسمعه حتى في الظلام',['أن يتحدّث بصوت منخفض فلا يسمعه أحد','أن يبتعد أكثر ليختبئ'],'الله يسمع الجهر والسرّ.','hide','نصيحتي: اترك الغيبة والكلمات السيئة، فالله تعالى السميع يسمعنا في كل مكان حتى في الظلام والسرّ، فاحفظ لسانك.'),
+ TF('الله السميع يسمع كلامنا حتى لو همسنا',true,'يسمع الجهر والسرّ.'),
+ TF('الله لا يسمعنا إذا كنّا في مكان مظلم',false,'الله السميع يسمع في الظلام والنور.'),
+ TF('نستطيع أن نخفي كلامنا عن الله',false,'الله السميع يسمع كل شيء.'),
+ TF('الغيبة: ذكر شخص في غيابه بما يكره',true,'ونحن نتركها لأن الله يسمعنا.'),
+ F('ماذا نتعلّم من إيماننا باسم الله (السميع)؟','أن نحفظ ألسنتنا فلا نقول كلمات سيئة',['أن نرفع أصواتنا دائمًا','أن نتكلّم في الظلام'],'نحفظ ألسنتنا لأن الله يسمعنا.')
+];
+/* ================= كفالة اليتيم ================= */
+const YT=[
+ TF('كفالة اليتيم من الأعمال التي لا يحبّها الله',false,'كفالة اليتيم عمل يحبّه الله تعالى.'),
+ TF('كفالة اليتيم تدلّ على صفة الرحمة والرفق',true,'نرحم اليتيم ونرفق به.'),
+ TF('يشعر اليتيم بالحب والسعادة عندما يتلقّى الاهتمام والرعاية',true,'الاهتمام يسعد اليتيم.'),
+ TF('كافل اليتيم يكون قريبًا من النبي ﷺ في الجنّة',true,'ما أعظم أجر كافل اليتيم!'),
+ JD('تقويم الموقف: عمر رأى زميله اليتيم حزينًا لا يملك ثمن الإفطار فتركه ومضى',false,'كان عليه أن يشاركه طعامه ويخفّف عنه.','omar','موقف عمر خاطئ.'),
+ F('ما نصيحتك لعمر؟','أن يشارك زميله طعامه ويواسيه',['أن يتجاهله ويكمل طريقه','أن يضحك عليه'],'نُحسن إلى اليتيم ونشاركه.','omar','نصيحتي لعمر: شاركْ زميلك اليتيم طعامك وخفّف عنه حزنه، فكفالة اليتيم تدلّ على الرحمة، وكافله قريب من النبي ﷺ في الجنّة.'),
+ F('اليتيم هو:','من مات أبوه وهو صغير',['من لا يملك مالًا','من ليس له أصدقاء'],'اليتيم: من فقد أباه وهو صغير.'),
+ F('ماذا نفعل إذا رأينا زميلًا يتيمًا حزينًا؟','نواسيه ونشاركه ونحسن إليه',['نتركه ونبتعد عنه','نسخر منه'],'نرحمه ونرفق به.'),
+ F('أين يكون كافل اليتيم يوم القيامة؟','قريبًا من النبي ﷺ في الجنّة',['بعيدًا عن النبي ﷺ','لا يدخل الجنّة'],'كافل اليتيم قريب من النبي ﷺ في الجنّة.'),
+ F('كفالة اليتيم تدلّ على صفة:','الرحمة والرفق',['القسوة','البخل'],'نرحم اليتيم ونرفق به.')
+];
+/* ================= الدروس ================= */
+const LES=[
+ {id:'gh1',h:'الغنّة في سورة الفجر',em:'🎵',c:'#e8a000',hot:1,items:G1,cap:15,intro:[
+  {h:'ما هي الغنّة؟ 🎵',d:'صوت لطيف يخرج من الأنف',x:'نمدّه بمقدار حركتين: ١ ... ٢'},
+  {h:'متى تظهر الغنّة؟',d:'عند <b>النون المشدّدة</b> (نّ) وعند <b>الميم المشدّدة</b> (مّ)',x:'إِنَّ — ثُمَّ — النَّاسِ — عَمَّ'},
+  {h:'كيف أكتشفها؟ 🔍',d:'أبحث عن حرف <b>ن</b> أو <b>م</b> ثم أنظر: هل فوقه شدّة ( ّ )؟<br>نعم ← فيه غنّة • لا ← لا غنّة',x:'مَّ ← غنّة   •   مَ ← لا غنّة'},
+  {h:'انتبه! ⚠️',d:'شدّة على حرف آخر لا تعني غنّة.<br>الشدّة على: الدال، الباء، الفاء، الكاف، اللام، الياء ... كلّها بلا غنّة',x:'قَدَّمْتُ • رَبُّكَ • صَفًّا • دَكًّا'},
+  {h:'غنّة سورة الفجر 🌙',d:'الكلمات التي فيها غنّة في الآيات ١٧ – ٣٠',x:'لَمًّا • جَمًّا • جَهَنَّمَ • أَنَّىٰ • النَّفْسُ • الْمُطْمَئِنَّةُ • مَّرْضِيَّةً • جَنَّتِي'},
+  {pass:'fajr'}]},
+ {id:'gh2',h:'الغنّة في سور أخرى',em:'🔍',c:'#d6457a',hot:1,items:G2,cap:12,intro:[
+  {h:'تدريب إضافي 💪',d:'نفس القاعدة تنفع في أي سورة: نون أو ميم عليها شدّة ← غنّة',x:'النَّاسِ — إِنَّ — ثُمَّ — عَمَّ'},
+  {h:'لا تنخدع! 👀',d:'كلمات فيها شدّة لكن ليس فيها غنّة',x:'إِيَّاكَ • اللَّهُ • الصَّمَدُ • لِرَبِّكَ'}]},
+ {id:'fajr',h:'سورة الفجر: المعاني والحفظ',em:'📖',c:'#7b4fc4',items:FA,cap:14,intro:[
+  {pass:'fajr'},
+  {h:'معاني الكلمات 📘',d:'تحاضّون = يحثّ بعضكم بعضًا<br>التراث = الميراث<br>أكلًا لمًّا = أكلًا شديدًا دون تفريق بين حلال وحرام<br>حبًّا جمًّا = حبًّا كثيرًا<br>دُكّت = زُلزلت وهُدمت',x:'اقرأ الآيات مرتين'},
+  {h:'تذكّر 💡',d:'ينادي اللهُ تعالى النفس <b>المطمئنّة</b> لتدخل في عباده الصالحين وتدخل جنّته',x:'يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ'}]},
+ {id:'save',h:'الإدخار',em:'💰',c:'#2e8b57',items:SV,cap:10,intro:[
+  {h:'ما هو الإدخار؟',d:'توفير جزء من المال وحفظه للاستفادة منه عند الحاجة',x:'🐷 الحصّالة'},
+  {h:'فوائد الإدخار',d:'الشعور بالأمان، والقدرة على شراء الأشياء المهمة في المستقبل',x:'الأمان ✓  •  شراء المهم ✓'},
+  {h:'ضدّ الإدخار',d:'التبذير والإسراف وضياع المال دون فائدة',x:'لا نبذّر ولا نسرف'},
+  {h:'ورقة الاختبار 📝',d:'في سؤال التقويم اكتب: <br>«الموقف <b>خاطئ</b> لأنه أنفق كل مصروفه. نصيحتي: ادّخر جزءًا من مصروفك واشترِ ما تحتاجه فقط.»',x:'موقف + نصيحة'}]},
+ {id:'abu',h:'إسلام أبي بكر الصدّيق',em:'🌟',c:'#1f78c1',items:AB,cap:9,intro:[
+  {h:'أول من أسلم من الرجال',d:'أبو بكر الصدّيق رضي الله عنه',x:'أول الرجال إسلامًا'},
+  {h:'لماذا لُقّب بالصدّيق؟',d:'لأنه كان صديقًا للنبي ﷺ منذ الطفولة، وسارع إلى تصديقه والإيمان به',x:'صديق + سارع + صدّق'},
+  {h:'ورقة الاختبار 📝',d:'في سؤال التقويم اكتب: <br>«الموقف <b>خاطئ</b>. نصيحتي: ساند صديقك وادفع عنه الأذى كما فعل أبو بكر.»',x:'موقف + نصيحة'}]},
+ {id:'jum',h:'صلاة الجمعة',em:'🕌',c:'#c0562c',items:JM,cap:10,intro:[
+  {h:'صلاة الجمعة',d:'ركعتان • جهرية (بصوت مسموع)',x:'٢ ركعتان'},
+  {h:'شرط صحّتها',d:'تكون بعد الإصغاء إلى الخطبتين اللتين يقدّمهما الإمام',x:'الخطبتان'},
+  {h:'من آدابها',d:'التبكير إلى المسجد عند سماع الأذان الأول، والإنصات للخطبة',x:'بدون هاتف • بدون كلام'}]},
+ {id:'sam',h:'الله تعالى السميع',em:'👂',c:'#0f8b8d',items:SM,cap:9,intro:[
+  {h:'معنى السميع',d:'يسمع كلّ المخلوقات في وقت واحد دون أن يشغله صوتٌ عن صوت',x:'يسمع الجهر والسرّ'},
+  {h:'مثال النملة 🐜',d:'النمل الأسود في الليل الظالم على الصخرة الصمّاء: الله يسمع دبيبه وحركته ويعلم مكانه',x:'لا يخفى عليه شيء'},
+  {h:'ماذا نتعلّم؟',d:'نحفظ ألسنتنا ونترك الغيبة والكلمات السيئة لأن الله يسمعنا',x:'الله يسمعني دائمًا'}]},
+ {id:'yat',h:'كفالة اليتيم',em:'🤝',c:'#b5651d',items:YT,cap:10,intro:[
+  {h:'ما أعظم أجرها!',d:'كافل اليتيم يكون قريبًا من النبي ﷺ في الجنّة',x:'قريب من النبي ﷺ'},
+  {h:'تدلّ على الرحمة والرفق',d:'يشعر اليتيم بالحب والسعادة عندما يتلقّى الاهتمام والرعاية',x:'نشاركه • نواسيه • نحسن إليه'},
+  {h:'ورقة الاختبار 📝',d:'في سؤال التقويم اكتب: <br>«الموقف <b>خاطئ</b>. نصيحتي: شاركْ زميلك طعامك وخفّف عنه.»',x:'موقف + نصيحة'}]}
+];
+/* ---------- واجهة ---------- */
+let V={v:'home'};
+const pct=()=>Math.round(LES.filter(l=>S.stars[l.id]>0).length/LES.length*100);
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const hl=t=>t.split(' ').map(w=>gh(w)?`<mark class="g">${w}</mark>`:w).join(' ');
+function passHTML(key,high){const p=P[key];if(p.v)return Object.keys(p.v).map(n=>`${high?hl(p.v[n]):p.v[n]} ﴿${ar(n)}﴾`).join(' ');return p.x}
+function home(){
+ const k=rank();
+ app.innerHTML=`<div class="card"><div class="top"><div class="hello">أهلًا يا عامر 👋</div><span class="rank">${k.r}</span></div>
+ <div class="bar"><i style="width:${pct()}%"></i></div>
+ <div class="small">النقاط: ${S.pts}${k.n?` • باقي ${k.n[0]-S.pts} نقطة للرتبة «${k.n[1]}»`:' • أنت في أعلى رتبة!'} • دروس مكتملة: ${LES.filter(l=>S.stars[l.id]>0).length} من ${LES.length}</div></div>
+ <div class="card" style="background:#fff4d6;border-color:#f5a623"><b>⭐ المطلوب غدًا:</b> استخراج <b>الغنّة</b> من الآيات: النون المشدّدة (نّ) والميم المشدّدة (مّ). ابدأ بالدرسين الأولين!</div>
+ <h3>اختر درسًا للتدريب</h3><div class="grid">${LES.map(l=>`<button class="lc ${l.hot?'hot':''}" style="--c:${l.c}" data-a="open" data-i="${l.id}"><span class="em">${l.em}</span><b>${l.h}</b>${l.hot?'<span class="flag">مهم للاختبار</span> ':''}<span class="st">${stars(S.stars[l.id])}</span></button>`).join('')}
+ <button class="lc" style="--c:#222" data-a="exam"><span class="em">🏁</span><b>اختبار الغد الشامل</b><span class="small">٢٠ سؤالًا مختلطًا</span></button></div>`;
+}
+function openL(id){const l=LES.find(x=>x.id==id);V={v:'learn',l,s:0};learn()}
+function learn(){
+ const l=V.l,cs=l.intro,c=cs[V.s],last=V.s==cs.length-1;
+ let body;
+ if(c.pass){body=`<h2>${P[c.pass].h}</h2><div class="pass verse">${passHTML(c.pass,true)}</div><div class="small"><mark class="g">الكلمات الملوّنة</mark> فيها غنّة. اقرأ الآيات بهدوء ومع معلمتك أو والدتك، ثم تدرّب.</div>`}
+ else body=`<h2>${c.h}</h2><div style="font-size:1.25rem">${c.d}</div><div class="ex">${c.x}</div>`;
+ app.innerHTML=`<div class="nav"><button class="link" data-a="home">← الرئيسية</button><span class="tag">${l.h}</span></div><div class="card">${body}</div>
+ <div>${V.s>0?'<button class="btn alt" data-a="prev">السابق</button>':''}${last?'<button class="btn" data-a="start">ابدأ التدريب ✏️</button>':'<button class="btn" data-a="next">التالي</button>'}</div>`;
+}
+function startQuiz(items,mode,l){V={v:'quiz',l,mode,items,i:0,ok:0,wrong:[],st:null};quiz()}
+function passBox(it){if(!it.p)return '';const p=P[it.p];return `<details class="pp" open><summary>📖 اقرأ: ${p.h}</summary><div class="pass ${p.v?'verse':''}">${passHTML(it.p,false)}</div></details>`}
+function quiz(){
+ const it=V.items[V.i],n=V.items.length;
+ const head=`<div class="nav"><button class="link" data-a="home">← خروج</button><span class="tag">سؤال ${ar(V.i+1)} من ${ar(n)}</span></div><div class="bar"><i style="width:${V.i/n*100}%"></i></div>`;
+ V.st={done:false};
+ if(it.t=='mcq'){V.st.o=shuf(it.o);
+  app.innerHTML=`${head}<div class="card">${passBox(it)}<div class="q">${it.q}</div>${V.st.o.map((o,j)=>`<button class="opt" data-a="ans" data-j="${j}">${o}</button>`).join('')}<div id="fb"></div></div>`}
+ else if(it.t=='sort'){V.st.pool=shuf(it.items.map((_,i)=>i));V.st.pl={};V.st.sel=null;V.st.mis=false;sortR(head)}
+ else if(it.t=='tap'){V.st.sel=new Set();tapR(head)}
+ else if(it.t=='ord'){V.st.pool=shuf(it.words.map((_,i)=>i));V.st.an=[];V.st.mis=false;ordR(head)}
+ else{V.st.L=shuf(it.pairs.map((_,i)=>i));V.st.R=shuf(it.pairs.map((_,i)=>i));V.st.dn=new Set();V.st.sel=null;V.st.mis=false;V.st.bad=null;matchR(head)}
+ window.scrollTo(0,0);
+}
+function fin(correct,msg){
+ const it=V.items[V.i];
+ if(correct){V.ok++;if(V.mode!='retry'){S.pts+=10;save()}}else V.wrong.push(it);
+ const fb=$('#fb');
+ let h=`<div class="fb ${correct?'ok':'no'}">${correct?'✅ أحسنت! +10 نقاط':'❌ '+msg}`;
+ if(!correct&&it.e&&it.t!='tap')h+=`<br><span class="small" style="color:inherit">${it.e}</span>`;
+ if(it.t=='tap')h+=`<br><span class="small" style="color:inherit">${it.e}</span>`;
+ h+='</div>';
+ if(it.m)h+=`<div class="fb model">📝 اكتب في ورقتك: ${it.m}</div>`;
+ h+=`<button class="btn" data-a="nextq">${V.i==V.items.length-1?'النتيجة 🎉':'التالي'}</button>`;
+ fb.innerHTML=h;
+}
+function ans(j){
+ if(V.st.done)return;V.st.done=true;const it=V.items[V.i],pick=V.st.o[j];
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(V.st.o[k]==it.a)b.classList.add('ok');else if(k==j)b.classList.add('no')});
+ fin(pick==it.a,`الإجابة الصحيحة: ${it.a}`);
+}
+function tapR(head){
+ const it=V.items[V.i],s=V.st,done=s.done;
+ const chips=it.words.map((w,i)=>{let c='';const sel=s.sel.has(i),g=gh(w);
+  if(done){if(sel&&g)c='ok';else if(sel&&!g)c='bad';else if(!sel&&g)c='miss'}else if(sel)c='sel';
+  return `<button class="chip ${c}" data-a="tpick" data-i="${i}">${w}</button>`}).join('');
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط على الكلمات التي فيها غنّة. وإذا لا توجد غنّة اضغط «لا توجد غنّة».</div><div class="pass tapv">${chips}</div>
+ ${done?'':`<button class="btn" data-a="tcheck" ${s.sel.size?'':'disabled'}>تحقّق ✔</button><button class="btn alt" data-a="tnone">لا توجد غنّة 🚫</button>`}<div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function tapCheck(){
+ const it=V.items[V.i],s=V.st;if(s.done)return;s.done=true;
+ const need=new Set(it.words.map((w,i)=>gh(w)?i:-1).filter(x=>x>=0));
+ const ok=need.size==s.sel.size&&[...need].every(i=>s.sel.has(i));
+ tapR();
+ fin(ok,need.size?'الكلمات الملوّنة بالأخضر والبرتقالي فيها غنّة':'لا توجد غنّة في هذه الآية');
+}
+function ordR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط الكلمات بالترتيب الصحيح لتكوين الآية. اضغط كلمة في الأعلى لإرجاعها.</div>
+ <div class="pass ordline">${s.an.map(i=>`<button class="chip v" data-a="oback" data-i="${i}">${it.words[i]}</button>`).join('')||'<span class="small">...</span>'}</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip v" data-a="opick" data-i="${i}">${it.words[i]}</button>`).join('')}</div>
+ <button class="btn" data-a="ocheck" ${s.pool.length||s.done?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function sortR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط على الكلمة ثم اضغط على المكان الصحيح</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip ${s.sel===i?'sel':''} ${s.bad&&s.bad.includes(i)?'bad':''}" data-a="spick" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div>
+ ${it.b.map((b,bi)=>`<div class="bk" data-a="sput" data-b="${bi}"><h4>${b}</h4><div class="chips" style="min-height:30px;margin:0">${Object.keys(s.pl).filter(i=>s.pl[i]==bi).map(i=>`<button class="chip" data-a="sback" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div></div>`).join('')}
+ <button class="btn" data-a="scheck" ${s.pool.length||s.done?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function matchR(head){
+ const it=V.items[V.i],s=V.st;
+ const btn=(side,i,txt)=>`<button class="chip ${s.dn.has(i)?'ok':''} ${s.sel&&s.sel.s==side&&s.sel.i==i?'sel':''} ${s.bad&&s.bad[side]==i?'bad':''}" data-a="mpick" data-s="${side}" data-i="${i}" style="margin:4px 0">${txt}</button>`;
+ const cont=`${passBox(it)}<div class="q">${it.q}</div><div class="small">اضغط كلمة من اليمين ثم معناها من اليسار</div><div class="mt"><div>${s.L.map(i=>btn('L',i,it.pairs[i][0])).join('')}</div><div>${s.R.map(i=>btn('R',i,it.pairs[i][1])).join('')}</div></div><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function result(){
+ const n=V.items.length,p=V.ok/n,st=p>=.9?3:p>=.7?2:p>=.4?1:0;
+ if(V.mode=='lesson'){const id=V.l.id;if(st>(S.stars[id]||0))S.stars[id]=st;save()}
+ const w=V.wrong.length;
+ app.innerHTML=`<div class="card"><div class="big">${st==3?'🏆':st==2?'🌟':st==1?'👍':'💪'}</div><h2 style="text-align:center">${st==3?'ممتاز يا بطل!':st==2?'أحسنت!':st==1?'بداية جيدة':'حاول مرة أخرى'}</h2><div class="ex">${ar(V.ok)} من ${ar(n)}</div><div class="st" style="text-align:center;font-size:2rem">${stars(st)}</div>
+ <div style="text-align:center">${w?'<button class="btn" data-a="retry">أعد الأسئلة التي أخطأت فيها</button>':''}<button class="btn alt" data-a="again">أعد من البداية</button><button class="btn alt" data-a="home">الرئيسية</button></div></div>`;
+}
+function examItems(){
+ const tp=[],gm=[];[G1,G2].forEach(a=>a.forEach(i=>{if(i.t=='tap')tp.push(i);else if(i.t=='mcq')gm.push(i)}));
+ let out=shuf(tp).slice(0,5).concat(shuf(gm).slice(0,3));
+ LES.filter(l=>!l.hot).forEach(l=>{const m=l.items.filter(i=>i.t=='mcq'&&!i.m);out=out.concat(shuf(m).slice(0,2))});
+ return shuf(out);
+}
+function exam(){startQuiz(examItems(),'exam',{id:'exam',h:'الاختبار الشامل'})}
+const lessonItems=l=>shuf(l.items.slice()).slice(0,l.cap||999);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='home'){V={v:'home'};home()}
+ else if(a=='open')openL(b.dataset.i);
+ else if(a=='next'){V.s++;learn()}else if(a=='prev'){V.s--;learn()}
+ else if(a=='start')startQuiz(lessonItems(V.l),'lesson',V.l);
+ else if(a=='exam')exam();
+ else if(a=='ans')ans(+b.dataset.j);
+ else if(a=='nextq'){if(V.i==V.items.length-1)result();else{V.i++;quiz()}}
+ else if(a=='retry'){startQuiz(V.wrong.slice(),'retry',V.l)}
+ else if(a=='again'){if(V.mode=='exam')exam();else startQuiz(lessonItems(V.l),'lesson',V.l)}
+ else if(a=='tpick'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel.has(i))s.sel.delete(i);else s.sel.add(i);tapR()}
+ else if(a=='tcheck'){if(V.st.sel.size)tapCheck()}
+ else if(a=='tnone'){V.st.sel=new Set();tapCheck()}
+ else if(a=='opick'){const s=V.st;if(s.done)return;const i=+b.dataset.i;s.pool=s.pool.filter(x=>x!=i);s.an.push(i);ordR()}
+ else if(a=='oback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;s.an=s.an.filter(x=>x!=i);s.pool.push(i);ordR()}
+ else if(a=='ocheck'){const s=V.st,it=V.items[V.i];if(s.done)return;
+  if(s.an.map(i=>it.words[i]).join(' ')==it.words.join(' ')){s.done=true;ordR();fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;s.pool=shuf(it.words.map((_,i)=>i));s.an=[];ordR();$('#fb').innerHTML='<div class="fb no">❌ الترتيب غير صحيح، حاول مرة أخرى</div>'}}
+ else if(a=='spick'){const s=V.st;s.bad=null;s.sel=s.sel==+b.dataset.i?null:+b.dataset.i;sortR()}
+ else if(a=='sput'){const s=V.st;if(s.sel==null||s.done)return;s.pl[s.sel]=+b.dataset.b;s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR()}
+ else if(a=='sback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel!=null){s.pl[s.sel]=s.pl[i];s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR();return}delete s.pl[i];s.pool.push(i);s.bad=null;sortR()}
+ else if(a=='scheck'){const s=V.st,it=V.items[V.i];if(s.done)return;const bad=Object.keys(s.pl).filter(i=>s.pl[i]!=it.items[i][1]).map(Number);
+  if(!bad.length){s.done=true;sortR();fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;bad.forEach(i=>{delete s.pl[i];s.pool.push(i)});s.bad=bad;sortR();$('#fb').innerHTML='<div class="fb no">❌ الكلمات الحمراء في مكان غير صحيح، حاول مرة أخرى</div>'}}
+ else if(a=='mpick'){const s=V.st,it=V.items[V.i],side=b.dataset.s,i=+b.dataset.i;if(s.dn.has(i))return;s.bad=null;
+  if(!s.sel||s.sel.s==side){s.sel={s:side,i};matchR();return}
+  const L=side=='L'?i:s.sel.i,R=side=='R'?i:s.sel.i;s.sel=null;
+  if(L==R){s.dn.add(L);matchR();if(s.dn.size==it.pairs.length)fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;s.bad={L,R};matchR()}}
+});
+home();
+window.__app={LES,P,FJ,gh,ghL,get V(){return V},examItems};
+</script></body></html>
