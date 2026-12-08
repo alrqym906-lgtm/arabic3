@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الريم – الصف السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e8;--ink:#23304a;--mut:#6b7690;--card:#fff;--line:#eadfc4;--pri:#0f8b8d;--ok:#1e9e5a;--bad:#d64545;--gold:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:19px;line-height:1.7;padding:14px max(14px,env(safe-area-inset-left)) 40px}
+#app{max-width:680px;margin:auto}
+h1,h2,h3{margin:.2em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.hello{font-size:1.5rem;font-weight:800}
+.rank{background:var(--pri);color:#fff;border-radius:99px;padding:2px 14px;font-size:.9rem;font-weight:700;white-space:nowrap}
+.bar{height:12px;background:#efe6cf;border-radius:9px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#0f8b8d);border-radius:9px;transition:width .4s}
+.small{font-size:.85rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.lc{border:3px solid var(--c,#0f8b8d);border-radius:20px;background:#fff;padding:12px;text-align:right;cursor:pointer;font:inherit;color:inherit;display:block;width:100%}
+.lc:active{transform:scale(.98)}
+.lc b{font-size:1.05rem;display:block}.lc .em{font-size:2rem}
+.st{letter-spacing:2px;color:var(--gold);font-size:1.1rem}
+.btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer;margin:6px 4px 0 0;font-size:1.05rem}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.btn:disabled{opacity:.4}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1.2rem;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#e3f7ea;border-color:var(--ok)}.opt.no{background:#fde8e8;border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.q{font-size:1.3rem;font-weight:800}
+.pass{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.3rem;line-height:2.1;background:#fffdf4;border:2px dashed #e5cf8e;border-radius:16px;padding:12px 14px;margin:8px 0}
+details.pp summary{cursor:pointer;color:var(--pri);font-weight:800}
+.fb{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.fb.ok{background:#e3f7ea;color:#146c3e}.fb.no{background:#fde8e8;color:#8f2b2b}
+.big{font-size:3.2rem;text-align:center}
+.ex{font-size:1.5rem;font-weight:800;text-align:center;color:var(--pri);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:44px}
+.chip{font:inherit;font-weight:800;font-size:1.15rem;background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--pri);background:#e2f5f5}.chip.bad{border-color:var(--bad);background:#fde8e8}.chip.ok{border-color:var(--ok);background:#e3f7ea}
+.bk{border:3px solid var(--bc,#0f8b8d);border-radius:16px;padding:8px;margin:8px 0;cursor:pointer;background:#fff}
+.bk h4{margin:0 0 2px;color:var(--bc,#0f8b8d)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt .chip{width:100%}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{background:none;border:0;font:inherit;color:var(--pri);font-weight:800;cursor:pointer;padding:4px}
+.tag{display:inline-block;background:#fff1cf;border-radius:10px;padding:0 10px;font-size:.85rem;font-weight:700}
+.chip.miss{border-color:var(--gold);background:#fff4d6}
+.verse{font-size:1.5rem;line-height:2.4}
+.tapv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tapv .chip{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.45rem;padding:2px 12px}
+.ordline{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;align-items:center}
+.ordline .chip,.chips .chip.v{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.35rem}
+mark.g{background:#ffe08a;border-radius:8px;padding:0 6px;color:#23304a}
+.hot{border-width:4px;box-shadow:0 0 0 4px #ffe9b0}
+.flag{display:inline-block;background:#f5a623;color:#fff;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:800}
+.model{background:#fff4d6;color:#7a5a00}
+.fb.model{font-weight:700}
+
+.goal{display:flex;gap:14px;align-items:center;margin:8px 0}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#efe6cf 0);display:grid;place-items:center;flex:none;position:relative}
+.ring:before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+.ring b{position:relative;font-size:1.3rem}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bdg{display:inline-flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 6px;border-radius:12px;background:#f1ecdc;opacity:.4;filter:grayscale(1);font-size:1.3rem;text-align:center}
+.bdg small{font-size:.65rem;font-weight:700}
+.bdg.on{opacity:1;filter:none;background:#fff1cf}
+.cd{display:inline-block;margin-top:4px;background:#e2f5f5;color:#0b6466;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:800}
+.cd.hot2{background:#fde8e8;color:#8f2b2b}
+details.dua summary{cursor:pointer;font-weight:800;color:var(--pri)}
+details.dua p{font-family:'Noto Naskh Arabic',serif;font-size:1.3rem;line-height:2.1}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);const app=$('#app');
+const KEY='reem6-all';
+function load(){try{return Object.assign({pts:0,stars:{},dua:0,st:{},days:{},wb:[],bd:{},ans:0,ok:0},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return{pts:0,stars:{},dua:0,st:{},days:{},wb:[],bd:{},ans:0,ok:0}}}
+let S=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RANKS=[[0,'مجتهدة 🌱'],[150,'نشيطة ⭐'],[400,'متميزة 🌟'],[800,'بطلة الاختبارات 🏆'],[1500,'نجمة الصف 👑']];
+const rank=()=>{let r=RANKS[0];for(const x of RANKS){if(S.pts>=x[0])r=x}const n=RANKS.find(x=>x[0]>S.pts);return{r:r[1],n}};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const R=(a,b)=>a+(Math.random()*(b-a+1)|0);
+const pk=a=>a[Math.random()*a.length|0];
+const F=(q,a,w,e,p,m)=>({t:'mcq',q,a,o:[a,...w],e,p,m});
+const TF=(q,truth,e,p,m)=>F(q,truth?'✔ صحيحة':'✘ خاطئة',[truth?'✘ خاطئة':'✔ صحيحة'],e,p,m);
+const M=(title,pairs,p)=>({t:'match',q:title,pairs,p});
+const SO=(q,b,items,e)=>({t:'sort',q,b,items,e});
+const TAP=(q,text,need,e)=>{const words=text.split(' ');return{t:'tap',q,words,need:new Set(words.map((w,i)=>need.includes(w)?i:-1).filter(i=>i>=0)),e}};
+const ORD=(q,text)=>({t:'ord',q,words:text.split(' ')});
+/* عدد: يبني سؤالًا رقميًا بخيارات مشتتة فريدة */
+const NUM=(q,a,wr,e)=>{const s=new Set([String(a)]);const w=[];for(const x of wr){const v=String(x);if(!s.has(v)){s.add(v);w.push(v)}}let k=1;while(w.length<2){const v=String(+a+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(+a)*.1)||1));if(!s.has(v)){s.add(v);w.push(v)}k++}return F(q,String(a),w.slice(0,3),e)};
+/* ---------- المواد ---------- */
+const SUBJ=[];
+const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const daysLeft=s=>{const d=new Date(s+'T00:00:00');const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)};
+const dtxt=s=>{const d=new Date(s+'T00:00:00');return DAYN[d.getDay()]+' '+ar(d.getDate())+'/'+ar(d.getMonth()+1)};
+const CHEER=['أحسنتِ يا الريم! 🌟','ممتازة! استمري 💪','ذكية جدًا ⭐','بطلة! 🏆','رائع، تقدّمك واضح 🎯','إجابة صحيحة، فخورة بك 💚','يا سلام! 🔥'];
+const OOPS=['لا بأس، الخطأ أول خطوة للفهم 🌱','حاولي تفهمي السبب وستتذكرينه 💡','قريبة جدًا! انتبهي للتفسير 👀','كل خطأ الآن = درجة أكثر في الاختبار 💪'];
+let streak=0;
+const p2=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const GOAL=30;
+const todayN=()=>S.days[dkey(new Date())]||0;
+const dayStreak=()=>{let n=0;const d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]>0){n++;d.setDate(d.getDate()-1)}return n};
+const mastery=(sid,uid)=>{const a=S.st[sid+'.'+uid]||[];return a.length<5?null:Math.round(a.reduce((x,y)=>x+y,0)/a.length*100)};
+const subjReady=s=>Math.round(s.units.reduce((x,u)=>x+(mastery(s.id,u.id)||0),0)/s.units.length);
+const mLabel=m=>m==null?['لم تبدئي بعد','#9aa3b5']:m>=85?['متقنة ✅','#1e9e5a']:m>=70?['جيدة 👍','#e8a000']:['تحتاج مراجعة 🔴','#d64545'];
+const BADGES=[
+ ['first','🌱','البداية','أجبتِ على أول سؤال',()=>S.ans>=1],
+ ['c50','⭐','٥٠ إجابة صحيحة','٥٠ إجابة صحيحة',()=>S.ok>=50],
+ ['c150','🌟','١٥٠ إجابة صحيحة','١٥٠ إجابة صحيحة',()=>S.ok>=150],
+ ['c400','🏅','٤٠٠ إجابة صحيحة','٤٠٠ إجابة صحيحة',()=>S.ok>=400],
+ ['c1000','👑','١٠٠٠ إجابة صحيحة','١٠٠٠ إجابة صحيحة',()=>S.ok>=1000],
+ ['d3','🔥','٣ أيام متتالية','ذاكرتِ ٣ أيام متتالية',()=>dayStreak()>=3],
+ ['d7','🚀','٧ أيام متتالية','ذاكرتِ ٧ أيام متتالية',()=>dayStreak()>=7],
+ ['goal','🎯','الهدف اليومي','أنجزتِ هدف اليوم (٣٠ سؤالًا)',()=>todayN()>=GOAL],
+ ['star3','🏆','ثلاث نجوم','نلتِ ٣ نجوم في محور',()=>Object.values(S.stars).some(x=>x>=3)],
+ ['master','💎','متقنة','إتقان ٨٥٪ فأكثر في محور',()=>SUBJ.some(s=>s.units.some(u=>(mastery(s.id,u.id)||0)>=85))],
+ ['book','📒','مصحّحة أخطائها','صحّحتِ ١٠ أسئلة من دفتر الأخطاء',()=>(S.bd.fixed||0)>=10]
+];
+let toast=[];
+function awardCheck(){BADGES.forEach(b=>{if(!S.bd[b[0]]&&b[4]()){S.bd[b[0]]=1;toast.push(b)}})}
+function record(it,correct){
+ const k=dkey(new Date());S.days[k]=(S.days[k]||0)+1;S.ans++;if(correct)S.ok++;
+ if(it.u){const a=S.st[it.u]||(S.st[it.u]=[]);a.push(correct?1:0);if(a.length>30)a.shift()}
+ const sid=(it.u||'').split('.')[0];
+ if(!correct&&it.t=='mcq'&&sid){if(!S.wb.some(w=>w.q==it.q&&w.a==it.a)){S.wb.push({s:sid,u:it.u,q:it.q,a:it.a,o:it.o,e:it.e||''});if(S.wb.length>150)S.wb.shift()}}
+ if(correct&&V.mode=='book'){const n=S.wb.length;S.wb=S.wb.filter(w=>!(w.q==it.q&&w.a==it.a));if(S.wb.length<n)S.bd.fixed=(S.bd.fixed||0)+1}
+ awardCheck();save();
+}
+const tag=(items,uid)=>items.map(i=>typeof i=='function'?()=>Object.assign(i(),{u:uid}):Object.assign({},i,{u:uid}));
+/* ---------- الواجهة ---------- */
+let V={v:'home'};
+const sk=(s,u)=>s.id+'.'+u.id;
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+const subjStars=s=>s.units.reduce((a,u)=>a+(S.stars[sk(s,u)]||0),0);
+const subjPct=s=>s.units.length?Math.round(subjStars(s)/(3*s.units.length)*100):0;
+const resolve=a=>a.map(i=>typeof i=='function'?i():i);
+function home(){
+ const k=rank();const live=SUBJ.filter(s=>s.date).sort((a,b)=>a.date<b.date?-1:1);
+ const up=live.filter(s=>daysLeft(s.date)>=0);
+ const rec=up.length?up.slice().sort((a,b)=>(subjPct(a)-subjPct(b))+(daysLeft(a.date)-daysLeft(b.date))*4)[0]:null;
+ app.innerHTML=`<div class="card"><div class="top"><div class="hello">أهلًا يا الريم 🌸</div><span class="rank">${k.r}</span></div>
+ <div class="small">النقاط: ${ar(S.pts)}${k.n?` • باقي ${ar(k.n[0]-S.pts)} نقطة للرتبة «${k.n[1]}»`:' • أنتِ في أعلى رتبة!'}</div>
+ <div class="goal"><div class="ring" style="--p:${Math.min(100,todayN()/GOAL*100)}"><b>${ar(todayN())}</b></div><div><b>هدف اليوم: ${ar(GOAL)} سؤالًا</b><div class="small">${todayN()>=GOAL?'🎉 أنجزتِ هدف اليوم! كل سؤال زائد يقرّبك من الإتقان':'باقي '+ar(GOAL-todayN())+' سؤالًا — أنتِ تقدرين!'}</div><div class="small">🔥 أيام متتالية: ${ar(dayStreak())} • إجابات صحيحة: ${ar(S.ok)}</div></div></div>
+ <div class="badges">${BADGES.map(b=>`<span class="bdg ${S.bd[b[0]]?'on':''}" title="${b[3]}">${b[1]}<small>${b[2]}</small></span>`).join('')}</div></div>
+ <details class="card dua" ${S.dua?'':'open'}><summary>🤲 قبل أن تبدئي: ركعتان ودعاء</summary>
+ <p>١) توضّئي وصلّي ركعتين لله، ثم ارفعي يديك وقولي:</p>
+ <div class="pass">«سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ»</div>
+ <div class="pass">﴿رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي * وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي * يَفْقَهُوا قَوْلِي﴾</div>
+ <div class="pass">﴿رَبِّ زِدْنِي عِلْمًا﴾</div>
+ <div class="pass">«اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا»</div>
+ <p class="small">٢) قولي «بسم الله» وابدئي بثقة. وإن شعرتِ بالتعب فاستريحي قليلًا ثم أكملي. الله لا يضيّع أجر المجتهدين 💚</p>
+ <button class="btn" data-a="duadone">قرأتُها ✅</button></details>
+ ${weakHTML()}
+ ${rec?`<div class="card" style="background:#fff4d6;border-color:#f5a623"><b>🎯 اقتراح اليوم:</b> ابدئي بـ <b>${rec.h}</b> (باقي ${ar(daysLeft(rec.date))} يوم، وتقدّمك ${ar(subjPct(rec))}٪). ٣٠ دقيقة تركيز تصنع فرقًا!</div>`:''}
+ <h3>اختاري المادة</h3><div class="grid">${live.map(s=>{const d=daysLeft(s.date);return `<button class="lc" style="--c:${s.c}" data-a="subj" data-i="${s.id}"><span class="em">${s.em}</span><b>${s.h}</b><span class="small">${dtxt(s.date)} • ${s.dur}</span><span class="cd ${d<=2?'hot2':''}">${d>0?'باقي '+ar(d)+' يوم':d==0?'اليوم! بالتوفيق 🤍':'انتهى'}</span>${s.link?'<span class="small">صفحة مستقلة ↗</span>':`<div class="bar"><i style="width:${subjPct(s)}%"></i></div>`}</button>`}).join('')}</div>
+ <div class="small" style="margin-top:10px">الأسئلة مبنية على فهارس كتب الصف السادس (الفصل الأول) في سلطنة عُمان ونماذج الاختبارات المتداولة. راجعي كتابك دائمًا مع كل درس.</div>`;
+}
+function weakHTML(){
+ const w=[];SUBJ.filter(s=>s.units&&s.date).forEach(s=>s.units.forEach(u=>{const m=mastery(s.id,u.id);if(m!=null&&m<70)w.push([s,u,m])}));
+ if(!w.length)return '';
+ w.sort((a,b)=>a[2]-b[2]);
+ return `<div class="card" style="border-color:#d64545"><b>🔴 محاور تحتاج مراجعتك الآن:</b>${w.slice(0,4).map(x=>`<button class="link" data-a="gou" data-s="${x[0].id}" data-u="${x[1].id}">${x[0].em} ${x[1].h} (${ar(x[2])}٪)</button>`).join('')}<div class="small">الإتقان = نسبة صحة آخر ٣٠ إجابة في المحور. الهدف ٨٥٪ فأكثر قبل الاختبار.</div></div>`}
+function openSubj(id){const s=SUBJ.find(x=>x.id==id);if(s.link){location.href=s.link;return}V={v:'subj',s};subjView()}
+function subjView(){
+ const s=V.s,d=daysLeft(s.date);
+ app.innerHTML=`<div class="nav"><button class="link" data-a="home">← الرئيسية</button><span class="tag">${s.h}</span></div>
+ <div class="card" style="border-color:${s.c}"><div class="top"><div class="hello">${s.em} ${s.h}</div><span class="rank" style="background:${s.c}">${d>0?'باقي '+ar(d)+' يوم':'اليوم'}</span></div>
+ <div class="small">الاختبار: ${dtxt(s.date)} • ${s.dur}</div><div class="bar"><i style="width:${subjPct(s)}%"></i></div>${s.note?`<div class="small">${s.note}</div>`:''}
+ <div class="small">جاهزيتك للاختبار: <b>${ar(subjReady(s))}٪</b> (متوسط إتقان المحاور)</div><div class="bar"><i style="width:${subjReady(s)}%"></i></div>
+ <button class="btn" data-a="quick">⚡ تحدّي سريع (١٠)</button><button class="btn alt" data-a="sexam">🏁 امتحان المادة الشامل</button><button class="btn alt" data-a="book">📒 دفتر أخطائي (${ar(S.wb.filter(w=>w.s==s.id).length)})</button></div>
+ <details class="card"><summary>🧠 كيف تتعاملين مع الأسئلة والإجابات؟</summary><ol class="small" style="font-size:1rem"><li>اقرئي السؤال مرتين وضعي خطًّا تحت الكلمة المهمة (لماذا؟ ما؟ اذكري؟).</li><li>أجيبي في عقلك أولًا ثم انظري إلى الخيارات.</li><li>استبعدي الخيارات الخاطئة بوضوح، ثم اختاري الأقرب.</li><li>إذا أخطأتِ: لا تكتفي بمعرفة الصحيح، اقرئي «التفسير» وفسّريه بكلماتك.</li><li>الأسئلة الخاطئة تذهب لـ«دفتر أخطائي»، أعيديها حتى تختفي.</li><li>الإتقان = ٨٥٪ فأكثر في كل محور، ثم تحدّي الامتحان الشامل.</li><li>في ورقة الاختبار الحقيقية: ابدئي بالأسهل، وراجعي إجاباتك قبل التسليم.</li></ol></details>
+ <h3>المحاور (حسب الوحدات)</h3><div class="grid">${s.units.map(u=>`<button class="lc" style="--c:${s.c}" data-a="open" data-i="${u.id}"><span class="em">${u.em}</span><b>${u.h}</b><span class="st">${stars(S.stars[sk(s,u)])}</span><span class="small" style="color:${mLabel(mastery(s.id,u.id))[1]}">${mLabel(mastery(s.id,u.id))[0]}${mastery(s.id,u.id)!=null?' • '+ar(mastery(s.id,u.id))+'٪':''}</span></button>`).join('')}</div>`;
+}
+function openL(id){const l=V.s.units.find(x=>x.id==id);V={v:'learn',s:V.s,l,s2:0};learn()}
+function learn(){
+ const l=V.l,cs=l.intro,c=cs[V.s2],last=V.s2==cs.length-1;
+ const body=`<h2>${c.h}</h2><div style="font-size:1.25rem">${c.d}</div><div class="ex">${c.x||''}</div>`;
+ app.innerHTML=`<div class="nav"><button class="link" data-a="back">← ${V.s.h}</button><span class="tag">${l.h}</span></div><div class="card">${body}</div>
+ <div>${V.s2>0?'<button class="btn alt" data-a="prev">السابق</button>':''}${last?'<button class="btn" data-a="start">ابدئي التدريب ✏️</button>':'<button class="btn" data-a="next">التالي</button>'}</div>`;
+}
+function startQuiz(items,mode,l){V={v:'quiz',s:V.s,l,mode,items:resolve(items),i:0,ok:0,wrong:[],st:null};quiz()}
+function quiz(){
+ const it=V.items[V.i],n=V.items.length;
+ const head=`<div class="nav"><button class="link" data-a="back">← خروج</button><span class="tag">سؤال ${ar(V.i+1)} من ${ar(n)}</span></div><div class="bar"><i style="width:${V.i/n*100}%"></i></div>`;
+ V.st={done:false};
+ if(it.t=='mcq'){V.st.o=shuf(it.o);
+  app.innerHTML=`${head}<div class="card"><div class="q">${it.q}</div>${V.st.o.map((o,j)=>`<button class="opt" data-a="ans" data-j="${j}">${o}</button>`).join('')}<div id="fb"></div></div>`}
+ else if(it.t=='sort'){V.st.pool=shuf(it.items.map((_,i)=>i));V.st.pl={};V.st.sel=null;V.st.mis=false;sortR(head)}
+ else if(it.t=='tap'){V.st.sel=new Set();tapR(head)}
+ else if(it.t=='ord'){V.st.pool=shuf(it.words.map((_,i)=>i));V.st.an=[];V.st.mis=false;ordR(head)}
+ else{V.st.L=shuf(it.pairs.map((_,i)=>i));V.st.R=shuf(it.pairs.map((_,i)=>i));V.st.dn=new Set();V.st.sel=null;V.st.mis=false;V.st.bad=null;matchR(head)}
+ window.scrollTo(0,0);
+}
+function fin(correct,msg){
+ const it=V.items[V.i];
+ if(correct){V.ok++;streak++;if(V.mode!='retry'){S.pts+=10}}else{V.wrong.push(it);streak=0}
+ record(it,correct);
+ const fb=$('#fb');
+ let h=`<div class="fb ${correct?'ok':'no'}">${correct?'✅ '+pk(CHEER)+' +١٠ نقاط'+(streak>=5&&streak%5==0?`<br>🔥 ${ar(streak)} إجابات صحيحة متتالية!`:''):'❌ '+msg+'<br><span class="small" style="color:inherit">'+pk(OOPS)+'</span>'}`;
+ if(!correct&&it.e&&it.t!='tap')h+=`<br><span class="small" style="color:inherit">💡 ${it.e}</span>`;
+ if(it.t=='tap')h+=`<br><span class="small" style="color:inherit">💡 ${it.e}</span>`;
+ if(correct&&it.e&&it.t=='mcq')h+=`<br><span class="small" style="color:inherit">${it.e}</span>`;
+ h+='</div>';
+ if(it.m)h+=`<div class="fb model">📝 اكتبي في ورقتك: ${it.m}</div>`;
+ if(toast.length){h+=toast.map(b=>`<div class="fb ok">🏅 إنجاز جديد: <b>${b[1]} ${b[2]}</b> — ${b[3]}!</div>`).join('');toast=[]}
+ if(!correct)h+=`<div class="fb model">🧠 خطوة الإتقان: اقرئي التفسير ثم قولي الجواب بكلماتك. سأعيد لكِ هذا السؤال في «دفتر أخطائي» حتى تصحّحيه.</div>`;
+ h+=`<button class="btn" data-a="nextq">${V.i==V.items.length-1?'النتيجة 🎉':'التالي'}</button>`;
+ fb.innerHTML=h;
+}
+function ans(j){
+ if(V.st.done)return;V.st.done=true;const it=V.items[V.i],pick=V.st.o[j];
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(V.st.o[k]==it.a)b.classList.add('ok');else if(k==j)b.classList.add('no')});
+ fin(pick==it.a,`الإجابة الصحيحة: ${it.a}`);
+}
+function tapR(head){
+ const it=V.items[V.i],s=V.st,done=s.done;
+ const chips=it.words.map((w,i)=>{let c='';const sel=s.sel.has(i),g=it.need.has(i);
+  if(done){if(sel&&g)c='ok';else if(sel&&!g)c='bad';else if(!sel&&g)c='miss'}else if(sel)c='sel';
+  return `<button class="chip ${c}" data-a="tpick" data-i="${i}">${w}</button>`}).join('');
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغطي على الكلمة (أو الكلمات) المطلوبة ثم «تحقّق».</div><div class="pass tapv">${chips}</div>
+ ${done?'':`<button class="btn" data-a="tcheck" ${s.sel.size?'':'disabled'}>تحقّق ✔</button>`}<div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function tapCheck(){
+ const it=V.items[V.i],s=V.st;if(s.done)return;s.done=true;
+ const need=it.need;const ok=need.size==s.sel.size&&[...need].every(i=>s.sel.has(i));
+ tapR();fin(ok,'الأخضر: صحيح • البرتقالي: كلمة مطلوبة نسيتِها • الأحمر: خاطئة');
+}
+function ordR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغطي الكلمات بالترتيب الصحيح. اضغطي كلمة في الأعلى لإرجاعها.</div>
+ <div class="pass ordline">${s.an.map(i=>`<button class="chip v" data-a="oback" data-i="${i}">${it.words[i]}</button>`).join('')||'<span class="small">...</span>'}</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip v" data-a="opick" data-i="${i}">${it.words[i]}</button>`).join('')}</div>
+ <button class="btn" data-a="ocheck" ${s.pool.length||s.done?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function sortR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغطي على الكلمة ثم على المكان الصحيح</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip ${s.sel===i?'sel':''} ${s.bad&&s.bad.includes(i)?'bad':''}" data-a="spick" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div>
+ ${it.b.map((b,bi)=>`<div class="bk" data-a="sput" data-b="${bi}"><h4>${b}</h4><div class="chips" style="min-height:30px;margin:0">${Object.keys(s.pl).filter(i=>s.pl[i]==bi).map(i=>`<button class="chip" data-a="sback" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div></div>`).join('')}
+ <button class="btn" data-a="scheck" ${s.pool.length||s.done?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function matchR(head){
+ const it=V.items[V.i],s=V.st;
+ const btn=(side,i,txt)=>`<button class="chip ${s.dn.has(i)?'ok':''} ${s.sel&&s.sel.s==side&&s.sel.i==i?'sel':''} ${s.bad&&s.bad[side]==i?'bad':''}" data-a="mpick" data-s="${side}" data-i="${i}" style="margin:4px 0">${txt}</button>`;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغطي عنصرًا من اليمين ثم ما يناسبه من اليسار</div><div class="mt"><div>${s.L.map(i=>btn('L',i,it.pairs[i][0])).join('')}</div><div>${s.R.map(i=>btn('R',i,it.pairs[i][1])).join('')}</div></div><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function result(){
+ const n=V.items.length,p=V.ok/n,st=p>=.9?3:p>=.7?2:p>=.4?1:0;
+ if(V.mode=='lesson'){const id=sk(V.s,V.l);if(st>(S.stars[id]||0))S.stars[id]=st;save()}
+ const w=V.wrong.length;
+ app.innerHTML=`<div class="card"><div class="big">${st==3?'🏆':st==2?'🌟':st==1?'👍':'💪'}</div><h2 style="text-align:center">${st==3?'ممتازة يا بطلة!':st==2?'أحسنتِ!':st==1?'بداية جيدة، كرّري وستتحسّنين':'لا تيأسي، راجعي الشرح وأعيدي المحاولة'}</h2><div class="ex">${ar(V.ok)} من ${ar(n)}</div><div class="st" style="text-align:center;font-size:2rem">${stars(st)}</div>
+ <div style="text-align:center">${w?'<button class="btn" data-a="retry">أعيدي الأسئلة التي أخطأتِ فيها</button>':''}<button class="btn alt" data-a="again">من جديد (أسئلة مختلفة)</button><button class="btn alt" data-a="back">رجوع</button></div>${w?`<div class="fb model">🧠 عندك ${ar(w)} أخطاء: راجعيها الآن في «دفتر أخطائي» داخل المادة، فهذه أسرع طريقة للإتقان.</div>`:''}${p<.85?`<div class="small" style="text-align:center">الهدف ٨٥٪ فأكثر. كرّري المحور حتى تصلي له 💪</div>`:'<div class="small" style="text-align:center">نتيجة متقنة! انتقلي إلى محور آخر أو جرّبي الامتحان الشامل 🌟</div>'}</div>`;
+}
+const lessonItems=l=>tag(shuf(l.items.slice()).slice(0,l.cap||14),V.s.id+'.'+l.id);
+const allItems=s=>s.units.flatMap(u=>u.items);
+function pool(s,n,noSort){let out=[];const per=Math.max(2,Math.ceil(n/s.units.length));s.units.forEach(u=>{const m=u.items.filter(i=>!noSort||(typeof i=='function'||(i.t!='sort'&&i.t!='match')));out=out.concat(tag(shuf(m).slice(0,per),s.id+'.'+u.id))});return shuf(out).slice(0,n)}
+const alert0=()=>{const f=document.querySelector('.card');if(f)f.insertAdjacentHTML('afterend','<div class="fb ok">📒 دفتر أخطائك فارغ — ممتاز! كمّلي التدريب.</div>')};
+function quick(){startQuiz(pool(V.s,10,true),'quick',null)}
+function sexam(){startQuiz(pool(V.s,30,false),'exam',null)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='home'){V={v:'home'};home()}
+ else if(a=='duadone'){S.dua=1;save();b.closest('details').open=false}
+ else if(a=='subj')openSubj(b.dataset.i);
+ else if(a=='back'){if(V.s){V={v:'subj',s:V.s};subjView()}else{V={v:'home'};home()}}
+ else if(a=='open')openL(b.dataset.i);
+ else if(a=='next'){V.s2++;learn()}else if(a=='prev'){V.s2--;learn()}
+ else if(a=='start')startQuiz(lessonItems(V.l),'lesson',V.l);
+ else if(a=='quick')quick();
+ else if(a=='gou'){V={v:'subj',s:SUBJ.find(x=>x.id==b.dataset.s)};openL(b.dataset.u)}
+ else if(a=='book'){const w=S.wb.filter(x=>x.s==V.s.id);if(!w.length){alert0();return}startQuiz(w.map(x=>({t:'mcq',q:x.q,a:x.a,o:x.o,e:x.e,u:x.u})),'book',null)}
+ else if(a=='sexam')sexam();
+ else if(a=='ans')ans(+b.dataset.j);
+ else if(a=='nextq'){if(V.i==V.items.length-1)result();else{V.i++;quiz()}}
+ else if(a=='retry'){startQuiz(V.wrong.slice(),'retry',V.l)}
+ else if(a=='again'){if(V.mode=='book'){V={v:'subj',s:V.s};subjView();return}if(V.mode=='exam')sexam();else if(V.mode=='quick')quick();else startQuiz(lessonItems(V.l),'lesson',V.l)}
+ else if(a=='tpick'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel.has(i))s.sel.delete(i);else s.sel.add(i);tapR()}
+ else if(a=='tcheck'){if(V.st.sel.size)tapCheck()}
+ else if(a=='opick'){const s=V.st;if(s.done)return;const i=+b.dataset.i;s.pool=s.pool.filter(x=>x!=i);s.an.push(i);ordR()}
+ else if(a=='oback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;s.an=s.an.filter(x=>x!=i);s.pool.push(i);ordR()}
+ else if(a=='ocheck'){const s=V.st,it=V.items[V.i];if(s.done)return;
+  if(s.an.map(i=>it.words[i]).join(' ')==it.words.join(' ')){s.done=true;ordR();fin(!s.mis,'أحسنتِ، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;s.pool=shuf(it.words.map((_,i)=>i));s.an=[];ordR();$('#fb').innerHTML='<div class="fb no">❌ الترتيب غير صحيح، حاولي مرة أخرى</div>'}}
+ else if(a=='spick'){const s=V.st;s.bad=null;s.sel=s.sel==+b.dataset.i?null:+b.dataset.i;sortR()}
+ else if(a=='sput'){const s=V.st;if(s.sel==null||s.done)return;s.pl[s.sel]=+b.dataset.b;s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR()}
+ else if(a=='sback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel!=null){s.pl[s.sel]=s.pl[i];s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR();return}delete s.pl[i];s.pool.push(i);s.bad=null;sortR()}
+ else if(a=='scheck'){const s=V.st,it=V.items[V.i];if(s.done)return;const bad=Object.keys(s.pl).filter(i=>s.pl[i]!=it.items[i][1]).map(Number);
+  if(!bad.length){s.done=true;sortR();fin(!s.mis,'أحسنتِ، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;bad.forEach(i=>{delete s.pl[i];s.pool.push(i)});s.bad=bad;sortR();$('#fb').innerHTML='<div class="fb no">❌ الكلمات الحمراء في مكان غير صحيح، حاولي مرة أخرى</div>'}}
+ else if(a=='mpick'){const s=V.st,it=V.items[V.i],side=b.dataset.s,i=+b.dataset.i;if(s.dn.has(i))return;s.bad=null;
+  if(!s.sel||s.sel.s==side){s.sel={s:side,i};matchR();return}
+  const L=side=='L'?i:s.sel.i,R2=side=='R'?i:s.sel.i;s.sel=null;
+  if(L==R2){s.dn.add(L);matchR();if(s.dn.size==it.pairs.length)fin(!s.mis,'أحسنتِ، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;s.bad={L,R:R2};matchR()}}
+});
+
+/* ===== الرياضيات: أسئلة متجدّدة ===== */
+const NQ=(q,a,wr,e)=>{const s=new Set([a]);const w=[];for(const x of wr){if(!s.has(x)&&x==x){s.add(x);w.push(x)}}let k=1;while(w.length<2){const step=Math.max(1,Math.abs(a)>20?Math.round(Math.abs(a)*.1):1);const v=Number((a+k*step*(k%2?1:-1)).toFixed(4));if(!s.has(v)){s.add(v);w.push(v)}k++}return F(q,ar(a),w.slice(0,3).map(ar),e)};
+const digs=n=>{const a=[0,1,2,3,4,5,6,7,8,9];let d;do{d=shuf(a).slice(0,n)}while(d[0]==0);return d};
+const PN=['الآحاد','العشرات','المئات','الآلاف','عشرات الآلاف','مئات الآلاف','الملايين'];
+const gPV=()=>{const n=R(5,7),d=digs(n),p=R(0,n-1);const dg=d[n-1-p];if(dg==0)return gPV();const N=+d.join('');return NQ(`ما قيمة الرقم ${ar(dg)} في العدد ${ar(N)}؟`,dg*10**p,[dg*10**(p+1),dg*10**Math.max(0,p-1),dg],`الرقم ${ar(dg)} في منزلة ${PN[p]}، فقيمته ${ar(dg*10**p)}.`)};
+const gPl=()=>{const n=R(5,7),d=digs(n),p=R(0,n-1);const dg=d[n-1-p];const N=+d.join('');const ws=PN.slice(0,n).filter((_,i)=>i!=p);return F(`ما منزلة الرقم ${ar(dg)} في العدد ${ar(N)}؟`,PN[p],shuf(ws).slice(0,3),`نعدّ المنازل من اليمين: آحاد، عشرات، مئات...`)};
+const gCmp=()=>{const n=R(5,6),a=digs(n);let b=a.slice();const p=R(1,n-1);b[p]=(b[p]+R(1,8))%10;const A=+a.join(''),B=+b.join('');if(A==B)return gCmp();const q=R(0,1)?'أكبر':'أصغر';const ans=q=='أكبر'?Math.max(A,B):Math.min(A,B),oth=A+B-ans;return F(`أيّ العددين ${q}: ${ar(A)} أم ${ar(B)}؟`,ar(ans),[ar(oth)],`نقارن الأرقام من اليسار (من أكبر منزلة) حتى نجد أول رقمين مختلفين.`)};
+const gMax4=()=>{const n=R(4,6);const set=new Set();while(set.size<4){let x=+digs(n).join('');set.add(x)}const a=[...set];const big=R(0,1);const ans=big?Math.max(...a):Math.min(...a);return F(`ما ${big?'أكبر':'أصغر'} عدد بين: ${a.map(ar).join(' ، ')}؟`,ar(ans),a.filter(x=>x!=ans).map(ar),`نقارن عدد المنازل أولًا ثم الأرقام من اليسار.`)};
+const gRound=()=>{const k=pk([10,100,1000]);const N=R(1200,98999);const ans=Math.round(N/k)*k;const nm={10:'عشرة',100:'مئة',1000:'ألف'}[k];return NQ(`قرّبي العدد ${ar(N)} إلى أقرب ${nm}`,ans,[ans+k,ans-k,Math.floor(N/k)*k===ans?Math.ceil(N/k)*k:Math.floor(N/k)*k],`ننظر إلى الرقم التالي: إن كان ٥ أو أكثر نزيد، وإن كان أقل من ٥ نبقي.`)};
+const DN=['الأعشار','الأجزاء من مئة','الأجزاء من ألف'];
+const gDPV=()=>{const d=digs(4);const w=d[0],t=d[1],h=d[2],th=d[3];const x=`${w}.${t}${h}${th}`;const p=R(1,3);const dg=d[p];return F(`في العدد ${ar(x)} ما منزلة الرقم ${ar(dg)}؟`,DN[p-1],DN.filter((_,i)=>i!=p-1).concat(['الآحاد']).slice(0,3),`بعد الفاصلة: أعشار ثم أجزاء من مئة ثم أجزاء من ألف.`)};
+const gDCmp=()=>{const a=(R(100,999)/100),b=(R(10,99)/10);const A=Number(a.toFixed(2)),B=Number(b.toFixed(1));if(A==B)return gDCmp();const mx=Math.max(A,B),mn=Math.min(A,B);return F(`أيّ العددين أكبر: ${ar(A)} أم ${ar(B)}؟`,ar(mx),[ar(mn)],`نقارن الأعداد الصحيحة أولًا ثم الأعشار ثم الأجزاء من مئة.`)};
+const gDRound=()=>{const N=R(1000,9999)/1000;const t=pk(['وحدة','عُشر']);const ans=t=='وحدة'?Math.round(N):Math.round(N*10)/10;return NQ(`قرّبي ${ar(N.toFixed(3))} إلى أقرب ${t=='وحدة'?'عدد صحيح':'عُشر'}`,Number(ans.toFixed(1)),[Math.floor(N),Math.ceil(N),Number((Math.round(N*100)/100).toFixed(2))],`ننظر إلى الرقم الذي يلي منزلة التقريب.`)};
+const gMult=()=>{const k=R(3,9),m=R(3,12);const ans=k*m;return NQ(`أيّ عدد من مضاعفات ${ar(k)}؟`,ans,[ans+1,ans-1,ans+2],`مضاعفات ${ar(k)}: ${[1,2,3,4].map(i=>ar(k*i)).join(' ، ')} ...`)};
+const FA={12:[1,2,3,4,6,12],18:[1,2,3,6,9,18],20:[1,2,4,5,10,20],24:[1,2,3,4,6,8,12,24],30:[1,2,3,5,6,10,15,30],36:[1,2,3,4,6,9,12,18,36],40:[1,2,4,5,8,10,20,40],45:[1,3,5,9,15,45],48:[1,2,3,4,6,8,12,16,24,48],28:[1,2,4,7,14,28]};
+const gFac=()=>{const n=pk(Object.keys(FA).map(Number));const f=FA[n];const ans=pk(f.filter(x=>x>1&&x<n));let w=[];for(let i=2;i<n&&w.length<3;i++)if(!f.includes(i))w.push(i);return F(`أيّ عدد من عوامل ${ar(n)}؟`,ar(ans),shuf(w).slice(0,3).map(ar),`عوامل ${ar(n)}: ${f.map(ar).join(' ، ')}`)};
+const gFacN=()=>{const n=pk(Object.keys(FA).map(Number));const c=FA[n].length;return NQ(`كم عاملًا للعدد ${ar(n)}؟`,c,[c-1,c+1,c+2],`عوامل ${ar(n)}: ${FA[n].map(ar).join(' ، ')}`)};
+const PR=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const CP=[21,27,33,39,49,51,57,63,69,77,81,87,91,93,95,99,25,35,45,55,65,75,85];
+const gPr=()=>{const q=R(0,1);return q?F('أيّ عدد من الأعداد الأولية؟',ar(pk(PR.filter(x=>x>10))),shuf(CP).slice(0,3).map(ar),'العدد الأولي له عاملان فقط: ١ ونفسه.'):(()=>{const c=pk(CP);const fs=[3,7,5,9,11,13].find(f=>c%f==0);return F('أيّ عدد ليس أوليًا؟',ar(c),shuf(PR.filter(x=>x>10)).slice(0,3).map(ar),`${ar(c)} يقبل القسمة على ${ar(fs)} أيضًا، فله أكثر من عاملين.`)})()};
+const gEO=()=>{const n=R(11,998);return F(`العدد ${ar(n)} هو عدد:`,n%2?'فردي':'زوجي',[n%2?'زوجي':'فردي'],'العدد الزوجي ينتهي بـ ٠ أو ٢ أو ٤ أو ٦ أو ٨.')};
+const gFirstM=()=>{const k=R(3,9);const a=[1,2,3].map(i=>ar(k*i)).join(' ، ');const w=[[1,2,3].map(i=>ar(k+i)).join(' ، '),[2,3,4].map(i=>ar(k*i)).join(' ، '),[1,2,3].map(i=>ar(k*i+1)).join(' ، ')];return F(`أول ثلاثة مضاعفات للعدد ${ar(k)} هي:`,a,w,`نضرب ${ar(k)} في ١ ثم ٢ ثم ٣.`)};
+const sh=(v,k)=>Number((v*10**k).toFixed(8));
+const gX10=()=>{const d=R(0,2);const a=R(11,999);const v=a/10**d;const k=pk([1,2,3]);const op=pk(['×','÷']);const ans=op=='×'?Number((v*10**k).toFixed(6)):Number((v/10**k).toFixed(6));const wr=op=='×'?[Number((v*10**(k-1)).toFixed(6)),Number((v*10**(k+1)).toFixed(6)),Number((v/10**k).toFixed(6))]:[Number((v/10**(k-1)).toFixed(6)),Number((v/10**(k+1)).toFixed(6)),Number((v*10**k).toFixed(6))];return NQ(`${ar(v)} ${op} ${ar(10**k)} = ؟`,ans,wr,`${op=='×'?'عند الضرب':'عند القسمة'} على ${ar(10**k)} ينتقل كل رقم ${ar(k)} ${k==1?'منزلة':'منازل'} ${op=='×'?'إلى اليسار (يكبر)':'إلى اليمين (يصغر)'}.`)};
+const gMiss=()=>{const k=pk([10,100,1000]);const v=R(2,95)/pk([1,10]);const ans=k;return NQ(`${ar(v)} × ؟ = ${ar(Number((v*k).toFixed(4)))}`,ans,[k*10,k/10,1],`نقارن الناتج بالعدد: انتقلت الأرقام ${ar(String(k).length-1)} منازل.`)};
+const gMental=()=>{const t=pk(['9','5','11','4']);const a=R(12,48);let ans,tip;if(t=='9'){ans=a*9;tip=`${ar(a)} × ١٠ − ${ar(a)} = ${ar(a*10)} − ${ar(a)} = ${ar(ans)}`}else if(t=='5'){const b=a*2;ans=b*5;tip=`${ar(b)} × ١٠ ÷ ٢ = ${ar(b*10)} ÷ ٢ = ${ar(ans)}`;return NQ(`احسبي ذهنيًا: ${ar(b)} × ٥ (فكّري: × ١٠ ثم ÷ ٢)`,ans,[ans+10,ans-10,b*10],tip)}else if(t=='11'){ans=a*11;tip=`${ar(a)} × ١٠ + ${ar(a)} = ${ar(a*10)} + ${ar(a)} = ${ar(ans)}`}else{ans=a*4;tip=`نضاعف مرتين: ${ar(a)} ← ${ar(a*2)} ← ${ar(a*4)}`}return NQ(`احسبي ذهنيًا: ${ar(a)} × ${ar(+t)}`,ans,[ans+10,ans-10,ans+t*1],tip)};
+const gAdd=()=>{const a=R(100,9999)/100,b=R(10,999)/10;const A=Number(a.toFixed(2)),B=Number(b.toFixed(1));const s=Number((A+B).toFixed(2));const w=[Number((s+0.1).toFixed(2)),Number((s-0.1).toFixed(2)),Number((A+B*10).toFixed(2))];return NQ(`${ar(A)} + ${ar(B)} = ؟`,s,w,`نرتّب الأعداد بحيث تكون الفاصلة تحت الفاصلة ثم نجمع.`)};
+const gDiv=()=>{const d=R(2,9),q=R(12,250);const rem=R(0,1)?R(1,d-1):0;const N=d*q+rem;const ans=rem?`${ar(q)} والباقي ${ar(rem)}`:ar(q);const w=[rem?`${ar(q)} والباقي ${ar(rem+1>d-1?1:rem+1)}`:ar(q+1),ar(q+1),ar(q-1)];return F(`${ar(N)} ÷ ${ar(d)} = ؟`,ans,[...new Set(w.filter(x=>x!=ans))].slice(0,3),`نتحقّق: ${ar(q)} × ${ar(d)}${rem?' + '+ar(rem):''} = ${ar(N)}`)};
+const gSeq=()=>{const a=R(2,40),d=R(2,9),up=R(0,1);const f=up?[0,1,2,3].map(i=>a+d*i):[0,1,2,3].map(i=>a+60+d*0-d*i);const nxt=up?f[3]+d:f[3]-d;return NQ(`أكملي المتتالية: ${f.map(ar).join(' ، ')} ، ؟`,nxt,[nxt+1,nxt-1,up?f[3]-d:f[3]+d],`القاعدة: ${up?'نضيف':'نطرح'} ${ar(d)} في كل مرة.`)};
+const gSeqR=()=>{const a=R(3,50),d=R(2,9),up=R(0,1);const f=up?[0,1,2,3].map(i=>a+d*i):[0,1,2,3].map(i=>a+60-d*i);return F(`ما قاعدة المتتالية: ${f.map(ar).join(' ، ')} ...؟`,`${up?'أضف':'اطرح'} ${ar(d)}`,[`${up?'اطرح':'أضف'} ${ar(d)}`,`${up?'أضف':'اطرح'} ${ar(d+1)}`,`اضرب في ${ar(d)}`],`نجد الفرق بين كل عددين متتاليين: ${ar(d)}.`)};
+const gLen=()=>{const t=R(0,3);if(t==0){const v=R(11,99)/10;return NQ(`${ar(v)} م = ؟ سم`,Number((v*100).toFixed(1)),[v*10,v*1000,v],`١ م = ١٠٠ سم، فنضرب في ١٠٠.`)}if(t==1){const v=R(2,95)/10;return NQ(`${ar(v)} كم = ؟ م`,Number((v*1000).toFixed(1)),[v*100,v*10000,v],`١ كم = ١٠٠٠ م، فنضرب في ١٠٠٠.`)}if(t==2){const v=R(12,95);return NQ(`${ar(v)} سم = ؟ مم`,v*10,[v*100,v,v/10],`١ سم = ١٠ مم، فنضرب في ١٠.`)}const v=R(2,30)*100;return NQ(`${ar(v)} سم = ؟ م`,v/100,[v/10,v*100,v/1000],`١٠٠ سم = ١ م، فنقسم على ١٠٠.`)};
+const gLenCmp=()=>{const m=R(2,9)+R(1,9)/10,cm=Math.round(m*100)+pk([-20,-10,10,20]);const bigger=m*100>cm;return F(`أيّهما أطول: ${ar(m.toFixed(1))} م أم ${ar(cm)} سم؟`,bigger?`${ar(m.toFixed(1))} م`:`${ar(cm)} سم`,[bigger?`${ar(cm)} سم`:`${ar(m.toFixed(1))} م`],`نحوّل الطولين إلى سم: ${ar(Math.round(m*100))} سم و${ar(cm)} سم.`)};
+const pad=n=>String(n).padStart(2,'0');
+const gDur=()=>{const sh=R(6,14),sm=pk([0,10,15,20,30,40,45,50]);const dm=R(25,260);const em=sh*60+sm+dm;const eh=Math.floor(em/60),emm=em%60;const h=Math.floor(dm/60),m=dm%60;const f=x=>`${ar(x)}`;const txt=(h?`${f(h)} ساعة`:'')+(h&&m?' و':'')+(m?`${f(m)} دقيقة`:'');const alt=[`${f(h+1)} ساعة${m?' و'+f(m)+' دقيقة':''}`,`${f(h)} ساعة و${f((m+10)%60||5)} دقيقة`,`${f(Math.max(0,h-1))} ساعة و${f((m+20)%60||15)} دقيقة`];return F(`تنطلق الحافلة الساعة ${ar(sh+':'+pad(sm))} وتصل الساعة ${ar(eh+':'+pad(emm))}. كم مدة الرحلة؟`,txt,alt.filter(x=>x!=txt),`نعدّ من وقت الانطلاق إلى الوصول: ${txt}.`)};
+const g24=()=>{const h=R(13,23),m=pk([0,5,10,15,20,30,40,45,50]);const t12=`${ar(h-12+':'+pad(m))} م`;if(R(0,1))return F(`اكتبي الساعة ${ar(h+':'+pad(m))} بنظام ١٢ ساعة`,t12,[`${ar(h-12+':'+pad(m))} ص`,`${ar(h-11+':'+pad(m))} م`,`${ar(h+':'+pad(m))} ص`],'بعد الساعة ١٢ ظهرًا نطرح ١٢ ونكتب (م).');return F(`اكتبي الساعة ${t12} بنظام ٢٤ ساعة`,ar(h+':'+pad(m)),[ar(h-12+':'+pad(m)),ar(h+1+':'+pad(m)),ar(h-1+':'+pad(m))],'نضيف ١٢ للأوقات المسائية (م).')};
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const gDay=()=>{const mo=R(0,11);const y=2026;const dim=new Date(y,mo+1,0).getDate();const a=R(1,9),b=R(a+4,dim);const wa=new Date(y,mo,a).getDay(),wb=new Date(y,mo,b).getDay();const ws=DAYN.filter((_,i)=>i!=wb);return F(`إذا كان يوم ${ar(a)} ${MN[mo]} هو يوم ${DAYN[wa]}، فما يوم ${ar(b)} ${MN[mo]} في السنة نفسها؟`,DAYN[wb],shuf(ws).slice(0,3),`الفرق ${ar(b-a)} يومًا = ${ar(Math.floor((b-a)/7))} أسبوع و${ar((b-a)%7)} يوم، فنعدّ ${ar((b-a)%7)} يومًا بعد ${DAYN[wa]}.`)};
+const gDIM=()=>{const m=R(0,11);const d=[31,28,31,30,31,30,31,31,30,31,30,31][m];return F(`كم يومًا في شهر ${MN[m]} (في السنة البسيطة)؟`,ar(d),[28,29,30,31].filter(x=>x!=d).map(ar).slice(0,3),'أيام الأشهر: ٣١ ٢٨ ٣١ ٣٠ ٣١ ٣٠ ٣١ ٣١ ٣٠ ٣١ ٣٠ ٣١')};
+const gRect=()=>{const l=R(4,24),w=R(2,l-1);const t=R(0,2);if(t==0)return NQ(`مستطيل طوله ${ar(l)} سم وعرضه ${ar(w)} سم. ما مساحته (سم²)؟`,l*w,[2*(l+w),l+w,l*w+l],`المساحة = الطول × العرض = ${ar(l)} × ${ar(w)} = ${ar(l*w)}`);if(t==1)return NQ(`مستطيل طوله ${ar(l)} سم وعرضه ${ar(w)} سم. ما محيطه (سم)؟`,2*(l+w),[l*w,l+w,2*l+w],`المحيط = ٢ × (الطول + العرض) = ٢ × ${ar(l+w)} = ${ar(2*(l+w))}`);return NQ(`مستطيل مساحته ${ar(l*w)} سم² وطوله ${ar(l)} سم. ما عرضه؟`,w,[l+w,l*w-l,w+2],`العرض = المساحة ÷ الطول = ${ar(l*w)} ÷ ${ar(l)} = ${ar(w)}`)};
+const gSq=()=>{const s=R(3,15);if(R(0,1))return NQ(`مربع طول ضلعه ${ar(s)} سم. ما مساحته (سم²)؟`,s*s,[4*s,2*s,s*s+s],`مساحة المربع = الضلع × الضلع = ${ar(s*s)}`);return NQ(`مربع طول ضلعه ${ar(s)} سم. ما محيطه (سم)؟`,4*s,[s*s,2*s,3*s],`محيط المربع = ٤ × الضلع = ${ar(4*s)}`)};
+const gPerM=()=>{const l=R(6,25),w=R(3,l-1);return NQ(`محيط مستطيل ${ar(2*(l+w))} سم وطوله ${ar(l)} سم. ما عرضه؟`,w,[l+w,2*w,w+1],`نصف المحيط = ${ar(l+w)}، ثم نطرح الطول: ${ar(l+w)} − ${ar(l)} = ${ar(w)}`)};
+const gLsh=()=>{const a=R(5,10),b=R(3,6),c=R(2,4),d=R(2,5);return NQ(`شكل مكوّن من مستطيلين: الأول ${ar(a)}×${ar(b)} سم والثاني ${ar(c)}×${ar(d)} سم. ما مساحة الشكل كله (سم²)؟`,a*b+c*d,[a*b,a*b*c*d,a*b+c+d],'نحسب مساحة كل مستطيل ثم نجمع.')};
+const gTri=()=>{const a=R(30,80),b=R(30,80);const c=180-a-b;if(c<15||c>100)return gTri();return NQ(`في مثلث زاويتان ${ar(a)}° و${ar(b)}°. ما قياس الزاوية الثالثة؟`,c,[a+b,c+10,360-a-b],`مجموع زوايا المثلث ١٨٠°: ١٨٠ − ${ar(a+b)} = ${ar(c)}`)};
+const gIso=()=>{if(R(0,1)){const t=pk([20,30,40,50,60,80,100]);return NQ(`مثلث متساوي الساقين زاوية رأسه ${ar(t)}°. ما قياس كل زاوية من زاويتي القاعدة؟`,(180-t)/2,[180-t,t,(180-t)/2+10],`القاعدتان متساويتان: (١٨٠ − ${ar(t)}) ÷ ٢ = ${ar((180-t)/2)}`)}const b=pk([35,40,50,55,65,70]);return NQ(`مثلث متساوي الساقين قياس زاوية قاعدته ${ar(b)}°. ما قياس زاوية رأسه؟`,180-2*b,[180-b,b,90-b],`١٨٠ − ${ar(b)} − ${ar(b)} = ${ar(180-2*b)}`)};
+const gRt=()=>{const a=R(20,70);return NQ(`مثلث قائم الزاوية، إحدى زاويتيه الحادتين ${ar(a)}°. ما الزاوية الحادة الأخرى؟`,90-a,[180-a,a,90+a],`الزاوية القائمة ٩٠°، والباقي ١٨٠ − ٩٠ = ٩٠° للزاويتين: ٩٠ − ${ar(a)} = ${ar(90-a)}`)};
+const gCls=()=>{const t=R(0,2);let a,b,c,ans;if(t==0){a=R(40,80);b=R(40,70);c=180-a-b;if(c>=90||c<=0)return gCls();ans='حاد الزوايا'}else if(t==1){a=90;b=R(25,60);c=90-b;ans='قائم الزاوية'}else{a=R(95,130);b=R(20,40);c=180-a-b;if(c<=5)return gCls();ans='منفرج الزاوية'}return F(`مثلث زواياه ${ar(a)}° و${ar(b)}° و${ar(c)}°، هو مثلث:`,ans,['حاد الزوايا','قائم الزاوية','منفرج الزاوية'].filter(x=>x!=ans),'حاد: كل زواياه أقل من ٩٠°، قائم: فيه ٩٠°، منفرج: فيه زاوية أكبر من ٩٠°.')};
+const gTr=()=>{const a=R(1,6),b=R(1,6),r=R(1,4),u=R(1,4);return F(`النقطة (${ar(a)} ، ${ar(b)}) انتقلت ${ar(r)} وحدات إلى اليمين و${ar(u)} إلى أعلى. أين أصبحت؟`,`(${ar(a+r)} ، ${ar(b+u)})`,[`(${ar(a+u)} ، ${ar(b+r)})`,`(${ar(a-r)} ، ${ar(b+u)})`,`(${ar(a+r)} ، ${ar(b-u)})`],'اليمين يزيد الإحداثي الأول (س)، وأعلى يزيد الإحداثي الثاني (ص).')};
+const gRf=()=>{const k=R(4,7),a=R(1,k-1),b=R(1,6);if(R(0,1))return F(`انعكاس النقطة (${ar(a)} ، ${ar(b)}) في المرآة الرأسية عند س = ${ar(k)} هو:`,`(${ar(2*k-a)} ، ${ar(b)})`,[`(${ar(a)} ، ${ar(2*k-b)})`,`(${ar(k+a)} ، ${ar(b)})`,`(${ar(k-a)} ، ${ar(b)})`],`المسافة إلى المرآة ${ar(k-a)}، فتكون الصورة على بعد ${ar(k-a)} من الجهة الأخرى: ${ar(2*k-a)}`);return F(`انعكاس النقطة (${ar(a)} ، ${ar(b)}) في المرآة الأفقية عند ص = ${ar(Math.max(b+2,5))} هو:`,`(${ar(a)} ، ${ar(2*Math.max(b+2,5)-b)})`,[`(${ar(2*Math.max(b+2,5)-a)} ، ${ar(b)})`,`(${ar(a)} ، ${ar(b+2)})`,`(${ar(a)} ، ${ar(Math.max(b+2,5)-b)})`],'الصورة على بعد المسافة نفسها من المرآة في الجهة المقابلة.')};
+const MATH_UNITS=[
+ {id:'u1',h:'١) نظام الأعداد: القيمة المكانية والتقريب',em:'🔢',items:[gPV,gPV,gPl,gCmp,gCmp,gMax4,gRound,gRound,gDPV,gDCmp,gDRound],cap:12,intro:[
+  {h:'القيمة المكانية',d:'قيمة الرقم تعتمد على منزلته: آحاد، عشرات، مئات، آلاف، عشرات الآلاف، مئات الآلاف، ملايين',x:'في ٣٤٥٬٨٩٠ قيمة الرقم ٤ هي ٤٠٬٠٠٠'},
+  {h:'المقارنة والترتيب',d:'نقارن من اليسار (أكبر منزلة). أكثر منازل = عدد أكبر',x:'٨٢٤٬٠٠٠ أكبر من ٨٢٣٬٩٩٩'},
+  {h:'التقريب',d:'ننظر للرقم الذي على يمين منزلة التقريب: ٥ أو أكثر نرفع، أقل من ٥ نبقي',x:'٤٬٦٥٠ إلى أقرب ألف = ٥٬٠٠٠'},
+  {h:'الأعداد العشرية',d:'بعد الفاصلة: أعشار، أجزاء من مئة، أجزاء من ألف',x:'٣٫٤٧٢ ← الأعشار ٤'}]},
+ {id:'u2',h:'٢) المضاعفات والعوامل والأعداد الأولية',em:'🧩',items:[gMult,gFirstM,gFac,gFac,gFacN,gPr,gPr,gEO],cap:12,intro:[
+  {h:'المضاعفات',d:'نحصل عليها بالضرب في ١ ثم ٢ ثم ٣...',x:'مضاعفات ٦: ٦ ، ١٢ ، ١٨ ، ٢٤'},
+  {h:'العوامل',d:'أعداد تقسم العدد دون باقٍ (تأتي أزواجًا)',x:'عوامل ١٢: ١ ، ٢ ، ٣ ، ٤ ، ٦ ، ١٢'},
+  {h:'زوجي وفردي',d:'الزوجي ينتهي بـ ٠ ٢ ٤ ٦ ٨ والفردي بـ ١ ٣ ٥ ٧ ٩',x:'٣٧٨ زوجي • ٣٧٣ فردي'},
+  {h:'الأعداد الأولية',d:'عددان فقط عوامله: ١ ونفسه. العدد ١ ليس أوليًا، والعدد ٢ هو الأولي الزوجي الوحيد',x:'٢ ، ٣ ، ٥ ، ٧ ، ١١ ، ١٣ ، ١٧ ، ١٩'}]},
+ {id:'u3',h:'٣) الضرب والقسمة: ١٠ و١٠٠ و١٠٠٠ والحساب الذهني',em:'✖️',items:[gX10,gX10,gX10,gMiss,gMental,gMental],cap:12,intro:[
+  {h:'الضرب في ١٠ و١٠٠ و١٠٠٠',d:'الأرقام تنتقل إلى اليسار منزلة لكل صفر. الفاصلة تتحرك لليمين',x:'٣٫٤ × ١٠٠ = ٣٤٠'},
+  {h:'القسمة على ١٠ و١٠٠ و١٠٠٠',d:'الأرقام تنتقل إلى اليمين',x:'٤٥ ÷ ١٠٠ = ٠٫٤٥'},
+  {h:'حيل ذهنية',d:'× ٩ = (× ١٠) − العدد • × ٥ = (× ١٠) ÷ ٢ • × ١١ = (× ١٠) + العدد • × ٤ = ضعف الضعف',x:'٣٥ × ٩ = ٣٥٠ − ٣٥ = ٣١٥'}]},
+ {id:'u4',h:'٤) جمع الأعداد العشرية والقسمة والمتتاليات',em:'➕',items:[gAdd,gAdd,gDiv,gDiv,gSeq,gSeq,gSeqR],cap:12,intro:[
+  {h:'جمع العشرية',d:'نرتّب الفاصلة تحت الفاصلة، ونكتب أصفارًا لتساوي المنازل ثم نجمع',x:'٣٫٤٥ + ٢٫٦ = ٦٫٠٥'},
+  {h:'القسمة',d:'نقسم من اليسار منزلة منزلة، والباقي أصغر من المقسوم عليه. نتحقق: الناتج × المقسوم عليه + الباقي',x:'٨٧٥ ÷ ٧ = ١٢٥'},
+  {h:'المتتاليات',d:'نجد الفرق بين حدّين متتاليين فنعرف القاعدة (أضف أو اطرح)',x:'٣ ، ٧ ، ١١ ، ١٥ ← أضف ٤'}]},
+ {id:'u5',h:'٥) الطول ورسم الخطوط',em:'📏',items:[gLen,gLen,gLen,gLenCmp,
+  F('أنسب وحدة لقياس المسافة بين مسقط وصلالة:','الكيلومتر',['المليمتر','السنتيمتر'],'المسافات الطويلة تُقاس بالكيلومتر.'),
+  F('أنسب وحدة لقياس سُمك قطعة نقود:','المليمتر',['الكيلومتر','المتر'],'الأطوال الصغيرة جدًا بالمليمتر.'),
+  F('عند قياس طول قلم بالمسطرة نضع بداية القلب عند:','الصفر',['الرقم ١','نهاية المسطرة'],'نبدأ القياس من الصفر دائمًا.'),
+  F('كم مليمترًا في ١ سنتيمتر؟','١٠',['١٠٠','١٠٠٠'],'١ سم = ١٠ مم.'),
+  F('عند رسم خط طوله ٧٫٤ سم نقيس:','٧ سم و٤ مم',['٧٤ سم','٧ مم و٤ سم'],'٠٫٤ سم = ٤ مم.')],cap:12,intro:[
+  {h:'وحدات الطول',d:'١ كم = ١٠٠٠ م • ١ م = ١٠٠ سم • ١ سم = ١٠ مم',x:'من الكبير للصغير نضرب، ومن الصغير للكبير نقسم'},
+  {h:'القياس والرسم',d:'نبدأ من الصفر ونقرأ بدقة (أقرب مليمتر). نرسم الخط بقلم رصاص حاد وبمسطرة',x:'٧٫٤ سم = ٧ سم و٤ مم'}]},
+ {id:'u6',h:'٦) الوقت: الجداول الزمنية والتقويمات',em:'⏰',items:[gDur,gDur,g24,g24,gDay,gDay,gDIM,
+  F('السنة الكبيسة عدد أيامها:','٣٦٦ يومًا',['٣٦٥ يومًا','٣٦٤ يومًا'],'فبراير يصبح ٢٩ يومًا.'),
+  F('كم شهرًا في السنة؟','١٢',['١٠','٥٢'],'اثنا عشر شهرًا.'),
+  F('نصف ساعة وربع ساعة = كم دقيقة؟','٤٥',['٣٥','٥٥'],'٣٠ + ١٥ = ٤٥')],cap:12,intro:[
+  {h:'نظام ١٢ و٢٤ ساعة',d:'بعد الظهر: نضيف ١٢ لنحصل على نظام ٢٤ ساعة',x:'٥:٣٥ م = ١٧:٣٥'},
+  {h:'مدة الرحلة',d:'نعدّ من وقت الانطلاق حتى الوصول: أولًا إلى الساعة الكاملة ثم الباقي',x:'من ٨:٤٥ إلى ١١:٢٠ = ٢ ساعة و٣٥ دقيقة'},
+  {h:'التقويم',d:'السنة ١٢ شهرًا والأسبوع ٧ أيام. نحسب اليوم بإضافة الأيام: كل ٧ أيام يتكرر اليوم نفسه',x:'إذا كان ١ الأحد فـ ٨ و١٥ و٢٢ الأحد'}]},
+ {id:'u7',h:'٧) المساحة والمحيط',em:'🟦',items:[gRect,gRect,gRect,gSq,gSq,gPerM,gLsh,
+  F('المحيط هو:','طول الحدود حول الشكل',['عدد المربعات داخله','حجم الشكل'],'المحيط = مجموع أطوال الأضلاع.'),
+  F('وحدة قياس المساحة:','سم²',['سم','سم³'],'المساحة بالوحدات المربعة.')],cap:12,intro:[
+  {h:'المحيط',d:'مجموع أطوال أضلاع الشكل. للمستطيل = ٢ × (الطول + العرض). للمربع = ٤ × الضلع',x:'٨×٥: محيط = ٢×١٣ = ٢٦ سم'},
+  {h:'المساحة',d:'عدد المربعات التي تغطي الشكل. للمستطيل = الطول × العرض. للمربع = الضلع × الضلع',x:'٨×٥: مساحة = ٤٠ سم²'},
+  {h:'شكل مركّب',d:'نقسمه إلى مستطيلات، نحسب مساحة كل واحد ونجمع',x:'مساحة كلية = مساحة ١ + مساحة ٢'}]},
+ {id:'u8',h:'٨) الأشكال ثنائية وثلاثية الأبعاد',em:'🔷',items:[
+  F('كم ضلعًا للمخمّس؟','٥',['٦','٤'],'خماسي = ٥.'),F('كم ضلعًا للمسدّس؟','٦',['٥','٨'],'سداسي = ٦.'),F('كم ضلعًا للمثمّن؟','٨',['٧','٩'],'ثماني = ٨.'),
+  F('الشكل الذي له ٧ أضلاع:','المسبّع',['المسدس','المثمن'],'سباعي = ٧.'),
+  F('كم وجهًا للمكعب؟','٦',['٨','١٢'],'للمكعب ٦ أوجه و١٢ حرفًا و٨ رؤوس.'),
+  F('كم حرفًا (ضلعًا) للمكعب؟','١٢',['٦','٨'],'٦ أوجه، ١٢ حرفًا، ٨ رؤوس.'),
+  F('كم رأسًا للمكعب؟','٨',['٦','١٢'],'٨ رؤوس.'),
+  F('الهرم رباعي القاعدة له كم وجهًا؟','٥',['٤','٦'],'قاعدة واحدة + ٤ أوجه مثلثة.'),
+  F('المنشور الثلاثي له كم وجهًا؟','٥',['٣','٦'],'وجهان مثلثان + ٣ مستطيلات.'),
+  F('المجسّم الذي له وجهان مستويان ووجه منحنٍ:','الأسطوانة',['المخروط','الكرة'],'الأسطوانة: قاعدتان دائريتان ووجه منحنٍ.'),
+  F('المجسّم الذي ليس له أوجه مستوية ولا رؤوس:','الكرة',['المخروط','الأسطوانة'],'الكرة سطحها منحنٍ.'),
+  F('المقطع العرضي للأسطوانة (قطع موازٍ للقاعدة):','دائرة',['مربع','مثلث'],'القطع الموازي للقاعدة يعطي شكل القاعدة.'),
+  F('المخطط (الشبكة) الذي يُطوى ليكوّن مكعبًا يتكوّن من:','٦ مربعات',['٤ مربعات','٨ مربعات'],'٦ أوجه مربعة.'),
+  F('المخطط الذي يُطوى ليكوّن هرمًا رباعيًّا يتكوّن من:','مربع و٤ مثلثات',['٥ مربعات','٤ مربعات'],'قاعدة مربعة وأربعة أوجه مثلثة.'),
+  SO('صنّفي: ثنائي الأبعاد أم ثلاثي الأبعاد؟',['ثنائي الأبعاد','ثلاثي الأبعاد'],[['المربع',0],['المثلث',0],['الدائرة',0],['المكعب',1],['الأسطوانة',1],['الكرة',1],['الهرم',1],['المسدس',0]],'ثنائي الأبعاد مسطّح، وثلاثي الأبعاد له حجم.'),
+  M('صلي المجسم بعدد أوجهه',[['المكعب','٦'],['الهرم الثلاثي','٤'],['المنشور الثلاثي','٥'],['الهرم الرباعي','٥']])],cap:12,intro:[
+  {h:'المضلعات',d:'مثلث ٣ • رباعي ٤ • خماسي ٥ • سداسي ٦ • سباعي ٧ • ثماني ٨',x:'المضلع المنتظم: كل أضلاعه وزواياه متساوية'},
+  {h:'المجسّمات',d:'وجه • حرف • رأس<br>المكعب: ٦ أوجه، ١٢ حرفًا، ٨ رؤوس<br>الهرم الرباعي: ٥ أوجه، ٨ أحرف، ٥ رؤوس',x:'المنشور الثلاثي: ٥ أوجه، ٩ أحرف، ٦ رؤوس'},
+  {h:'المخطط والمقطع',d:'المخطط: المجسم مفتوحًا على سطح مستوٍ. المقطع العرضي: الشكل الظاهر عند قطع المجسم',x:'قطع أسطوانة = دائرة'}]},
+ {id:'u9',h:'٩) الزوايا في المثلثات',em:'📐',items:[gTri,gTri,gTri,gIso,gIso,gRt,gCls,gCls,
+  F('مجموع زوايا أي مثلث:','١٨٠°',['٩٠°','٣٦٠°'],'دائمًا ١٨٠°.'),
+  F('كل زاوية في المثلث المتساوي الأضلاع:','٦٠°',['٣٠°','٩٠°'],'١٨٠ ÷ ٣ = ٦٠.'),
+  F('المثلث الذي فيه زاوية قياسها أكبر من ٩٠°:','منفرج الزاوية',['حاد الزوايا','قائم الزاوية'],'المنفرجة أكبر من ٩٠° وأقل من ١٨٠°.')],cap:12,intro:[
+  {h:'القاعدة الذهبية',d:'مجموع زوايا المثلث = ١٨٠°. الزاوية الناقصة = ١٨٠ − (مجموع الزاويتين)',x:'٥٠° + ٦٠° ← الثالثة ٧٠°'},
+  {h:'أنواع المثلثات',d:'متساوي الأضلاع: ٦٠° لكل زاوية • متساوي الساقين: زاويتا القاعدة متساويتان • قائم: فيه ٩٠°',x:'الحادة < ٩٠° • القائمة = ٩٠° • المنفرجة > ٩٠°'}]},
+ {id:'u10',h:'١٠) التحويلات الهندسية: انسحاب وانعكاس ودوران',em:'🔄',items:[gTr,gTr,gRf,gRf,
+  F('عند الانعكاس (مرآة) تكون الصورة:','مطابقة للشكل لكنها معكوسة',['أكبر من الشكل','أصغر من الشكل'],'الانعكاس لا يغيّر الحجم ولا الشكل.'),
+  F('الانسحاب يعني:','تحريك الشكل دون تدويره',['قلب الشكل','تكبير الشكل'],'ينتقل الشكل كما هو في اتجاه معيّن.'),
+  F('ربع دورة تساوي:','٩٠°',['١٨٠°','٣٦٠°'],'ربع دورة = ٩٠° ونصف دورة = ١٨٠°.'),
+  F('نصف دورة تساوي:','١٨٠°',['٩٠°','٣٦٠°'],'نصف الدورة الكاملة ٣٦٠°.'),
+  F('هل يتغيّر حجم الشكل بعد الدوران؟','لا، يبقى كما هو',['نعم، يكبر','نعم، يصغر'],'الانسحاب والانعكاس والدوران لا تغيّر الحجم.')],cap:12,intro:[
+  {h:'الانسحاب',d:'تحريك الشكل: يمين/يسار يغيّر س، وأعلى/أسفل يغيّر ص',x:'(٢،٣) + ٤ يمين = (٦،٣)'},
+  {h:'الانعكاس',d:'الصورة على بعد المسافة نفسها من المرآة في الجهة المقابلة',x:'(٢،٣) في مرآة س=٥ ← (٨،٣)'},
+  {h:'الدوران',d:'حول نقطة: ربع دورة ٩٠° • نصف دورة ١٨٠° • دورة كاملة ٣٦٠°',x:'الشكل يبقى بنفس الحجم'}]}
+];
+SUBJ.push({id:'math',h:'الرياضيات',em:'🧮',c:'#0f8b8d',date:'2026-12-20',dur:'ساعة ونصف',units:MATH_UNITS,note:'أسئلة الأرقام تتجدّد في كل مرة: كرّري كما تشائين حتى تتقني!'});
+
+/* ===== العلوم ===== */
+const SCI_UNITS=[
+ {id:'s1',h:'جسم الإنسان: الأعضاء والقلب والدورة الدموية',em:'❤️',cap:14,items:[
+  F('العضو الذي يضخّ الدم إلى جميع أجزاء الجسم:','القلب',['الرئتان','المعدة'],'القلب عضلة تضخّ الدم عبر الأوعية الدموية.'),
+  F('عدد حجرات القلب:','٤',['٢','٣'],'أذينان وبطينان.'),
+  F('الجانب الأيسر من القلب يضخّ الدم إلى:','باقي أجزاء الجسم',['الرئتين فقط','الدماغ فقط'],'الجانب الأيمن إلى الرئتين، والأيسر إلى الجسم كله، ولذلك عضلته أقوى.'),
+  F('الجانب الأيمن من القلب يضخّ الدم إلى:','الرئتين',['الجسم كله','الكليتين'],'ليأخذ الأكسجين من الرئتين.'),
+  F('الأوعية التي تحمل الدم بعيدًا عن القلب:','الشرايين',['الأوردة','الشعيرات'],'الشرايين جدرانها سميكة لتتحمل الضغط.'),
+  F('الأوعية التي تعيد الدم إلى القلب:','الأوردة',['الشرايين','الشعيرات'],'ولها صمّامات تمنع رجوع الدم.'),
+  F('الأوعية الدموية الدقيقة التي يتم فيها تبادل المواد مع الخلايا:','الشعيرات الدموية',['الشرايين','الأوردة'],'جدرانها رقيقة جدًا.'),
+  F('لماذا يوجد صمّامات في القلب والأوردة؟','لمنع رجوع الدم إلى الخلف',['لتخزين الدم','لتسخين الدم'],'تجعل الدم يسير في اتجاه واحد.'),
+  F('يمكن الشعور بالنبض عند:','الرسغ أو الرقبة',['الركبة','الأذن'],'حيث يقترب الشريان من الجلد.'),
+  F('عند ممارسة الرياضة تزداد دقات القلب لأن الجسم يحتاج إلى:','مزيد من الأكسجين والطاقة',['تقليل الأكسجين','تقليل الماء'],'القلب يضخّ دمًا أسرع ليوصل الأكسجين للعضلات.'),
+  F('تحمل خلايا الدم الحمراء:','الأكسجين',['العصارة الهضمية','الهرمونات فقط'],'بمادة الهيموغلوبين.'),
+  F('العضو المسؤول عن ضخ الدم في الجسم:','القلب',['الكبد','الرئتان'],'القلب هو المضخة.'),
+  F('عدد الكليتين في جسم الإنسان:','٢',['١','٤'],'كليتان على جانبي الظهر.'),
+  TF('القلب عضو يقع في الجهة اليمنى فقط من الصدر',false,'يقع في وسط الصدر مائلًا قليلًا إلى اليسار.'),
+  TF('الأوردة تعيد الدم إلى القلب',true,'والشرايين تحمله بعيدًا عنه.'),
+  TF('القلب مجموعة من العضلات تعمل دون توقف',true,'عضلة القلب تنبض طوال الحياة.'),
+  SO('صنّفي: شريان أم وريد؟',['شرايين (بعيدًا عن القلب)','أوردة (نحو القلب)'],[['جدرانها سميكة',0],['فيها صمّامات',1],['تحمل الدم من القلب',0],['تعيد الدم للقلب',1]],'الشرايين تحمل الدم من القلب وجدرانها سميكة، والأوردة تعيده ولها صمّامات.'),
+  M('صلي العضو بوظيفته',[['القلب','يضخّ الدم'],['الرئتان','تبادل الغازات'],['المعدة','تخلط الطعام بالعصارة'],['الكليتان','تنقيان الدم'],['الدماغ','يتحكم في الجسم']])],intro:[
+  {h:'أجهزة الجسم',d:'الدوري (القلب) • التنفسي (الرئتان) • الهضمي (المعدة والأمعاء) • الإخراجي (الكليتان) • العصبي (الدماغ)',x:'كل عضو له وظيفة مهمة'},
+  {h:'القلب',d:'٤ حجرات (أذينان وبطينان). اليمين → الرئتين • اليسار → الجسم كله',x:'الصمّامات تمنع رجوع الدم'},
+  {h:'الأوعية الدموية',d:'<b>شرايين</b>: بعيدًا عن القلب (سميكة) • <b>أوردة</b>: نحو القلب (صمّامات) • <b>شعيرات</b>: دقيقة للتبادل',x:'النبض: عند الرسغ أو الرقبة'}]},
+ {id:'s2',h:'الرئتان والتنفس',em:'🫁',cap:12,items:[
+  F('العملية التي ندخل بها الهواء إلى الرئتين:','الشهيق',['الزفير','الهضم'],'الشهيق يُدخل الهواء، والزفير يُخرجه.'),
+  F('عند إطفاء الشموع في الكعكة نقوم بعملية:','الزفير',['الشهيق','الهضم'],'نُخرج الهواء من الرئتين.'),
+  F('الغاز الذي تحتاجه خلايا الجسم من الهواء:','الأكسجين',['ثاني أكسيد الكربون','النيتروجين'],'تستعمله الخلايا لإنتاج الطاقة.'),
+  F('الغاز الذي نُخرجه أكثر في هواء الزفير:','ثاني أكسيد الكربون',['الأكسجين','الهيدروجين'],'ناتج عن عمل الخلايا.'),
+  F('تتم عملية تبادل الغازات في:','الحويصلات الهوائية',['القصبة الهوائية','المريء'],'جدرانها رقيقة وتحيط بها شعيرات دموية.'),
+  F('مسار الهواء الصحيح:','الأنف ← القصبة الهوائية ← الشعب ← الحويصلات',['الأنف ← المريء ← المعدة','الفم ← الشعب ← القصبة ← الأنف'],'القصبة تتفرع إلى شعبتين ثم شعيبات.'),
+  F('تقع الرئتان داخل:','القفص الصدري',['البطن','الجمجمة'],'الأضلاع تحميها.'),
+  F('العضلة التي تساعد على التنفس تحت الرئتين:','الحجاب الحاجز',['عضلة الذراع','عضلة الفخذ'],'ينقبض فيهبط عند الشهيق.'),
+  F('عند الشهيق:','يتّسع الصدر ويدخل الهواء',['يضيق الصدر ويخرج الهواء','يتوقف القلب'],'الحجاب يهبط والأضلاع ترتفع.'),
+  F('لماذا يزداد معدل التنفس أثناء الجري؟','لأن الجسم يحتاج إلى أكسجين أكثر',['لأن الجسم يحتاج ماء أقل','لأن الرئتين تصغران'],'العضلات تعمل أكثر.'),
+  F('التدخين يضر:','الرئتين',['الأظافر فقط','الشعر فقط'],'يتلف الحويصلات ويسبّب أمراضًا.'),
+  TF('هواء الزفير يحتوي على ثاني أكسيد الكربون',true,'نُخرج الغاز الناتج عن عمل الخلايا.'),
+  TF('تتبادل الغازات في القصبة الهوائية',false,'التبادل في الحويصلات الهوائية.'),
+  SO('شهيق أم زفير؟',['شهيق','زفير'],[['دخول الهواء',0],['خروج الهواء',1],['الحجاب يهبط',0],['الصدر يضيق',1]],'الشهيق إدخال الهواء، والزفير إخراجه.')],intro:[
+  {h:'الجهاز التنفسي',d:'أنف ← قصبة هوائية ← شعبتان ← شعيبات ← حويصلات هوائية',x:'التبادل في الحويصلات'},
+  {h:'الشهيق والزفير',d:'<b>شهيق</b>: يدخل الأكسجين <b>زفير</b>: يخرج ثاني أكسيد الكربون',x:'الحجاب الحاجز يساعد على التنفس'},
+  {h:'عادات صحية',d:'الرياضة • الهواء النقي • تجنّب التدخين',x:'تحمي الرئتين'}]},
+ {id:'s3',h:'الجهاز الهضمي والإخراج',em:'🍽️',cap:14,items:[
+  F('الهضم هو:','تفكيك الغذاء إلى أجزاء صغيرة تستفيد منها الخلايا',['خروج الفضلات فقط','دخول الهواء إلى الجسم'],'يتحوّل الطعام إلى مواد غذائية صغيرة.'),
+  F('مسار الغذاء الصحيح:','الفم ← المريء ← المعدة ← الأمعاء الدقيقة ← الأمعاء الغليظة',['الفم ← المعدة ← المريء','الفم ← القصبة ← المعدة'],'ينتهي بالمستقيم والشرج.'),
+  F('العضو الذي يخلط الطعام بالعصارات الهضمية:','المعدة',['القلب','الرئة'],'جدرانها العضلية تعصر الطعام.'),
+  F('يتم امتصاص معظم الغذاء المهضوم في:','الأمعاء الدقيقة',['المعدة','الأمعاء الغليظة'],'عبر زغابات كثيرة تزيد مساحة الامتصاص.'),
+  F('تمتص الأمعاء الغليظة:','الماء',['البروتين','الدهون'],'وتتكوّن فيها الفضلات الصلبة.'),
+  F('الأنبوب الذي ينقل الطعام من الفم إلى المعدة:','المريء',['القصبة الهوائية','الشريان'],'بحركات عضلية تسمى التموّج.'),
+  F('تبدأ عملية الهضم في:','الفم',['المعدة','الأمعاء الغليظة'],'الأسنان واللعاب.'),
+  F('تعمل الأسنان على:','تقطيع الطعام وطحنه',['إنتاج الدم','نقل الطعام'],'هضم ميكانيكي.'),
+  F('العضو الذي ينتج الصفراء لهضم الدهون:','الكبد',['الكلية','الرئة'],'والصفراء تُخزّن في المرارة.'),
+  F('الكليتان تعملان على:','تنقية الدم من الفضلات والماء الزائد',['هضم الطعام','ضخ الدم'],'وتنتجان البول.'),
+  F('يُخزّن البول في:','المثانة',['الكلية','المعدة'],'ثم يخرج عبر الإحالب والإحليل.'),
+  F('تخرج الفضلات الصلبة من الجسم عبر:','الشرج',['المريء','الإحليل'],'بعد المستقيم.'),
+  F('العرق من وسائل الإخراج لأنه يُخرج:','الماء والأملاح الزائدة',['الأكسجين','الطعام'],'من الجلد.'),
+  TF('يحدث الامتصاص الرئيسي للغذاء في المعدة',false,'في الأمعاء الدقيقة.'),
+  TF('الكبد يساعد على هضم الدهون',true,'بإفراز الصفراء.'),
+  M('صلي العضو بوظيفته',[['الفم','بداية الهضم'],['المريء','ينقل الطعام'],['المعدة','تخلط الطعام بالعصارات'],['الأمعاء الدقيقة','امتصاص الغذاء'],['الأمعاء الغليظة','امتصاص الماء']]),
+  ORD('رتّبي مسار الغذاء','الفم المريء المعدة الأمعاء الدقيقة الأمعاء الغليظة')],intro:[
+  {h:'رحلة الطعام',d:'فم ← مريء ← معدة ← أمعاء دقيقة ← أمعاء غليظة ← شرج',x:'الهضم = تفكيك الغذاء'},
+  {h:'من يساعد؟',d:'الأسنان واللعاب • العصارات الهضمية • الكبد (الصفراء)',x:'الامتصاص في الأمعاء الدقيقة'},
+  {h:'الإخراج',d:'الكليتان تنقيان الدم وتصنعان البول ← المثانة ← خارج الجسم',x:'الجلد (العرق) والرئتان تُخرجان أيضًا'}]},
+ {id:'s4',h:'الدماغ والجهاز العصبي',em:'🧠',cap:12,items:[
+  F('العضو الذي يتحكم في أنشطة الجسم كلها:','الدماغ',['القلب','الكبد'],'الدماغ مركز التحكم.'),
+  F('يتكوّن الجهاز العصبي من:','الدماغ والحبل الشوكي والأعصاب',['القلب والرئتين','المعدة والأمعاء'],'الأعصاب تنقل الرسائل.'),
+  F('جزء الدماغ المسؤول عن التفكير والذاكرة:','المخ',['المخيخ','جذع الدماغ'],'أكبر جزء في الدماغ.'),
+  F('جزء الدماغ المسؤول عن التوازن:','المخيخ',['المخ','النخاع'],'ينسّق حركة العضلات.'),
+  F('جزء الدماغ الذي يتحكم في التنفس ونبض القلب:','جذع الدماغ',['المخ','المخيخ'],'وظائف لا إرادية.'),
+  F('ينقل الحبل الشوكي الرسائل بين:','الدماغ وباقي الجسم',['القلب والكلية','المعدة والفم'],'ويحميه العمود الفقري.'),
+  F('يحمي الدماغ:','الجمجمة',['الأضلاع','الحجاب'],'عظام الرأس.'),
+  F('عند لمس جسم ساخن نسحب اليد بسرعة، وهذا يسمى:','فعلًا منعكسًا',['هضمًا','تنفسًا'],'استجابة سريعة تحمي الجسم.'),
+  F('الحواس الخمس تنقل المعلومات إلى الدماغ عبر:','الأعصاب',['الدم','الأمعاء'],'إشارات عصبية.'),
+  F('الاعتناء بالدماغ يكون بـ:','النوم الكافي والخوذة عند الدراجة',['السهر الطويل','تجنّب الرياضة'],'نحمي رؤوسنا ونرتاح.'),
+  TF('الدماغ هو مركز التحكم في الجسم',true,'يستقبل الرسائل ويرسل الأوامر.'),
+  TF('المخيخ مسؤول عن الهضم',false,'المخيخ مسؤول عن التوازن.'),
+  M('صلي جزء الدماغ بوظيفته',[['المخ','التفكير والذاكرة'],['المخيخ','التوازن والتنسيق'],['جذع الدماغ','التنفس ونبض القلب']])],intro:[
+  {h:'الجهاز العصبي',d:'دماغ + حبل شوكي + أعصاب = ينقل الرسائل بين الحواس والجسم',x:'الجمجمة تحمي الدماغ'},
+  {h:'أجزاء الدماغ',d:'<b>المخ</b>: تفكير وذاكرة • <b>المخيخ</b>: توازن • <b>جذع الدماغ</b>: تنفس ونبض',x:'الفعل المنعكس سريع ويحمينا'}]},
+ {id:'s5',h:'البيئة: إزالة الغابات وتلوث الهواء',em:'🌳',cap:12,items:[
+  F('إزالة الغابات تعني:','قطع الأشجار على نطاق واسع',['زراعة الأشجار','سقاية الأشجار'],'غالبًا لتوسعة المدن أو الزراعة أو الأخشاب.'),
+  F('من نتائج إزالة الغابات:','فقدان بيئة الكائنات الحية',['زيادة الأكسجين','زيادة الأمطار دائمًا'],'تفقد الحيوانات مأواها وغذاءها.'),
+  F('تعمل الأشجار على:','امتصاص ثاني أكسيد الكربون وإنتاج الأكسجين',['إنتاج الدخان','تلويث الهواء'],'بعملية البناء الضوئي.'),
+  F('تساعد جذور الأشجار على:','تثبيت التربة ومنع انجرافها',['زيادة الملوحة','تجفيف الهواء'],'وعند القطع تنجرف التربة.'),
+  F('مصدر من مصادر تلوث الهواء:','عادم السيارات ودخان المصانع',['زراعة الأشجار','ماء المطر'],'يخرج غازات ضارة.'),
+  F('من أضرار تلوث الهواء على الإنسان:','أمراض الجهاز التنفسي',['زيادة الطول','تقوية العظام'],'مثل الربو.'),
+  F('حلّ يقلل تلوث الهواء:','استخدام النقل العام والطاقة الشمسية',['حرق النفايات','زيادة السيارات'],'يقلل الغازات المنبعثة.'),
+  F('حلّ لمشكلة إزالة الغابات:','زراعة الأشجار وإعادة التشجير',['قطع المزيد','حرق الأشجار'],'يعوّض ما فُقد.'),
+  F('من الأفضل للبيئة:','إعادة تدوير الورق',['رمي الورق','حرق الورق'],'يقلل قطع الأشجار.'),
+  TF('الأشجار تساعد على تنقية الهواء',true,'تمتص ثاني أكسيد الكربون.'),
+  TF('حرق النفايات يقلل تلوث الهواء',false,'يزيد الدخان والغازات الضارة.'),
+  SO('صنّفي: يسبب تلوث الهواء أم يحميه؟',['يلوّث الهواء','يحمي الهواء'],[['عادم السيارات',0],['دخان المصانع',0],['زراعة الأشجار',1],['الطاقة الشمسية',1],['حرق النفايات',0],['النقل العام',1]],'اختاري ما يزيد الغازات الضارة وما يقللها.')],intro:[
+  {h:'إزالة الغابات',d:'قطع الأشجار ← فقدان مأوى الحيوانات ← انجراف التربة ← زيادة CO₂',x:'الحل: التشجير'},
+  {h:'تلوث الهواء',d:'من العادم والمصانع وحرق النفايات ← أمراض تنفسية ومطر حمضي',x:'الحل: النقل العام والطاقة النظيفة'}]},
+ {id:'s6',h:'تغيّرات المادة: العكوسة وغير العكوسة',em:'🔥',cap:12,items:[
+  F('التغيّر الذي يمكن إعادة المادة فيه إلى حالتها الأصلية:','تغيّر عكوس (فيزيائي)',['تغيّر غير عكوس','تغيّر كيميائي دائمًا'],'مثل انصهار الجليد وتجمّد الماء.'),
+  F('ينتج التغيّر غير العكوس:','مواد جديدة',['المادة نفسها','لا شيء'],'مثل الحرق والصدأ.'),
+  F('احتراق الخشب تغيّر:','غير عكوس',['عكوس','لا يحدث تغيّر'],'ينتج رماد ودخان (مواد جديدة).'),
+  F('انصهار الشوكولاتة تغيّر:','عكوس',['غير عكوس','كيميائي'],'تعود صلبة عند التبريد.'),
+  F('طبخ البيضة تغيّر:','غير عكوس',['عكوس','لا تتغير'],'لا تعود نيئة.'),
+  F('صدأ الحديد تغيّر:','غير عكوس',['عكوس','فيزيائي'],'تنتج مادة جديدة (الصدأ).'),
+  F('من علامات التغيّر الكيميائي:','ظهور فقاعات غاز أو تغيّر اللون',['تغيّر الشكل فقط','تغيّر الحجم فقط'],'وربما حرارة أو ضوء.'),
+  F('تحوّل الماء إلى بخار تغيّر:','عكوس',['غير عكوس','كيميائي'],'يعود ماءً عند التكاثف.'),
+  F('خبز الكعكة تغيّر:','غير عكوس',['عكوس','فيزيائي عكوس'],'لا نستطيع استرجاع العجين.'),
+  F('تمزيق الورقة تغيّر:','في الشكل فقط (فيزيائي)',['كيميائي','حرق'],'المادة نفسها ورق.'),
+  TF('تجمّد الماء تغيّر عكوس',true,'ينصهر الجليد فيعود ماءً.'),
+  TF('حرق الورق تغيّر عكوس',false,'ينتج رماد ودخان.'),
+  SO('صنّفي: عكوس أم غير عكوس؟',['تغيّر عكوس','تغيّر غير عكوس'],[['انصهار الجليد',0],['تجمّد الماء',0],['احتراق الخشب',1],['صدأ الحديد',1],['طبخ البيضة',1],['تبخّر الماء',0],['خبز الكعك',1]],'غير العكوس ينتج مادة جديدة ولا تعود كما كانت.')],intro:[
+  {h:'تغيّر عكوس',d:'نستطيع إعادة المادة كما كانت: انصهار • تجمّد • تبخّر • تكاثف • ذوبان',x:'المادة نفسها'},
+  {h:'تغيّر غير عكوس',d:'ينتج مواد جديدة: حرق • صدأ • طبخ • خبز • تعفّن',x:'علاماته: غاز، لون جديد، حرارة'}]},
+ {id:'s7',h:'المخاليط والذوبان والفصل',em:'🧂',cap:14,items:[
+  F('المخلوط هو:','خلط مادتين أو أكثر دون تكوّن مادة جديدة',['مادة جديدة تمامًا','مادة واحدة نقية'],'يمكن فصل مكوناته.'),
+  F('لفصل الرمل عن الماء نستخدم:','الترشيح',['التبخير','المغناطيس'],'الرمل لا يذوب في الماء.'),
+  F('لفصل برادة الحديد عن الرمل نستخدم:','المغناطيس',['الترشيح','التبخير'],'الحديد ينجذب.'),
+  F('لفصل الملح الذائب في الماء نستخدم:','التبخير',['الترشيح','الغربلة'],'يتبخر الماء ويبقى الملح.'),
+  F('لفصل المواد الصلبة ذات الأحجام المختلفة نستخدم:','الغربلة (المنخل)',['الترشيح','التبخير'],'مثل فصل الدقيق عن الحبوب الكبيرة.'),
+  F('المادة التي تذوب في السائل تسمى:','مذابًا',['مذيبًا','راسبًا'],'مثل السكر.'),
+  F('السائل الذي تذوب فيه المادة يسمى:','المذيب',['المذاب','الراسب'],'مثل الماء.'),
+  F('عند إذابة السكر في الماء، السكر هو:','المذاب',['المذيب','المحلول'],'والماء هو المذيب، والناتج محلول.'),
+  F('ناتج ذوبان المذاب في المذيب:','المحلول',['الراسب','الراشح'],'مثل ماء السكر.'),
+  F('مادة غير قابلة للذوبان في الماء:','الرمل',['الملح','السكر'],'يترسّب في القاع.'),
+  F('أداة تحتوي على ثقوب دقيقة تستخدم في الترشيح:','ورقة الترشيح',['المغناطيس','المنخل الكبير'],'تحجز الجسيمات الصلبة.'),
+  F('لتسريع الذوبان نقوم بـ:','التحريك والتسخين وتصغير الحبيبات',['التبريد فقط','ترك المحلول دون تحريك'],'تزيد التصادم بين المذيب والمذاب.'),
+  F('أسرع المواد ذوبانًا في الماء:','السكر الناعم',['قطعة سكر كبيرة','حصاة'],'كلما صغر الحجم ذاب أسرع.'),
+  F('المحلول المشبع هو:','محلول لا يذيب مزيدًا من المذاب',['محلول بلا مذاب','ماء نقي'],'عند درجة حرارة معينة.'),
+  F('بعد الترشيح تسمى المادة الصلبة المتبقية على الورقة:','الراسب',['المذيب','المحلول'],'والسائل الذي يمر هو الراشح.'),
+  TF('يمكن فصل الملح عن ماء البحر بالتبخير',true,'يتبخر الماء ويبقى الملح.'),
+  TF('الترشيح يفصل المواد الذائبة عن الماء',false,'يفصل المواد الصلبة غير الذائبة فقط.'),
+  M('صلي المخلوط بطريقة فصله',[['رمل + ماء','الترشيح'],['ملح + ماء','التبخير'],['حديد + رمل','المغناطيس'],['دقيق + حبوب','الغربلة']]),
+  SO('صنّفي: يذوب في الماء أم لا؟',['يذوب','لا يذوب'],[['الملح',0],['السكر',0],['الرمل',1],['الحصى',1],['الدقيق',1]],'الملح والسكر قابلان للذوبان، والرمل والحصى لا.')],intro:[
+  {h:'المخلوط',d:'مواد مخلوطة دون مادة جديدة، وتُفصل بطرق مناسبة',x:'غربلة • مغناطيس • ترشيح • تبخير'},
+  {h:'الذوبان',d:'مذاب + مذيب = محلول. تسريعه: تحريك • تسخين • تصغير الحبيبات',x:'سكر (مذاب) + ماء (مذيب)'},
+  {h:'اختاري الطريقة',d:'صلب غير ذائب ← ترشيح • صلب ذائب ← تبخير • حديد ← مغناطيس • أحجام مختلفة ← غربلة',x:'اسألي: ماذا يميّز المكوّنين؟'}]}
+];
+SUBJ.push({id:'sci',h:'العلوم',em:'🔬',c:'#2a9d5c',date:'2026-12-27',dur:'ساعة ونصف',units:SCI_UNITS,note:'المحاور: جسم الإنسان، البيئة، تغيّرات المادة. قارني كل محور بدروس كتابك وبقائمة معلمتك.'});
+
+/* ===== الدراسات الاجتماعية ===== */
+const SOC_UNITS=[
+ {id:'c1',h:'الخريطة: رموزها وأسماؤها الجغرافية',em:'🗺️',cap:12,items:[
+  F('الخريطة هي:','رسم يمثّل سطح الأرض أو جزءًا منه',['صورة فوتوغرافية فقط','قصة مكتوبة'],'تُرسم بمقياس وتحتوي رموزًا.'),
+  F('الجزء الذي يشرح معنى الرموز في الخريطة:','مفتاح الخريطة',['العنوان','الإطار'],'يوضح ماذا يعني كل رمز.'),
+  F('الجهات الأصلية الأربع:','شمال وجنوب وشرق وغرب',['أعلى وأسفل','يمين ويسار فقط'],'وتُعرف بالبوصلة.'),
+  F('الأداة التي تحدد الجهات:','البوصلة',['المسطرة','الميزان'],'إبرتها تشير إلى الشمال.'),
+  F('الجهة المقابلة للشمال:','الجنوب',['الشرق','الغرب'],'والشرق يقابل الغرب.'),
+  F('الشمس تشرق من جهة:','الشرق',['الغرب','الجنوب'],'وتغرب في الغرب.'),
+  F('تعبّر الخريطة عن المسافات الحقيقية بـ:','مقياس الرسم',['العنوان','لون الخريطة'],'مثل: ١ سم = ١٠ كم.'),
+  F('يُستخدم اللون الأزرق في الخرائط غالبًا للدلالة على:','الماء (بحار وأنهار)',['الجبال','الصحراء'],'والبني للجبال.'),
+  F('خطوط الطول والعرض تساعد على:','تحديد موقع المكان بدقة',['تلوين الخريطة','معرفة الطقس فقط'],'تشكّل شبكة على الخريطة.'),
+  F('خط الاستواء هو خط:','عرض يقسم الأرض إلى نصفين شمالي وجنوبي',['طول','حدود دولة'],'صفر درجة عرض.'),
+  F('خط غرينتش هو خط:','طول رئيسي (صفر درجة)',['عرض رئيسي','حدود بحرية'],'يقسم الأرض إلى شرق وغرب.'),
+  F('أنواع الخرائط التي تبيّن الجبال والأنهار هي الخرائط:','الطبيعية',['السياسية','المرورية'],'السياسية تبيّن الدول والحدود.'),
+  F('الخريطة التي تبيّن حدود الدول وعواصمها:','السياسية',['الطبيعية','المناخية'],'سياسية = دول وحدود.'),
+  F('لقراءة الخريطة نبدأ بقراءة:','العنوان والمفتاح',['الإطار فقط','الألوان فقط'],'لنعرف الموضوع ومعاني الرموز.'),
+  TF('مفتاح الخريطة يوضح معنى الرموز',true,'هو دليل قراءة الخريطة.'),
+  TF('الشرق يقابل الجنوب',false,'الشرق يقابل الغرب.'),
+  M('صلي الرمز بمعناه الشائع',[['اللون الأزرق','الماء'],['اللون البني','الجبال'],['اللون الأخضر','الأراضي الزراعية'],['الخط المتقطع','حدود']]),
+  SO('صنّفي: خريطة سياسية أم طبيعية؟',['سياسية','طبيعية'],[['حدود الدول',0],['العواصم',0],['الجبال',1],['الأنهار',1],['الصحارى',1]],'السياسية للدول والعواصم، والطبيعية للتضاريس.')],intro:[
+  {h:'عناصر الخريطة',d:'العنوان • المفتاح • مقياس الرسم • الجهات • الإطار',x:'المفتاح يشرح الرموز'},
+  {h:'الجهات',d:'شمال ↔ جنوب • شرق ↔ غرب • البوصلة تحدد الجهة',x:'الشمس تشرق من الشرق'},
+  {h:'الموقع',d:'خطوط الطول والعرض تكوّن شبكة تحدد المكان • خط الاستواء (عرض) • غرينتش (طول)',x:'نوعان: سياسية وطبيعية'}]},
+ {id:'c2',h:'سلطنة عُمان في عهد الخلفاء الراشدين',em:'🕌',cap:10,items:[
+  F('الخلفاء الراشدون بترتيبهم:','أبو بكر ثم عمر ثم عثمان ثم علي رضي الله عنهم',['عمر ثم أبو بكر','علي ثم عثمان'],'هذا ترتيب خلافتهم.'),
+  F('أول الخلفاء الراشدين:','أبو بكر الصديق رضي الله عنه',['عمر','علي'],'تولّى الخلافة بعد وفاة النبي ﷺ.'),
+  F('الصحابي الذي حمل رسالة النبي ﷺ إلى أهل عُمان:','عمرو بن العاص رضي الله عنه',['خالد بن الوليد','أبو عبيدة'],'دعاهم إلى الإسلام.'),
+  F('حاكما عُمان عند وصول رسالة النبي ﷺ:','جيفر وعبد ابنا الجلندى',['مالك وحمد','سيف وسلطان'],'استجابا للإسلام.'),
+  F('دخل العُمانيون الإسلام:','طوعًا واقتناعًا',['بالقوة','بالحرب'],'أسلموا دون قتال.'),
+  F('بعد وفاة النبي ﷺ حدثت حروب الردّة في عهد:','أبي بكر الصديق',['عمر','علي'],'حارب المرتدين ومانعي الزكاة.'),
+  F('من القادة الذين أُرسلوا لإعادة الاستقرار في عُمان:','حذيفة بن محصن وعكرمة بن أبي جهل',['عمر وعلي','سعد وخالد'],'أرسلهم أبو بكر.'),
+  F('المعركة المعروفة في عُمان زمن الردّة:','معركة دبا',['معركة بدر','معركة اليرموك'],'انتهت بعودة الناس إلى الإسلام.'),
+  TF('أسلم أهل عُمان في حياة النبي ﷺ',true,'استجابوا لرسالته.'),
+  TF('أسلم العُمانيون بعد فتح عسكري',false,'أسلموا طوعًا.'),
+  ORD('رتّبي الخلفاء الراشدين','أبو بكر عمر عثمان علي')],intro:[
+  {h:'إسلام العُمانيين',d:'رسالة النبي ﷺ مع <b>عمرو بن العاص</b> ← جيفر وعبد ابنا الجلندى ← أسلموا طوعًا',x:'مفخرة لأهل عُمان'},
+  {h:'الخلفاء الراشدون',d:'أبو بكر ← عمر ← عثمان ← علي رضي الله عنهم',x:'حروب الردّة في عهد أبي بكر، ومنها معركة دبا في عُمان'}],
+  note:'تأكدي من تفاصيل هذه الوحدة من كتابك، فالأسئلة هنا للمعلومات الأساسية فقط.'},
+ {id:'c3',h:'الاقتصاد العُماني',em:'🏭',cap:12,items:[
+  F('الاقتصاد هو:','النشاط الخاص بإنتاج السلع والخدمات واستهلاكها',['دراسة الجبال','تاريخ الحروب'],'يشمل الزراعة والصناعة والتجارة.'),
+  F('من القطاعات الاقتصادية في عُمان:','النفط والغاز، الزراعة، الصناعة، السياحة',['الفضاء فقط','الثلج'],'تتنوع مصادر الدخل.'),
+  F('رؤية عُمان ٢٠٤٠ تهدف إلى:','تنويع الاقتصاد وتنمية المجتمع',['إيقاف التنمية','الاعتماد على النفط فقط'],'رؤية وطنية طويلة المدى.'),
+  F('ميناء في جنوب عُمان:','صلالة',['صحار','مسقط'],'ميناء صلالة من أهم الموانئ.'),
+  F('ميناء في شمال الباطنة:','صحار',['صلالة','الدقم'],'منطقة صناعية مهمة.'),
+  F('مدينة تضم منطقة اقتصادية خاصة على بحر العرب في محافظة الوسطى:','الدقم',['نزوى','صور'],'الدقم مشروع اقتصادي ضخم.'),
+  F('الزراعة في عُمان تعتمد في كثير من الأحيان على:','الأفلاج والآبار والأمطار',['الأنهار الكبيرة','الثلوج'],'والأفلاج نظام ري تقليدي.'),
+  F('من المحاصيل المهمة في عُمان:','النخيل (التمور)',['القهوة','الشاي'],'التمر من رموز الخير.'),
+  F('من الثروات البحرية:','الأسماك',['الفحم','الذهب'],'الصيد مهنة قديمة.'),
+  F('السياحة تعتمد على:','المعالم الطبيعية والتاريخية',['المصانع فقط','المناجم فقط'],'مثل القلاع والجبال والشواطئ.'),
+  F('الاستثمار هو:','توظيف المال لتحقيق نفع',['حفظ المال تحت الوسادة','رمي المال'],'يدعم الاقتصاد ويوفر وظائف.'),
+  F('التصدير يعني:','بيع السلع إلى خارج البلد',['شراء السلع من الخارج','تخزين السلع'],'والاستيراد هو الشراء من الخارج.'),
+  TF('الدقم وصحار وصلالة من المناطق الاقتصادية المهمة',true,'مشاريع موانئ وصناعة.'),
+  TF('الاقتصاد العُماني يعتمد على قطاع واحد فقط',false,'تسعى عُمان لتنويع مصادر الدخل.'),
+  SO('صنّفي: تصدير أم استيراد؟',['تصدير','استيراد'],[['بيع النفط للخارج',0],['شراء السيارات من الخارج',1],['بيع التمور للخارج',0],['شراء الأجهزة من الخارج',1]],'التصدير بيع للخارج والاستيراد شراء منه.')],intro:[
+  {h:'مصادر الدخل',d:'النفط والغاز • الزراعة • الصيد • الصناعة • السياحة • التجارة',x:'التنويع يقوّي الاقتصاد'},
+  {h:'مشاريع كبرى',d:'صحار • صلالة • الدقم • رؤية عُمان ٢٠٤٠',x:'تنمية وفرص عمل'},
+  {h:'تصدير واستيراد',d:'تصدير: بيع للخارج • استيراد: شراء من الخارج',x:'يدعم التجارة'}]}
+];
+SUBJ.push({id:'soc',h:'الدراسات الاجتماعية',em:'🌍',c:'#d98324',date:'2026-12-21',dur:'ساعة ونصف',units:SOC_UNITS,note:'أسئلة الأساس. قارني كل وحدة بكتابك، خصوصًا وحدة عهد الخلفاء الراشدين.'});
+
+/* ===== التربية الإسلامية ===== */
+const ISL_UNITS=[
+ {id:'i1',h:'أحكام النون الساكنة والتنوين',em:'📖',cap:16,items:[
+  F('عدد أحكام النون الساكنة والتنوين:','٤',['٢','٦'],'إظهار، إدغام، إقلاب، إخفاء.'),
+  F('حروف الإظهار الحلقي:','ء هـ ع ح غ خ',['ب م و','ي ر م ل و ن'],'ستة حروف تخرج من الحلق.'),
+  F('نطق النون الساكنة والتنوين بوضوح من غير غنة عند حروف الحلق يسمى:','إظهارًا',['إدغامًا','إخفاءً'],'مثل: مَنْ آمَنَ.'),
+  F('حروف الإدغام مجموعة في كلمة:','يرملون',['ينمو','اقلب'],'ست حروف: ي ر م ل و ن.'),
+  F('حروف الإدغام بغنة مجموعة في كلمة:','ينمو',['يرملون','يلرم'],'ي ن م و.'),
+  F('حروف الإدغام بغير غنة:','ل ر',['ي ن','م و'],'مثل: مِنْ رَبِّهِمْ.'),
+  F('مثال على إدغام بغنة:','مَنْ يَقُولُ',['مَنْ آمَنَ','مِنْ رَبِّهِمْ'],'النون عند الياء.'),
+  F('مثال على إدغام بغير غنة:','مِنْ رَبِّهِمْ',['مَنْ يَقُولُ','مِنْ بَعْدِ'],'النون عند الراء.'),
+  F('حرف الإقلاب هو:','الباء',['الميم','النون'],'تُقلب النون أو التنوين ميمًا مخفاة عند الباء.'),
+  F('مثال على الإقلاب:','مِنْ بَعْدِ',['مَنْ آمَنَ','مِنْ رَبِّهِمْ'],'النون قبل الباء.'),
+  F('عدد حروف الإخفاء:','١٥',['٦','٤'],'باقي حروف الهجاء.'),
+  F('الإخفاء هو:','النطق بالنون بين الإظهار والإدغام مع غنة',['نطق واضح تمامًا','حذف الحرف'],'مع بقاء الغنة.'),
+  F('مثال على الإخفاء:','مِنْ تَحْتِهَا',['مَنْ آمَنَ','مِنْ بَعْدِ'],'النون قبل التاء.'),
+  F('الغنّة صوت يخرج من:','الخيشوم',['الحلق','الشفتين'],'ومقدارها حركتان.'),
+  F('مقدار الغنة:','حركتان',['أربع حركات','حركة واحدة'],'بمقدار قبض إصبعين.'),
+  F('عند الباء تُقلب النون إلى:','ميم مخفاة بغنة',['نون واضحة','حرف محذوف'],'هذا هو الإقلاب.'),
+  TF('حروف الإظهار ستة',true,'ء هـ ع ح غ خ.'),
+  TF('الإخفاء له حرفان فقط',false,'له خمسة عشر حرفًا.'),
+  M('صلي الحكم بحرفه',[['الإظهار','ء هـ ع ح غ خ'],['الإدغام','ي ر م ل و ن'],['الإقلاب','ب'],['الإخفاء','١٥ حرفًا']]),
+  SO('صنّفي الحرف: إدغام بغنة أم بغير غنة؟',['بغنة (ينمو)','بغير غنة (ل ر)'],[['ي',0],['ن',0],['م',0],['و',0],['ل',1],['ر',1]],'ينمو بغنة، ول ر بغير غنة.')],intro:[
+  {h:'الأحكام الأربعة',d:'<b>إظهار</b> (ء هـ ع ح غ خ) • <b>إدغام</b> (يرملون) • <b>إقلاب</b> (ب) • <b>إخفاء</b> (١٥ حرفًا)',x:'تدرّبي على الأمثلة'},
+  {h:'الإدغام',d:'بغنة: <b>ينمو</b> • بغير غنة: <b>ل ر</b>',x:'الغنة حركتان'}]},
+ {id:'i2',h:'مخارج الحروف وأحكام التلاوة',em:'🎙️',cap:10,items:[
+  F('مخرج الحروف الحلقية:','الحلق',['الشفتان','اللسان'],'ء هـ ع ح غ خ.'),
+  F('الحروف الشفوية:','ب م و ف',['ع ح','ن ل'],'تخرج من الشفتين.'),
+  F('من أنواع المدّ:','المد الطبيعي والمد الفرعي',['المد الثقيل فقط','لا مد في التجويد'],'الطبيعي حركتان.'),
+  F('مقدار المد الطبيعي:','حركتان',['٦ حركات','١٠ حركات'],'ولا يكون بعده همز أو سكون.'),
+  F('أحرف المد:','الألف والواو والياء',['ب ت ث','ع ح خ'],'بشروطها.'),
+  F('التجويد هو:','إعطاء كل حرف حقه ومستحقه عند التلاوة',['الغناء','السرعة في القراءة'],'تحسين النطق بالقرآن.'),
+  F('ترتيل القرآن يعني:','قراءته بتمهّل وتدبّر',['قراءته بسرعة','قراءته دون فهم'],'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾.'),
+  TF('يجب الاهتمام بتجويد القرآن عند التلاوة',true,'حتى نقرأه كما نزل.'),
+  TF('المد الطبيعي ست حركات',false,'حركتان.')],intro:[
+  {h:'المخارج',d:'الحلق • اللسان • الشفتان • الخيشوم (للغنة)',x:'كل حرف له مخرج'},
+  {h:'المدّ',d:'المد الطبيعي حركتان • أحرفه: ا و ي',x:'رتّلي القرآن'}]},
+ {id:'i3',h:'العبادات: الصيام وزكاة الفطر وصلاة الجمعة',em:'🌙',cap:14,items:[
+  F('الصيام هو:','الإمساك عن المفطرات من الفجر إلى المغرب بنيّة',['الأكل بعد المغرب','ترك الكلام'],'عبادة لله.'),
+  F('الصيام الواجب:','صيام شهر رمضان',['صيام الاثنين','صيام عاشوراء'],'الركن الرابع من الإسلام.'),
+  F('من الصيام المستحب:','يوم الاثنين والخميس',['رمضان فقط','يوم العيد'],'سنة عن النبي ﷺ.'),
+  F('يحرم صيام:','يوم العيد',['يوم الخميس','يوم الاثنين'],'يوما العيدين لا يُصامان.'),
+  F('من مفطرات الصائم:','الأكل والشرب عمدًا',['الوضوء','قراءة القرآن'],'ويفسد الصيام.'),
+  F('زكاة الفطر تُخرج:','قبل صلاة العيد',['بعد العيد بشهر','في محرم'],'ويجوز قبله بيوم أو يومين.'),
+  F('الحكمة من زكاة الفطر:','طُهرة للصائم وطُعمة للمساكين',['شراء الهدايا','التسلية'],'فرضها النبي ﷺ.'),
+  F('مقدار زكاة الفطر:','صاع من طعام',['ألف ريال','عشرة صاعات'],'مما يأكله أهل البلد.'),
+  F('صلاة الجمعة عدد ركعاتها:','ركعتان',['ثلاث','أربع'],'وتسبقها خطبتان.'),
+  F('يُستحب يوم الجمعة:','الاغتسال والتبكير',['النوم عن الصلاة','تأخير الصلاة'],'والتطيّب ولبس أحسن الثياب.'),
+  F('سجود السهو يكون عند:','نسيان شيء في الصلاة',['الوضوء','قبل الأذان'],'سجدتان.'),
+  F('عدد سجدات السهو:','٢',['١','٣'],'قبل السلام أو بعده حسب الحالة.'),
+  F('أول ما يُسأل عنه العبد يوم القيامة من عمله:','الصلاة',['الصيام','المال'],'حديث نبوي معروف.'),
+  TF('زكاة الفطر تُخرج قبل صلاة العيد',true,'لتصل للفقراء قبل العيد.'),
+  TF('صلاة الجمعة أربع ركعات',false,'ركعتان.'),
+  SO('صنّفي: واجب أم مستحب؟',['واجب','مستحب'],[['صيام رمضان',0],['صيام الاثنين',1],['زكاة الفطر',0],['صيام عرفة',1]],'رمضان وزكاة الفطر واجبان، والاثنين وعرفة سنة.')],intro:[
+  {h:'الصيام',d:'واجب: رمضان • مستحب: الاثنين والخميس وعرفة وعاشوراء • يحرم: يوما العيدين',x:'نيّة + إمساك من الفجر إلى المغرب'},
+  {h:'زكاة الفطر',d:'صاع من طعام • قبل صلاة العيد • طُهرة للصائم وطعمة للمساكين',x:'تُعطى للفقراء'},
+  {h:'الجمعة وسجود السهو',d:'الجمعة: خطبتان + ركعتان • السهو: سجدتان',x:'استحباب الغسل والتبكير'}]},
+ {id:'i4',h:'السيرة: الهجرة والأسواق في المدينة',em:'🐪',cap:12,items:[
+  F('هاجر النبي ﷺ من مكة إلى:','المدينة المنورة',['الطائف','اليمن'],'بأمر الله.'),
+  F('رافق النبي ﷺ في الهجرة:','أبو بكر الصديق',['عمر','علي'],'واختبآ في غار ثور.'),
+  F('الغار الذي اختبأ فيه النبي ﷺ وأبو بكر:','غار ثور',['غار حراء','غار الطائف'],'ثلاث ليالٍ.'),
+  F('أول مسجد بُني في الإسلام:','مسجد قباء',['المسجد الأقصى','مسجد الجامع'],'بناه النبي ﷺ عند وصوله.'),
+  F('بعد الوصول إلى المدينة بنى النبي ﷺ:','المسجد النبوي',['قصرًا','سوقًا فقط'],'مكان للصلاة والتعلّم.'),
+  F('المؤاخاة بين المهاجرين والأنصار تعني:','أخوّة وتعاون ومساعدة',['خلاف','حرب'],'أخّى بينهم النبي ﷺ.'),
+  F('المهاجرون هم:','من هاجروا من مكة إلى المدينة',['أهل المدينة','أهل اليمن'],'تركوا أموالهم لله.'),
+  F('الأنصار هم:','أهل المدينة الذين نصروا النبي ﷺ',['أهل مكة','أهل الشام'],'آووا المهاجرين.'),
+  F('أسّس النبي ﷺ سوقًا في المدينة قائمًا على:','العدل والصدق وتحريم الغش',['الغش','الاحتكار'],'ونهى عن الاحتكار.'),
+  F('من أخلاق التاجر المسلم:','الصدق والأمانة',['الكذب','الغش'],'«التاجر الصدوق الأمين مع النبيين».'),
+  F('يحرم في البيع:','الغش والاحتكار',['الصدق','السماحة'],'لأنه يضر الناس.'),
+  F('بدأ التاريخ الهجري من:','هجرة النبي ﷺ',['مولد النبي ﷺ','فتح مكة'],'اعتُمد في عهد عمر رضي الله عنه.'),
+  TF('كان النبي ﷺ يحث على الصدق في البيع والشراء',true,'ويحرّم الغش.'),
+  TF('مسجد قباء أول مسجد في الإسلام',true,'بُني عند وصول النبي ﷺ.'),
+  ORD('رتّبي أحداث الهجرة','الخروج من مكة غار ثور الوصول إلى قباء المدينة')],intro:[
+  {h:'الهجرة',d:'مكة ← غار ثور ← قباء ← المدينة • مع أبي بكر الصديق',x:'بداية التاريخ الهجري'},
+  {h:'بناء المجتمع',d:'المسجد • المؤاخاة بين المهاجرين والأنصار • السوق العادل',x:'صدق وأمانة بلا غش ولا احتكار'}]}
+];
+SUBJ.push({id:'isl',h:'التربية الإسلامية',em:'🕋',c:'#1f6f8b',date:'2026-12-22',dur:'ساعتان',units:ISL_UNITS,note:'راجعي أيضًا حفظ السور المقررة والأحاديث من كتابك، والتلاوة الصحيحة.'});
+
+SUBJ.push({id:'en',h:'اللغة الإنجليزية',em:'🔤',c:'#d6457a',date:'2026-12-23',dur:'ساعة ونصف',units:[],link:'https://alrqym906-lgtm.github.io/arabic3/reem6-english/',note:'صفحة تدريب الإنجليزي'});
+SUBJ.push({id:'ar',h:'اللغة العربية',em:'📚',c:'#7b4fc4',date:'2026-12-24',dur:'ساعتان',units:[],link:'https://alrqym906-lgtm.github.io/arabic3/reem6/',note:'اختبار شامل ٣٥ سؤالًا'});
+SUBJ.sort((a,b)=>a.date<b.date?-1:1);
+window.__app={SUBJ,get V(){return V},get S(){return S}};
+home();
+</script></body></html>
