@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مذاكرة اختبار لغتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e8;--ink:#23304a;--mut:#6b7690;--card:#fff;--line:#eadfc4;--pri:#0f8b8d;--ok:#1e9e5a;--bad:#d64545;--gold:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:19px;line-height:1.7;padding:14px max(14px,env(safe-area-inset-left)) 40px}
+#app{max-width:680px;margin:auto}
+h1,h2,h3{margin:.2em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.hello{font-size:1.5rem;font-weight:800}
+.rank{background:var(--pri);color:#fff;border-radius:99px;padding:2px 14px;font-size:.9rem;font-weight:700;white-space:nowrap}
+.bar{height:12px;background:#efe6cf;border-radius:9px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#0f8b8d);border-radius:9px;transition:width .4s}
+.small{font-size:.85rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.lc{border:3px solid var(--c,#0f8b8d);border-radius:20px;background:#fff;padding:12px;text-align:right;cursor:pointer;font:inherit;color:inherit;display:block;width:100%}
+.lc:active{transform:scale(.98)}
+.lc b{font-size:1.05rem;display:block}.lc .em{font-size:2rem}
+.st{letter-spacing:2px;color:var(--gold);font-size:1.1rem}
+.btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer;margin:6px 4px 0 0;font-size:1.05rem}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.btn:disabled{opacity:.4}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1.2rem;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#e3f7ea;border-color:var(--ok)}.opt.no{background:#fde8e8;border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.q{font-size:1.3rem;font-weight:800}
+.pass{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.3rem;line-height:2.1;background:#fffdf4;border:2px dashed #e5cf8e;border-radius:16px;padding:12px 14px;margin:8px 0}
+details.pp summary{cursor:pointer;color:var(--pri);font-weight:800}
+.fb{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.fb.ok{background:#e3f7ea;color:#146c3e}.fb.no{background:#fde8e8;color:#8f2b2b}
+.big{font-size:3.2rem;text-align:center}
+.ex{font-size:1.5rem;font-weight:800;text-align:center;color:var(--pri);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:44px}
+.chip{font:inherit;font-weight:800;font-size:1.15rem;background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--pri);background:#e2f5f5}.chip.bad{border-color:var(--bad);background:#fde8e8}.chip.ok{border-color:var(--ok);background:#e3f7ea}
+.bk{border:3px solid var(--bc,#0f8b8d);border-radius:16px;padding:8px;margin:8px 0;cursor:pointer;background:#fff}
+.bk h4{margin:0 0 2px;color:var(--bc,#0f8b8d)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt .chip{width:100%}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{background:none;border:0;font:inherit;color:var(--pri);font-weight:800;cursor:pointer;padding:4px}
+.tag{display:inline-block;background:#fff1cf;border-radius:10px;padding:0 10px;font-size:.85rem;font-weight:700}
+.chip.miss{border-color:var(--gold);background:#fff4d6}
+.verse{font-size:1.5rem;line-height:2.4}
+.tapv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tapv .chip{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.45rem;padding:2px 12px}
+.ordline{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;align-items:center}
+.ordline .chip,.chips .chip.v{font-family:'Noto Naskh Arabic',Tajawal,serif;font-size:1.35rem}
+mark.g{background:#ffe08a;border-radius:8px;padding:0 6px;color:#23304a}
+.hot{border-width:4px;box-shadow:0 0 0 4px #ffe9b0}
+.flag{display:inline-block;background:#f5a623;color:#fff;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:800}
+.model{background:#fff4d6;color:#7a5a00}
+.fb.model{font-weight:700}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);const app=$('#app');
+function load(){try{return Object.assign({pts:0,stars:{}},JSON.parse(localStorage.getItem('amer-arabic-t1')||'{}'))}catch(e){return{pts:0,stars:{}}}}
+let S=load();function save(){try{localStorage.setItem('amer-arabic-t1',JSON.stringify(S))}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const RANKS=[[0,'مبتدئ 🌱'],[80,'نشيط ⭐'],[200,'متميز 🌟'],[400,'بطل لغتي 🏆']];
+const rank=()=>{let r=RANKS[0];for(const x of RANKS){if(S.pts>=x[0])r=x}const n=RANKS.find(x=>x[0]>S.pts);return{r:r[1],n}};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const F=(q,a,w,e,p,m)=>({t:'mcq',q,a,o:[a,...w],e,p,m});
+const TF=(q,truth,e,p,m)=>F(q,truth?'✔ صحيحة':'✘ خاطئة',[truth?'✘ خاطئة':'✔ صحيحة'],e,p,m);
+const M=(title,pairs,p)=>({t:'match',q:title,pairs,p});
+const SO=(q,b,items,e)=>({t:'sort',q,b,items,e});
+const TAP=(q,text,need,e)=>{const words=text.split(' ');return{t:'tap',q,words,need:new Set(words.map((w,i)=>need.includes(w)?i:-1).filter(i=>i>=0)),e}};
+const ORD=(q,text)=>({t:'ord',q,words:text.split(' ')});
+/* ---------- النصوص ---------- */
+const P={
+snake:{h:'الثُّعْبَانُ',long:1,x:'الثُّعْبَانُ حَيَوَانٌ زَاحِفٌ لَيْسَ لَهُ أَرْجُلٌ، وَمَعَ ذَلِكَ فَهُوَ يَسْتَطِيعُ أَنْ يَتَحَرَّكَ بِسُهُولَةٍ وَيَزْحَفُ عَلَى بَطْنِهِ بِسُرْعَةٍ، وَهُوَ مِنَ الزَّوَاحِفِ ذَوَاتِ الدَّمِ الْبَارِدِ. وَالثُّعْبَانُ الصَّغِيرُ الَّذِي فَقَسَ لِتَوِّهِ مِنَ الْبَيْضَةِ يَسْتَطِيعُ أَنْ يَجِدَ طَعَامَهُ بِنَفْسِهِ، وَيَسْتَطِيعُ أَنْ يَلْدَغَ أَيْضًا. وَالثَّعَابِينُ لَا تَأْكُلُ إِلَّا الْمَخْلُوقَاتِ الْحَيَّةَ مِثْلَ الْفِئْرَانِ وَالطُّيُورِ وَالْأَرَانِبِ، وَهِيَ لَا تَمْضَغُ الطَّعَامَ بَلْ تَبْتَلِعُهُ كَامِلًا بَيْنَ فَكَّيْنِ قَوِيَّيْنِ، مُتَّصِلَيْنِ بِالْجِسْمِ بِوَاسِطَةِ مَفَاصِلَ، تُمَكِّنُهُ مِنْ أَنْ يَفْتَحَ فَمَهُ وَاسِعًا. وَيَسْتَخْدِمُ الثُّعْبَانُ لِسَانَهُ لِلشَّمِّ وَالْبَحْثِ عَنْ فَرِيسَتِهِ، فَهُوَ يَسْتَخْدِمُ الْأَجْزَاءَ الْحَسَّاسَةَ فِي رَأْسِهِ لِتَحَسُّسِ الْحَرَارَةِ الْمُنْبَعِثَةِ مِنْ جِسْمِ الْفَرِيسَةِ مِنْ ذَوَاتِ الدَّمِ الْحَارِّ، حَتَّى وَإِنْ كَانَ مَوْجُودًا فِي مَكَانٍ مُظْلِمٍ. يَتَرَاوَحُ طُولُ الثَّعَابِينِ مِنْ بِضْعَةِ سَنْتِيمِتْرَاتٍ إِلَى بِضْعَةِ أَمْتَارٍ، جِلْدُهَا مُغَطًّى بِالْحَرَاشِفِ وَهِيَ تُبَدِّلُ جِلْدَهَا بَيْنَ فَتْرَةٍ وَأُخْرَى مِمَّا يُسَاعِدُهَا عَلَى النُّمُوِّ. تَعِيشُ الثَّعَابِينُ فِي كُلِّ مَكَانٍ، فَبَعْضُهَا يَعِيشُ عَلَى الْأَرْضِ وَبَعْضُهَا يَعِيشُ فِي الْمَاءِ وَبَعْضُهَا يَعِيشُ عَلَى الْأَشْجَارِ. وَيَبْلُغُ مُتَوَسِّطُ عُمْرِهَا مِنْ ١٥ إِلَى ٢٥ سَنَةً.'},
+camel:{h:'الْجَمَلُ سَفِينَةُ الصَّحْرَاءِ',x:'الْجَمَلُ حَيَوَانٌ كَبِيرٌ يَعِيشُ فِي الصَّحْرَاءِ. لَهُ سَنَامٌ عَلَى ظَهْرِهِ يُخَزِّنُ فِيهِ الدُّهُونَ، وَلِهَذَا يَسْتَطِيعُ أَنْ يَصْبِرَ عَلَى الْجُوعِ أَيَّامًا طَوِيلَةً. وَيَشْرَبُ الْجَمَلُ كَمِّيَّةً كَبِيرَةً مِنَ الْمَاءِ فِي وَقْتٍ قَصِيرٍ، ثُمَّ يَسِيرُ فِي الصَّحْرَاءِ أَيَّامًا دُونَ أَنْ يَشْرَبَ. أَرْجُلُهُ طَوِيلَةٌ وَخِفَافُهُ عَرِيضَةٌ فَلَا تَغُوصُ فِي الرَّمْلِ، وَلَهُ رُمُوشٌ طَوِيلَةٌ تَحْمِي عَيْنَيْهِ مِنَ الْغُبَارِ. لِذَلِكَ يُسَمَّى سَفِينَةَ الصَّحْرَاءِ.'}
+};
+/* ================= ١) فهم المقروء ================= */
+const RD=[
+ F('الثُّعْبَانُ حَيَوَانٌ:','زَاحِفٌ',['طَائِرٌ','سَابِحٌ'],'«الثعبان حيوان زاحف».','snake'),
+ F('الثَّعَابِينُ تَأْكُلُ:','الْمَخْلُوقَاتِ الْحَيَّةَ',['الْمَخْلُوقَاتِ الْمَيِّتَةَ','الْأَعْشَابَ وَالنَّبَاتَاتِ'],'«لا تأكل إلا المخلوقات الحيّة».','snake'),
+ F('يَسْتَعْمِلُ الثُّعْبَانُ لِسَانَهُ:','لِلشَّمِّ',['لِلتَّذَوُّقِ','لِلْمَسِّ'],'«يستخدم لسانه للشمّ والبحث عن فريسته».','snake'),
+ F('لِمَاذَا يَسْتَخْدِمُ الثُّعْبَانُ لِسَانَهُ؟','لِلشَّمِّ وَالْبَحْثِ عَنْ فَرِيسَتِهِ',['لِيَمْضَغَ الطَّعَامَ','لِيَزْحَفَ بِسُرْعَةٍ'],'الجواب في النص: للشمّ والبحث عن فريسته.','snake','يستخدم الثعبان لسانه للشمّ والبحث عن فريسته.'),
+ F('هَلْ تَمْضَغُ الثَّعَابِينُ الطَّعَامَ؟','لَا، بَلْ تَبْتَلِعُهُ كَامِلًا',['نَعَمْ، تَمْضَغُهُ جَيِّدًا','نَعَمْ، تَمْضَغُهُ بِأَسْنَانِهَا'],'«لا تمضغ الطعام بل تبتلعه كاملًا».','snake','لا، الثعابين لا تمضغ الطعام بل تبتلعه كاملًا.'),
+ F('مُضَادُّ كَلِمَةِ (وَاسِعًا):','ضَيِّقًا',['كَبِيرًا','طَوِيلًا'],'ضدّ واسع: ضيّق.','snake','ضدّ (واسعًا): ضيّقًا.'),
+ F('مُرَادِفُ كَلِمَةِ (تُبَدِّلُ):','تُغَيِّرُ',['تَأْكُلُ','تَزْحَفُ'],'تبدّل = تغيّر.','snake','مرادف (تبدّل): تغيّر.'),
+ F('نَوْعُ النَّصِّ:','مَعْلُومَاتِيٌّ',['قِصَصِيٌّ','شِعْرِيٌّ'],'النص يعطينا معلومات عن الثعبان، فهو نص معلوماتي.','snake','نوع النص: معلوماتي.'),
+ F('اقْتَرِحْ عُنْوَانًا مُنَاسِبًا لِلنَّصِّ:','حَقَائِقُ عَنِ الثُّعْبَانِ',['رِحْلَةٌ إِلَى الْبَحْرِ','الْفَرَاشَةُ الْجَمِيلَةُ'],'العنوان يعبّر عن موضوع النص كلّه.','snake','عنوان مناسب: الثعبان (أو: حقائق عن الثعبان).'),
+ F('لَيْسَ لِلثُّعْبَانِ:','أَرْجُلٌ',['فَمٌ','جِلْدٌ'],'«ليس له أرجل».','snake'),
+ F('كَيْفَ يَتَحَرَّكُ الثُّعْبَانُ؟','يَزْحَفُ عَلَى بَطْنِهِ',['يَمْشِي عَلَى أَرْبَعٍ','يَطِيرُ بِجَنَاحَيْهِ'],'«يزحف على بطنه بسرعة».','snake'),
+ F('الثُّعْبَانُ مِنَ الزَّوَاحِفِ ذَوَاتِ الدَّمِ:','الْبَارِدِ',['الْحَارِّ','الْأَحْمَرِ'],'«من الزواحف ذوات الدم البارد».','snake'),
+ F('مَاذَا يَسْتَطِيعُ الثُّعْبَانُ الصَّغِيرُ بَعْدَ أَنْ يَفْقِسَ؟','أَنْ يَجِدَ طَعَامَهُ وَيَلْدَغَ',['أَنْ يَنَامَ فَقَطْ','أَنْ يَطِيرَ'],'يجد طعامه بنفسه ويلدغ أيضًا.','snake'),
+ F('يَتَرَاوَحُ طُولُ الثَّعَابِينِ:','مِنْ بِضْعَةِ سَنْتِيمِتْرَاتٍ إِلَى بِضْعَةِ أَمْتَارٍ',['مِنْ مِتْرٍ إِلَى مِتْرَيْنِ فَقَطْ','أَكْثَرَ مِنْ مِئَةِ مِتْرٍ'],'ذُكر الطول في النص.','snake'),
+ F('جِلْدُ الثَّعَابِينِ مُغَطًّى:','بِالْحَرَاشِفِ',['بِالرِّيشِ','بِالصُّوفِ'],'«جلدها مغطّى بالحراشف».','snake'),
+ F('لِمَاذَا تُبَدِّلُ الثَّعَابِينُ جِلْدَهَا؟','لِيُسَاعِدَهَا عَلَى النُّمُوِّ',['لِتَطِيرَ','لِتَنَامَ'],'«مما يساعدها على النموّ».','snake'),
+ F('أَيْنَ تَعِيشُ الثَّعَابِينُ؟','عَلَى الْأَرْضِ وَفِي الْمَاءِ وَعَلَى الْأَشْجَارِ',['فِي الْمَاءِ فَقَطْ','عَلَى الْأَشْجَارِ فَقَطْ'],'تعيش في كل مكان.','snake'),
+ F('مُتَوَسِّطُ عُمْرِ الثَّعَابِينِ:','مِنْ ١٥ إِلَى ٢٥ سَنَةً',['مِنْ ٥ إِلَى ١٠ سَنَوَاتٍ','أَكْثَرُ مِنْ ٥٠ سَنَةً'],'«١٥ - ٢٥ سنة».','snake'),
+ F('كَيْفَ يَعْرِفُ الثُّعْبَانُ مَكَانَ فَرِيسَتِهِ فِي الظَّلَامِ؟','يُحِسُّ بِحَرَارَةِ جِسْمِهَا بِأَجْزَاءٍ حَسَّاسَةٍ فِي رَأْسِهِ',['يَرَاهَا بِوُضُوحٍ','يَسْمَعُهَا مِنْ بَعِيدٍ'],'يتحسّس الحرارة المنبعثة من جسم الفريسة.','snake'),
+ F('مَا مَعْنَى (فَرِيسَتِهِ)؟','الْحَيَوَانُ الَّذِي يَصْطَادُهُ',['مَكَانُ نَوْمِهِ','صَدِيقُهُ'],'الفريسة هي الحيوان الذي يصطاده الثعبان ليأكله.','snake'),
+ TF('يَبْتَلِعُ الثُّعْبَانُ طَعَامَهُ كَامِلًا',true,'تبتلعه كاملًا بين فكّين قويّين.','snake'),
+ TF('لِلثُّعْبَانِ أَرْجُلٌ قَوِيَّةٌ',false,'ليس له أرجل.','snake'),
+ TF('تُبَدِّلُ الثَّعَابِينُ جِلْدَهَا بَيْنَ فَتْرَةٍ وَأُخْرَى',true,'وهذا يساعدها على النموّ.','snake'),
+ TF('الثَّعَابِينُ تَعِيشُ فِي الْمَاءِ فَقَطْ',false,'تعيش على الأرض وفي الماء وعلى الأشجار.','snake'),
+ M('صِلِ الْكَلِمَةَ بِضِدِّهَا',[['وَاسِعٌ','ضَيِّقٌ'],['بَارِدٌ','حَارٌّ'],['صَغِيرٌ','كَبِيرٌ'],['مُظْلِمٌ','مُضِيءٌ']],'snake'),
+ F('أَيْنَ يَعِيشُ الْجَمَلُ؟','فِي الصَّحْرَاءِ',['فِي الْبَحْرِ','عَلَى الشَّجَرِ'],'«يعيش في الصحراء».','camel'),
+ F('مَاذَا يُخَزِّنُ الْجَمَلُ فِي سَنَامِهِ؟','الدُّهُونَ',['الْمَاءَ','الرَّمْلَ'],'«يخزّن فيه الدهون».','camel'),
+ F('لِمَاذَا يَصْبِرُ الْجَمَلُ عَلَى الْجُوعِ أَيَّامًا؟','لِأَنَّ سَنَامَهُ يُخَزِّنُ الدُّهُونَ',['لِأَنَّهُ صَغِيرٌ','لِأَنَّهُ يَنَامُ كَثِيرًا'],'بسبب الدهون المخزّنة في السنام.','camel','لأن سنامه يخزّن الدهون.'),
+ F('لِمَاذَا لَا تَغُوصُ خِفَافُ الْجَمَلِ فِي الرَّمْلِ؟','لِأَنَّهَا عَرِيضَةٌ',['لِأَنَّهَا صَغِيرَةٌ','لِأَنَّهَا حَادَّةٌ'],'«خفافه عريضة فلا تغوص في الرمل».','camel'),
+ F('مَاذَا تَفْعَلُ رُمُوشُ الْجَمَلِ؟','تَحْمِي عَيْنَيْهِ مِنَ الْغُبَارِ',['تُسَاعِدُهُ عَلَى الْجَرْيِ','تُخَزِّنُ الْمَاءَ'],'«رموش طويلة تحمي عينيه من الغبار».','camel'),
+ F('لِمَاذَا يُسَمَّى الْجَمَلُ سَفِينَةَ الصَّحْرَاءِ؟','لِأَنَّهُ يَسِيرُ فِي الصَّحْرَاءِ أَيَّامًا دُونَ أَنْ يَشْرَبَ',['لِأَنَّهُ يَسْبَحُ فِي الْبَحْرِ','لِأَنَّهُ يَرْكَبُ السَّفِينَةَ'],'يتحمّل الصحراء كما تتحمّل السفينة البحر.','camel','لأنه يسير في الصحراء أيامًا طويلة دون أن يشرب.'),
+ F('مُضَادُّ كَلِمَةِ (طَوِيلَةٌ):','قَصِيرَةٌ',['كَبِيرَةٌ','عَرِيضَةٌ'],'ضدّ طويلة: قصيرة.','camel'),
+ F('نَوْعُ النَّصِّ:','مَعْلُومَاتِيٌّ',['قِصَصِيٌّ','شِعْرِيٌّ'],'النص يعطي معلومات عن الجمل.','camel'),
+ F('عُنْوَانٌ مُنَاسِبٌ آخَرُ لِلنَّصِّ:','الْجَمَلُ فِي الصَّحْرَاءِ',['الْحُوتُ فِي الْبَحْرِ','الثُّعْبَانُ الزَّاحِفُ'],'العنوان يعبّر عن موضوع النص.','camel')
+];
+/* ================= ٢) الجملة الفعلية ================= */
+const VB=[
+ F('الْجُمْلَةُ الْفِعْلِيَّةُ تَبْدَأُ بِـ:','فِعْلٍ',['اسْمٍ','حَرْفٍ'],'الجملة الفعلية تبدأ بفعل، مثل: كَتَبَ الولدُ.'),
+ F('أَيُّ جُمْلَةٍ فِعْلِيَّةٌ؟','يَقْرَأُ سَالِمٌ الْقِصَّةَ',['سَالِمٌ مُجْتَهِدٌ','الْحَدِيقَةُ جَمِيلَةٌ'],'تبدأ بالفعل (يقرأ).'),
+ F('أَيُّ جُمْلَةٍ فِعْلِيَّةٌ؟','ذَهَبَتْ سَلْمَى إِلَى الْمَدْرَسَةِ',['سَلْمَى طَالِبَةٌ','الْمَدْرَسَةُ كَبِيرَةٌ'],'تبدأ بالفعل (ذهبت).'),
+ F('أَيُّ جُمْلَةٍ لَيْسَتْ فِعْلِيَّةً؟','الشَّمْسُ مُشْرِقَةٌ',['يَلْعَبُ الْأَطْفَالُ','رَسَمَ الْوَلَدُ لَوْحَةً'],'تبدأ باسم (الشمس)، فهي اسمية.'),
+ F('الْفِعْلُ كَلِمَةٌ تَدُلُّ عَلَى:','عَمَلٍ أَوْ حَدَثٍ',['مَكَانٍ','لَوْنٍ'],'مثل: كتب، يلعب، اقرأ.'),
+ F('الْفِعْلُ (كَتَبَ) يَدُلُّ عَلَى زَمَنٍ:','الْمَاضِي',['الْمُضَارِعِ','الْأَمْرِ'],'كتب = حدث وانتهى (ماضٍ).'),
+ F('الْفِعْلُ (يَكْتُبُ) يَدُلُّ عَلَى زَمَنٍ:','الْمُضَارِعِ',['الْمَاضِي','الْأَمْرِ'],'يكتب = يحدث الآن أو بعد قليل (مضارع).'),
+ F('الْفِعْلُ (اكْتُبْ) فِعْلُ:','أَمْرٍ',['مَاضٍ','مُضَارِعٍ'],'اكتب = طلب (أمر).'),
+ F('أَكْمِلْ بِفِعْلٍ مُنَاسِبٍ: ........ الطَّالِبُ الدَّرْسَ','كَتَبَ',['الْكِتَابُ','جَمِيلٌ'],'نكمل بفعل لتكون الجملة فعلية.'),
+ F('أَكْمِلْ بِفِعْلٍ مُنَاسِبٍ: ........ الْأَطْفَالُ فِي الْحَدِيقَةِ','يَلْعَبُ',['اللَّعِبُ','سَعِيدٌ'],'يلعب فعل مضارع.'),
+ TF('الْجُمْلَةُ (يُغَرِّدُ الطَّائِرُ) جُمْلَةٌ فِعْلِيَّةٌ',true,'تبدأ بالفعل (يغرّد).'),
+ TF('الْجُمْلَةُ (الطَّائِرُ يُغَرِّدُ) جُمْلَةٌ فِعْلِيَّةٌ',false,'تبدأ باسم (الطائر)، فهي اسمية.'),
+ TAP('اضْغَطْ عَلَى الْفِعْلِ:','كَتَبَ عَامِرٌ الدَّرْسَ',['كَتَبَ'],'الفعل: كتب.'),
+ TAP('اضْغَطْ عَلَى الْفِعْلِ:','يَلْعَبُ الطِّفْلُ فِي الْحَدِيقَةِ',['يَلْعَبُ'],'الفعل: يلعب.'),
+ TAP('اضْغَطْ عَلَى الْفِعْلِ:','أَكَلَتِ الْقِطَّةُ السَّمَكَةَ',['أَكَلَتِ'],'الفعل: أكلت.'),
+ TAP('اضْغَطْ عَلَى الْفِعْلِ:','رَجَعَ الْأَوْلَادُ مِنَ الْمَدْرَسَةِ',['رَجَعَ'],'الفعل: رجع.'),
+ TAP('اضْغَطْ عَلَى مَنْ قَامَ بِالْفِعْلِ (الْفَاعِلِ):','كَتَبَ عَامِرٌ الدَّرْسَ',['عَامِرٌ'],'الفاعل هو من قام بالفعل: عامر.'),
+ TAP('اضْغَطْ عَلَى مَنْ قَامَ بِالْفِعْلِ (الْفَاعِلِ):','سَقَى الْمُزَارِعُ الشَّجَرَةَ',['الْمُزَارِعُ'],'الفاعل: المزارع.'),
+ ORD('رَتِّبْ لِتَكُونَ جُمْلَةً فِعْلِيَّةً','ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ'),
+ ORD('رَتِّبْ لِتَكُونَ جُمْلَةً فِعْلِيَّةً','قَرَأَتْ سَلْمَى الْقِصَّةَ'),
+ SO('صَنِّفِ الْجُمَلَ: فِعْلِيَّةٌ أَمِ اسْمِيَّةٌ؟',['جُمْلَةٌ فِعْلِيَّةٌ','جُمْلَةٌ اسْمِيَّةٌ'],[['ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ',0],['الْجَوُّ جَمِيلٌ',1],['يَلْعَبُ الْأَطْفَالُ',0],['الشَّمْسُ مُشْرِقَةٌ',1],['كَتَبَتْ سَلْمَى الدَّرْسَ',0],['الْقِطَّةُ صَغِيرَةٌ',1],['رَسَمَ الْوَلَدُ لَوْحَةً',0],['عَامِرٌ نَشِيطٌ',1]],'الفعلية تبدأ بفعل، والاسمية تبدأ باسم.'),
+ SO('صَنِّفِ الْكَلِمَاتِ: فِعْلٌ أَمِ اسْمٌ؟',['فِعْلٌ','اسْمٌ'],[['كَتَبَ',0],['يَلْعَبُ',0],['اكْتُبْ',0],['كِتَابٌ',1],['حَدِيقَةٌ',1],['عَامِرٌ',1]],'الفعل يدل على عمل، والاسم اسم شخص أو شيء أو مكان.')
+];
+/* ================= ٣) المفرد والمثنى والجمع ================= */
+const T=[['كتاب','كتابان','كتب'],['صديق','صديقان','أصدقاء'],['مدرسة','مدرستان','مدارس'],['ولد','ولدان','أولاد'],['علبة','علبتان','علب'],['شجرة','شجرتان','أشجار'],['قلم','قلمان','أقلام'],['بنت','بنتان','بنات'],['طالب','طالبان','طلاب']];
+const N=['مفرد','مثنى','جمع'];const NE=['تدل على واحد','تدل على اثنين','تدل على ثلاثة فأكثر'];
+const tq=(i,f,t)=>F(`ما ${N[t]} كلمة (${T[i][f]})؟`,T[i][t],T[i].filter((_,k)=>k!=t),`${N[t]} (${T[i][f]}) هو: ${T[i][t]}`);
+const ty=(i,k)=>F(`ما نوع كلمة (${T[i][k]})؟`,N[k],N.filter((_,j)=>j!=k),`(${T[i][k]}) ${NE[k]}، فهي ${N[k]}.`);
+const NM=[ty(3,2),ty(1,1),ty(2,0),tq(0,2,0),tq(1,0,1),tq(5,0,2),tq(4,1,0),tq(3,0,1),tq(8,0,2),
+ F('ما مفرد (تلاميذ)؟','تلميذ',['تلميذان','تلميذات'],'مفرد (تلاميذ) هو تلميذ'),
+ F('ما مفرد (ناجحات)؟','ناجحة',['ناجحتان','ناجحون'],'مفرد (ناجحات) هو ناجحة'),
+ F('ما مفرد (الثَّعَابِينِ)؟','الثُّعْبَانُ',['الثُّعْبَانَانِ','الثَّعْبَانَاتُ'],'مفرد الثعابين: الثعبان.'),
+ F('ما مفرد (الْفِئْرَانِ)؟','الْفَأْرُ',['الْفَأْرَانِ','الْفَأْرَاتُ'],'مفرد الفئران: الفأر.'),
+ F('ما مفرد (الْأَرَانِبِ)؟','الْأَرْنَبُ',['الْأَرْنَبَانِ','الْأَرْنَبَاتُ'],'مفرد الأرانب: الأرنب.'),
+ F('ما مثنى (ثُعْبَانٌ)؟','ثُعْبَانَانِ',['ثَعَابِينُ','ثُعْبَانَاتٌ'],'المثنى يدل على اثنين وينتهي بـ (ان).'),
+ F('كَلِمَةُ (فَكَّيْنِ) فِي النَّصِّ:','مُثَنًّى',['مُفْرَدٌ','جَمْعٌ'],'(فكّين) تدل على فكّين اثنين، وتنتهي بـ (ين).','snake'),
+ F('كَلِمَةُ (الطُّيُورِ) فِي النَّصِّ:','جَمْعٌ',['مُفْرَدٌ','مُثَنًّى'],'الطيور تدل على ثلاثة فأكثر.','snake'),
+ F('ما جَمْعُ (طَائِرٍ)؟','طُيُورٌ',['طَائِرَانِ','طَائِرَةٌ'],'جمع طائر: طيور.'),
+ F('ما مثنى (مُعَلِّمَةٌ)؟','مُعَلِّمَتَانِ',['مُعَلِّمُونَ','مُعَلِّمَاتٌ'],'مثنى معلّمة: معلّمتان.'),
+ F('ما جَمْعُ (حَيَوَانٍ)؟','حَيَوَانَاتٌ',['حَيَوَانَانِ','حَيَوَانَةٌ'],'جمع حيوان: حيوانات.'),
+ TAP('اضْغَطْ عَلَى الْكَلِمَةِ الْمُثَنَّى:','رَأَيْتُ ثُعْبَانَيْنِ فِي الْحَدِيقَةِ',['ثُعْبَانَيْنِ'],'ثعبانَين = اثنان، فهي مثنى.'),
+ TAP('اضْغَطْ عَلَى كَلِمَاتِ الْجَمْعِ:','أَكَلَتِ الْقِطَطُ الْأَسْمَاكَ',['الْقِطَطُ','الْأَسْمَاكَ'],'القطط والأسماك جمع.'),
+ SO('صنّف الكلمات: ضع كل كلمة في مكانها',['مفرد','مثنى','جمع'],[['بنت',0],['قطة',0],['كتاب',0],['شجرتان',1],['قلمان',1],['ولدين',1],['زهور',2],['أطباء',2],['عصافير',2]],'المفرد واحد، والمثنى ينتهي بـ (ان) أو (ين)، والجمع ثلاثة فأكثر.'),
+ M('صِل المفرد بجمعه',[['كتاب','كتب'],['ولد','أولاد'],['شجرة','أشجار'],['بنت','بنات']])
+];
+/* ================= ٤) التنوين ================= */
+const W=[['سيف','سيفٌ','سيفٍ','سيفًا'],['جميل','جميلٌ','جميلٍ','جميلًا'],['حديقة','حديقةٌ','حديقةٍ','حديقةً'],['سماء','سماءٌ','سماءٍ','سماءً'],['معلم','معلمٌ','معلمٍ','معلمًا'],['عالم','عالمٌ','عالمٍ','عالمًا'],['صورة','صورةٌ','صورةٍ','صورةً'],['نوم','نومٌ','نومٍ','نومًا']];
+const TN=['بالضم','بالكسر','بالفتح'];
+const wq=(i,k)=>F(`أيّ كلمة منوّنة تنوينًا ${TN[k]}؟`,W[i][k+1],[1,2,3].filter(j=>j!=k+1).map(j=>W[i][j]),`تنوين ${TN[k]} في (${W[i][0]}): ${W[i][k+1]}`);
+const wt=(i,k)=>F(`ما نوع التنوين في (${W[i][k+1]})؟`,'تنوين '+TN[k],TN.filter((_,j)=>j!=k).map(x=>'تنوين '+x),`(${W[i][k+1]}) آخرها علامة تنوين ${TN[k]}.`);
+const TW=[wq(0,0),wq(1,1),wq(2,2),wq(3,2),wq(4,0),wq(5,1),wq(7,2),wt(6,2),wt(1,2),wt(4,1),wt(0,0),
+ F('كلمة (حديقة) تنتهي بتاء مربوطة. كيف ننوّنها بالفتح؟','حديقةً',['حديقةًا','حديقًا'],'مع التاء المربوطة نضع فتحتين فقط من غير ألف: حديقةً'),
+ F('كيف نكتب (ثعبان) بتنوين الفتح؟','ثعبانًا',['ثعبانٌ','ثعبانٍ'],'نضع فتحتين فوق النون وألفًا بعدها: ثعبانًا'),
+ F('كيف نكتب (حيوان) بتنوين الضم؟','حيوانٌ',['حيوانًا','حيوانٍ'],'تنوين الضم: ضمتان ـٌ'),
+ F('كيف نكتب (مكان) بتنوين الكسر؟','مكانٍ',['مكانٌ','مكانًا'],'تنوين الكسر: كسرتان ـٍ'),
+ F('ما نوع التنوين في (بسرعةٍ)؟','تنوين الكسر',['تنوين الضم','تنوين الفتح'],'الكسرتان تحت الحرف الأخير.'),
+ TAP('اضغط على الكلمات المنوّنة:','رَأَيْتُ ثُعْبَانًا كَبِيرًا فِي الْحَدِيقَةِ',['ثُعْبَانًا','كَبِيرًا'],'ثعبانًا وكبيرًا فيهما تنوين فتح.'),
+ TAP('اضغط على الكلمة المنوّنة:','الثُّعْبَانُ حَيَوَانٌ زَاحِفٌ',['حَيَوَانٌ','زَاحِفٌ'],'حيوانٌ وزاحفٌ فيهما تنوين ضم.'),
+ SO('ضع كل كلمة تحت نوع تنوينها',['تنوين بالضم','تنوين بالكسر','تنوين بالفتح'],[['سيفٌ',0],['معلمٌ',0],['نومٌ',0],['جميلٍ',1],['عالمٍ',1],['حديقةٍ',1],['مسجدًا',2],['سماءً',2],['صورةً',2]],'الضم ـٌ ، الكسر ـٍ ، الفتح ـً')
+];
+/* ================= ٥) اللام القمرية والشمسية ================= */
+const SW=[['الشَّمْسُ',1],['الطَّالِبُ',1],['النَّهْرُ',1],['الرَّجُلُ',1],['السَّمَكُ',1],['الدَّرْسُ',1],['الزَّهْرَةُ',1],['التُّفَّاحُ',1],['الثُّعْبَانُ',1],['النَّمْلُ',1],['الْقَمَرُ',0],['الْكِتَابُ',0],['الْبَابُ',0],['الْوَلَدُ',0],['الْجَمَلُ',0],['الْعِلْمُ',0],['الْفَرَاشَةُ',0],['الْيَدُ',0],['الْأَرْضُ',0],['الْمَاءُ',0]];
+const pick=(a,n)=>shuf(a).slice(0,n);
+const mk=(w,s)=>F(`اللام في كلمة (${w}) :`,s?'شمسية':'قمرية',[s?'قمرية':'شمسية'],s?'الحرف بعد اللام شمسي، فلا نلفظ اللام ونشدّد الحرف.':'الحرف بعد اللام قمري، فنلفظ اللام.');
+const LM=[
+ {t:'sort',q:'صنّف الكلمات: لام قمرية أم شمسية؟',b:['لام قمرية (تُنطق)','لام شمسية (لا تُنطق)'],items:[['الْقَمَرُ',0],['الْكِتَابُ',0],['الْبَابُ',0],['الْوَلَدُ',0],['الشَّمْسُ',1],['الطَّالِبُ',1],['النَّهْرُ',1],['الرَّجُلُ',1]],e:'قمرية: تُنطق اللام. شمسية: لا تُنطق ويُشدَّد الحرف بعدها.'},
+ {t:'sort',q:'كلمات من نص الثعبان: قمرية أم شمسية؟',b:['لام قمرية','لام شمسية'],items:[['الثُّعْبَانُ',1],['الطُّيُورُ',1],['الزَّوَاحِفُ',1],['الدَّمُ',1],['الْفِئْرَانُ',0],['الْأَرَانِبُ',0],['الْأَشْجَارُ',0],['الْمَاءُ',0],['الْحَرَارَةُ',0]],e:'ابحث عن الحرف بعد (ال).'},
+ {t:'sort',q:'صنّف الكلمات: لام قمرية أم شمسية؟',b:['لام قمرية','لام شمسية'],items:[['الْجَمَلُ',0],['الْعِلْمُ',0],['الْفَرَاشَةُ',0],['الْيَدُ',0],['الدَّرْسُ',1],['الزَّهْرَةُ',1],['التُّفَّاحُ',1],['السَّمَكُ',1]],e:'ابحث عن الحرف بعد (ال).'},
+ F('اللام القمرية:','تُنطق',['لا تُنطق','تُحذف من الكتابة'],'في (القمر) ننطق اللام: ألْ-قمر.'),
+ F('اللام الشمسية:','لا تُنطق ويُشدَّد الحرف بعدها',['تُنطق دائمًا','تُكتب بلا شدّة'],'في (الشمس) نقول: أش-شمس.'),
+ F('عدد الحروف الشمسية:','١٤ حرفًا',['٧ حروف','٢٨ حرفًا'],'الحروف ٢٨: ١٤ شمسية و١٤ قمرية.'),
+ F('أيّ حرف من الحروف الشمسية؟','س',['ب','ك','م'],'الشمسية: ت ث د ذ ر ز س ش ص ض ط ظ ل ن'),
+ F('أيّ حرف من الحروف الشمسية؟','ش',['ج','ع','ف'],'الشمسية: ت ث د ذ ر ز س ش ص ض ط ظ ل ن'),
+ F('أيّ حرف من الحروف القمرية؟','ك',['ش','ز','ن'],'القمرية: أ ب ج ح خ ع غ ف ق ك م ه و ي'),
+ F('أيّ حرف من الحروف القمرية؟','ب',['ت','د','ر'],'القمرية: أ ب ج ح خ ع غ ف ق ك م ه و ي'),
+ F('أيّ كلمة فيها لام قمرية؟','الْقَلَمُ',['الشَّجَرَةُ','النَّافِذَةُ','الصَّبِيُّ'],'القاف حرف قمري.'),
+ F('أيّ كلمة فيها لام شمسية؟','الطَّالِبَةُ',['الْمَدْرَسَةُ','الْكِتَابُ','الْجَدِيدُ'],'الطاء حرف شمسي.'),
+ mk('الْمَسْجِدُ',0),mk('الرَّسَّامُ',1),mk('الْعَيْنُ',0),mk('الصَّيَّادُ',1),mk('الْغُرْفَةُ',0),mk('الذِّئْبُ',1),mk('الْحَدِيقَةُ',0),mk('النَّحْلَةُ',1),
+ TAP('اضغط على الكلمات التي فيها لام شمسية:','الطَّالِبُ يَقْرَأُ الْكِتَابَ فِي الْمَكْتَبَةِ',['الطَّالِبُ'],'الطالب لام شمسية. الكتاب والمكتبة قمرية.'),
+ TAP('اضغط على الكلمات التي فيها لام شمسية:','ذَهَبَ الرَّجُلُ إِلَى السُّوقِ',['الرَّجُلُ','السُّوقِ'],'الرجل والسوق: الراء والسين حرفان شمسيان.'),
+ TAP('اضغط على الكلمات التي فيها لام قمرية:','أَحَبَّ الْوَلَدُ الْفَرَاشَةَ وَالزَّهْرَةَ',['الْوَلَدُ','الْفَرَاشَةَ'],'الولد والفراشة قمرية، أما الزهرة فشمسية.'),
+ TAP('اضغط على الكلمة التي فيها لام شمسية:','يَعِيشُ الثُّعْبَانُ عَلَى الْأَرْضِ',['الثُّعْبَانُ'],'الثاء شمسية، والهمزة في الأرض قمرية.')
+];
+/* ================= الدروس ================= */
+const LES=[
+ {id:'read',h:'فهم المقروء: نص خارجي',em:'📖',c:'#e8a000',hot:1,items:RD,cap:12,intro:[
+  {pass:'snake'},
+  {h:'كيف أجيب عن أسئلة النص؟ 💡',d:'١) أقرأ النص مرتين بهدوء<br>٢) أقرأ السؤال جيدًا<br>٣) أرجع إلى النص وأضع خطًّا تحت الجواب',x:'الجواب موجود في النص'},
+  {h:'أنواع الأسئلة',d:'اختيار من متعدد • لماذا؟ (أعلّل) • ضدّ الكلمة • مرادف الكلمة • نوع النص • اقتراح عنوان',x:'ضدّ واسعًا: ضيّقًا • مرادف تبدّل: تغيّر'},
+  {h:'نوع النص 📝',d:'<b>معلوماتي</b>: يعطينا معلومات عن شيء (مثل الثعبان)<br><b>قصصي</b>: فيه شخصيات وأحداث<br><b>شعري</b>: أبيات شعر',x:'الثعبان ← نص معلوماتي'},
+  {h:'عنوان مناسب',d:'العنوان كلمة أو جملة قصيرة تعبّر عن موضوع النص كلّه',x:'حقائق عن الثعبان'},
+  {h:'تدرّب على نص آخر 🐪',d:'في التدريب أسئلة على نص ثانٍ جديد (الجمل). يساعدك في أي نص خارجي يأتيك',x:'اقرأ ثم أجب'}]},
+ {id:'verb',h:'الجملة الفعلية',em:'🏃',c:'#0f8b8d',hot:1,items:VB,cap:14,intro:[
+  {h:'ما الفعل؟',d:'كلمة تدلّ على <b>عمل</b> أو حدث في زمن',x:'كَتَبَ • يَلْعَبُ • اكْتُبْ'},
+  {h:'ثلاثة أزمنة للفعل',d:'<b>ماضٍ</b>: كَتَبَ (حدث وانتهى)<br><b>مضارع</b>: يَكْتُبُ (الآن)<br><b>أمر</b>: اكْتُبْ (طلب)',x:'كتب • يكتب • اكتب'},
+  {h:'الجملة الفعلية',d:'تبدأ <b>بفعل</b> ثم من قام بالفعل (الفاعل)',x:'كَتَبَ عَامِرٌ الدَّرْسَ'},
+  {h:'الجملة الاسمية للمقارنة',d:'تبدأ <b>باسم</b>',x:'عَامِرٌ نَشِيطٌ'},
+  {h:'حيلة 🔍',d:'أنظر إلى أول كلمة: فعل ← فعلية • اسم ← اسمية',x:'يَلْعَبُ الطِّفْلُ ← فعلية'}]},
+ {id:'num',h:'المفرد والمثنى والجمع',em:'✏️',c:'#7b4fc4',hot:1,items:NM,cap:14,intro:[
+  {h:'المفرد',d:'يدلّ على واحد أو واحدة',x:'قلمٌ ✏️ — طالبٌ — كتابٌ'},
+  {h:'المثنى',d:'يدلّ على اثنين أو اثنتين، وينتهي بـ (ـان) أو (ـين)',x:'قلمانِ ✏️✏️ — طالبانِ'},
+  {h:'الجمع',d:'يدلّ على ثلاثة فأكثر',x:'أقلامٌ ✏️✏️✏️ — كتبٌ'},
+  {h:'أتذكّر 💡',d:'المفرد: واحد • المثنى: اثنان • الجمع: ثلاثة فأكثر',x:'ثعبان ← ثعبانان ← ثعابين'}]},
+ {id:'tan',h:'الإملاء: التنوين',em:'🔤',c:'#d6457a',hot:1,items:TW,cap:14,intro:[
+  {h:'ما هو التنوين؟',d:'نون ساكنة تُنطق في آخر الاسم ولا تُكتب',x:'مسجدٌ — مسجدٍ — مسجدًا'},
+  {h:'ثلاثة أنواع',d:'بالضم ـٌ  •  بالكسر ـٍ  •  بالفتح ـً',x:'سيفٌ — سيفٍ — سيفًا'},
+  {h:'انتبه! 👀',d:'التاء المربوطة (ة) والهمزة: نضع فتحتين من غير ألف',x:'حديقةً — سماءً'},
+  {h:'ثعبانًا أم ثعبانٌ؟',d:'التنوين بالفتح على الحرف الأخير ثم نضيف ألفًا (إلا مع ة والهمزة)',x:'ثعبانًا • كبيرًا'}]},
+ {id:'moon',h:'اللام القمرية والشمسية',em:'🌙',c:'#1f78c1',hot:1,items:LM,cap:14,intro:[
+  {h:'اللام القمرية 🌙',d:'نلفظ اللام في (ال) إذا جاء بعدها حرف قمري',x:'الْقَمَرُ • الْكِتَابُ • الْبَابُ'},
+  {h:'اللام الشمسية ☀️',d:'لا نلفظ اللام، ونشدّد الحرف الذي بعدها',x:'الشَّمْسُ • الطَّالِبُ • النَّهْرُ'},
+  {h:'الحروف القمرية (١٤)',d:'أ ب ج ح خ ع غ ف ق ك م ه و ي<br>تُحفظ في جملة: <b>ابغِ حجّك وخَفْ عقيمَه</b>',x:'🌙 قمرية'},
+  {h:'الحروف الشمسية (١٤)',d:'ت ث د ذ ر ز س ش ص ض ط ظ ل ن<br>تُحفظ في جملة: <b>طِبْ ثمّ صِلْ رحمًا تفُزْ ضيفًا ذا نعمةٍ دَعْ سوءَ ظنٍّ زُرْ شريفًا للكرم</b>',x:'☀️ شمسية'},
+  {h:'حيلة 🔍',d:'أنظر إلى الحرف بعد (ال): هل هو من الشمسية؟ إن كان عليه شدّة فاللام شمسية',x:'الثُّعْبَانُ ← الثاء شمسية'}]}
+];
+
+/* ---------- واجهة ---------- */
+let V={v:'home'};
+const pct=()=>Math.round(LES.filter(l=>S.stars[l.id]>0).length/LES.length*100);
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(3-(n||0));
+function passHTML(key){return P[key].x}
+function home(){
+ const k=rank();
+ app.innerHTML=`<div class="card"><div class="top"><div class="hello">أهلًا يا عامر 👋</div><span class="rank">${k.r}</span></div>
+ <div class="bar"><i style="width:${pct()}%"></i></div>
+ <div class="small">النقاط: ${S.pts}${k.n?` • باقي ${k.n[0]-S.pts} نقطة للرتبة «${k.n[1]}»`:' • أنت في أعلى رتبة!'} • دروس مكتملة: ${LES.filter(l=>S.stars[l.id]>0).length} من ${LES.length}</div></div>
+ <div class="card" style="background:#fff4d6;border-color:#f5a623"><b>⭐ اختبار الأربعاء ٩/١٢:</b> فهم المقروء (نص خارجي) • الجملة الفعلية • المفرد والمثنى والجمع • التنوين • اللام القمرية والشمسية. ابدأ بالدروس الملوّنة، وفي النهاية جرّب الاختبار الشامل!</div>
+ <h3>اختر درسًا للتدريب</h3><div class="grid">${LES.map(l=>`<button class="lc ${l.hot?'hot':''}" style="--c:${l.c}" data-a="open" data-i="${l.id}"><span class="em">${l.em}</span><b>${l.h}</b>${l.hot?'<span class="flag">مهم للاختبار</span> ':''}<span class="st">${stars(S.stars[l.id])}</span></button>`).join('')}
+ <button class="lc" style="--c:#222" data-a="exam"><span class="em">🏁</span><b>الاختبار الشامل</b><span class="small">٢٥ سؤالًا مختلطًا</span></button></div>`;
+}
+function openL(id){const l=LES.find(x=>x.id==id);V={v:'learn',l,s:0};learn()}
+function learn(){
+ const l=V.l,cs=l.intro,c=cs[V.s],last=V.s==cs.length-1;
+ let body;
+ if(c.pass){body=`<h2>${P[c.pass].h}</h2><div class="pass">${passHTML(c.pass)}</div><button class="btn alt" data-a="say" data-k="${c.pass}">🔊 استمع</button><div class="small">اقرأ النص مرتين بهدوء، ثم تدرّب على الأسئلة.</div>`}
+ else body=`<h2>${c.h}</h2><div style="font-size:1.25rem">${c.d}</div><div class="ex">${c.x}</div>`;
+ app.innerHTML=`<div class="nav"><button class="link" data-a="home">← الرئيسية</button><span class="tag">${l.h}</span></div><div class="card">${body}</div>
+ <div>${V.s>0?'<button class="btn alt" data-a="prev">السابق</button>':''}${last?'<button class="btn" data-a="start">ابدأ التدريب ✏️</button>':'<button class="btn" data-a="next">التالي</button>'}</div>`;
+}
+function startQuiz(items,mode,l){V={v:'quiz',l,mode,items,i:0,ok:0,wrong:[],st:null};quiz()}
+function passBox(it){if(!it.p)return '';const p=P[it.p];return `<details class="pp" open><summary>📖 اقرأ: ${p.h}</summary><div class="pass">${passHTML(it.p)}</div></details>`}
+function quiz(){
+ const it=V.items[V.i],n=V.items.length;
+ const head=`<div class="nav"><button class="link" data-a="home">← خروج</button><span class="tag">سؤال ${ar(V.i+1)} من ${ar(n)}</span></div><div class="bar"><i style="width:${V.i/n*100}%"></i></div>`;
+ V.st={done:false};
+ if(it.t=='mcq'){V.st.o=shuf(it.o);
+  app.innerHTML=`${head}<div class="card">${passBox(it)}<div class="q">${it.q}</div>${V.st.o.map((o,j)=>`<button class="opt" data-a="ans" data-j="${j}">${o}</button>`).join('')}<div id="fb"></div></div>`}
+ else if(it.t=='sort'){V.st.pool=shuf(it.items.map((_,i)=>i));V.st.pl={};V.st.sel=null;V.st.mis=false;sortR(head)}
+ else if(it.t=='tap'){V.st.sel=new Set();tapR(head)}
+ else if(it.t=='ord'){V.st.pool=shuf(it.words.map((_,i)=>i));V.st.an=[];V.st.mis=false;ordR(head)}
+ else{V.st.L=shuf(it.pairs.map((_,i)=>i));V.st.R=shuf(it.pairs.map((_,i)=>i));V.st.dn=new Set();V.st.sel=null;V.st.mis=false;V.st.bad=null;matchR(head)}
+ window.scrollTo(0,0);
+}
+function fin(correct,msg){
+ const it=V.items[V.i];
+ if(correct){V.ok++;if(V.mode!='retry'){S.pts+=10;save()}}else V.wrong.push(it);
+ const fb=$('#fb');
+ let h=`<div class="fb ${correct?'ok':'no'}">${correct?'✅ أحسنت! +10 نقاط':'❌ '+msg}`;
+ if(!correct&&it.e&&it.t!='tap')h+=`<br><span class="small" style="color:inherit">${it.e}</span>`;
+ if(it.t=='tap')h+=`<br><span class="small" style="color:inherit">${it.e}</span>`;
+ h+='</div>';
+ if(it.m)h+=`<div class="fb model">📝 اكتب في ورقتك: ${it.m}</div>`;
+ h+=`<button class="btn" data-a="nextq">${V.i==V.items.length-1?'النتيجة 🎉':'التالي'}</button>`;
+ fb.innerHTML=h;
+}
+function ans(j){
+ if(V.st.done)return;V.st.done=true;const it=V.items[V.i],pick=V.st.o[j];
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(V.st.o[k]==it.a)b.classList.add('ok');else if(k==j)b.classList.add('no')});
+ fin(pick==it.a,`الإجابة الصحيحة: ${it.a}`);
+}
+function tapR(head){
+ const it=V.items[V.i],s=V.st,done=s.done;
+ const chips=it.words.map((w,i)=>{let c='';const sel=s.sel.has(i),g=it.need.has(i);
+  if(done){if(sel&&g)c='ok';else if(sel&&!g)c='bad';else if(!sel&&g)c='miss'}else if(sel)c='sel';
+  return `<button class="chip ${c}" data-a="tpick" data-i="${i}">${w}</button>`}).join('');
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط على الكلمة (أو الكلمات) المطلوبة ثم اضغط «تحقّق».</div><div class="pass tapv">${chips}</div>
+ ${done?'':`<button class="btn" data-a="tcheck" ${s.sel.size?'':'disabled'}>تحقّق ✔</button>`}<div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function tapCheck(){
+ const it=V.items[V.i],s=V.st;if(s.done)return;s.done=true;
+ const need=it.need;
+ const ok=need.size==s.sel.size&&[...need].every(i=>s.sel.has(i));
+ tapR();
+ fin(ok,'الأخضر: صحيح • البرتقالي: كلمة مطلوبة نسيتها • الأحمر: كلمة خاطئة');
+}
+function ordR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط الكلمات بالترتيب الصحيح لتكوين الجملة. اضغط كلمة في الأعلى لإرجاعها.</div>
+ <div class="pass ordline">${s.an.map(i=>`<button class="chip v" data-a="oback" data-i="${i}">${it.words[i]}</button>`).join('')||'<span class="small">...</span>'}</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip v" data-a="opick" data-i="${i}">${it.words[i]}</button>`).join('')}</div>
+ <button class="btn" data-a="ocheck" ${s.pool.length||s.done?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function sortR(head){
+ const it=V.items[V.i],s=V.st;
+ const cont=`<div class="q">${it.q}</div><div class="small">اضغط على الكلمة ثم اضغط على المكان الصحيح</div>
+ <div class="chips">${s.pool.map(i=>`<button class="chip ${s.sel===i?'sel':''} ${s.bad&&s.bad.includes(i)?'bad':''}" data-a="spick" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div>
+ ${it.b.map((b,bi)=>`<div class="bk" data-a="sput" data-b="${bi}"><h4>${b}</h4><div class="chips" style="min-height:30px;margin:0">${Object.keys(s.pl).filter(i=>s.pl[i]==bi).map(i=>`<button class="chip" data-a="sback" data-i="${i}">${it.items[i][0]}</button>`).join('')}</div></div>`).join('')}
+ <button class="btn" data-a="scheck" ${s.pool.length||s.done?'disabled':''}>تحقّق ✔</button><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function matchR(head){
+ const it=V.items[V.i],s=V.st;
+ const btn=(side,i,txt)=>`<button class="chip ${s.dn.has(i)?'ok':''} ${s.sel&&s.sel.s==side&&s.sel.i==i?'sel':''} ${s.bad&&s.bad[side]==i?'bad':''}" data-a="mpick" data-s="${side}" data-i="${i}" style="margin:4px 0">${txt}</button>`;
+ const cont=`${passBox(it)}<div class="q">${it.q}</div><div class="small">اضغط كلمة من اليمين ثم معناها من اليسار</div><div class="mt"><div>${s.L.map(i=>btn('L',i,it.pairs[i][0])).join('')}</div><div>${s.R.map(i=>btn('R',i,it.pairs[i][1])).join('')}</div></div><div id="fb"></div>`;
+ if(head)app.innerHTML=`${head}<div class="card">${cont}</div>`;else $('.card').innerHTML=cont;
+}
+function result(){
+ const n=V.items.length,p=V.ok/n,st=p>=.9?3:p>=.7?2:p>=.4?1:0;
+ if(V.mode=='lesson'){const id=V.l.id;if(st>(S.stars[id]||0))S.stars[id]=st;save()}
+ const w=V.wrong.length;
+ app.innerHTML=`<div class="card"><div class="big">${st==3?'🏆':st==2?'🌟':st==1?'👍':'💪'}</div><h2 style="text-align:center">${st==3?'ممتاز يا بطل!':st==2?'أحسنت!':st==1?'بداية جيدة':'حاول مرة أخرى'}</h2><div class="ex">${ar(V.ok)} من ${ar(n)}</div><div class="st" style="text-align:center;font-size:2rem">${stars(st)}</div>
+ <div style="text-align:center">${w?'<button class="btn" data-a="retry">أعد الأسئلة التي أخطأت فيها</button>':''}<button class="btn alt" data-a="again">أعد من البداية</button><button class="btn alt" data-a="home">الرئيسية</button></div></div>`;
+}
+function examItems(){
+ let out=[];LES.forEach(l=>{const m=l.items.filter(i=>i.t!='match'&&i.t!='sort');const s=l.items.filter(i=>i.t=='sort'||i.t=='match');out=out.concat(shuf(m).slice(0,4),shuf(s).slice(0,1))});
+ return shuf(out);
+}
+function exam(){startQuiz(examItems(),'exam',{id:'exam',h:'الاختبار الشامل'})}
+const lessonItems=l=>shuf(l.items.slice()).slice(0,l.cap||999);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='home'){V={v:'home'};home()}
+ else if(a=='open')openL(b.dataset.i);
+ else if(a=='next'){V.s++;learn()}else if(a=='prev'){V.s--;learn()}
+ else if(a=='start')startQuiz(lessonItems(V.l),'lesson',V.l);
+ else if(a=='exam')exam();
+ else if(a=='say'){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(P[b.dataset.k].x);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+ else if(a=='ans')ans(+b.dataset.j);
+ else if(a=='nextq'){if(V.i==V.items.length-1)result();else{V.i++;quiz()}}
+ else if(a=='retry'){startQuiz(V.wrong.slice(),'retry',V.l)}
+ else if(a=='again'){if(V.mode=='exam')exam();else startQuiz(lessonItems(V.l),'lesson',V.l)}
+ else if(a=='tpick'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel.has(i))s.sel.delete(i);else s.sel.add(i);tapR()}
+ else if(a=='tcheck'){if(V.st.sel.size)tapCheck()}
+ else if(a=='tnone'){V.st.sel=new Set();tapCheck()}
+ else if(a=='opick'){const s=V.st;if(s.done)return;const i=+b.dataset.i;s.pool=s.pool.filter(x=>x!=i);s.an.push(i);ordR()}
+ else if(a=='oback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;s.an=s.an.filter(x=>x!=i);s.pool.push(i);ordR()}
+ else if(a=='ocheck'){const s=V.st,it=V.items[V.i];if(s.done)return;
+  if(s.an.map(i=>it.words[i]).join(' ')==it.words.join(' ')){s.done=true;ordR();fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;s.pool=shuf(it.words.map((_,i)=>i));s.an=[];ordR();$('#fb').innerHTML='<div class="fb no">❌ الترتيب غير صحيح، حاول مرة أخرى</div>'}}
+ else if(a=='spick'){const s=V.st;s.bad=null;s.sel=s.sel==+b.dataset.i?null:+b.dataset.i;sortR()}
+ else if(a=='sput'){const s=V.st;if(s.sel==null||s.done)return;s.pl[s.sel]=+b.dataset.b;s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR()}
+ else if(a=='sback'){const s=V.st;if(s.done)return;const i=+b.dataset.i;if(s.sel!=null){s.pl[s.sel]=s.pl[i];s.pool=s.pool.filter(x=>x!=s.sel);s.sel=null;s.bad=null;sortR();return}delete s.pl[i];s.pool.push(i);s.bad=null;sortR()}
+ else if(a=='scheck'){const s=V.st,it=V.items[V.i];if(s.done)return;const bad=Object.keys(s.pl).filter(i=>s.pl[i]!=it.items[i][1]).map(Number);
+  if(!bad.length){s.done=true;sortR();fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;bad.forEach(i=>{delete s.pl[i];s.pool.push(i)});s.bad=bad;sortR();$('#fb').innerHTML='<div class="fb no">❌ الكلمات الحمراء في مكان غير صحيح، حاول مرة أخرى</div>'}}
+ else if(a=='mpick'){const s=V.st,it=V.items[V.i],side=b.dataset.s,i=+b.dataset.i;if(s.dn.has(i))return;s.bad=null;
+  if(!s.sel||s.sel.s==side){s.sel={s:side,i};matchR();return}
+  const L=side=='L'?i:s.sel.i,R=side=='R'?i:s.sel.i;s.sel=null;
+  if(L==R){s.dn.add(L);matchR();if(s.dn.size==it.pairs.length)fin(!s.mis,'أحسنت، لكن كانت هناك أخطاء في المحاولة الأولى')}
+  else{s.mis=true;s.bad={L,R};matchR()}}
+});
+home();
+window.__app={LES,P,get V(){return V},examItems};
+
+</script></body></html>
