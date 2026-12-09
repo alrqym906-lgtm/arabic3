@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة عامر – رياضيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef7ff;--ink:#1f2d4a;--mut:#62708c;--card:#fff;--line:#cfe0f3;--pri:#1565c0;--ok:#1e9e5a;--bad:#d64545;--gold:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 Tajawal,system-ui,sans-serif;padding:14px max(14px,env(safe-area-inset-left)) 40px}
+#app{max-width:640px;margin:auto}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.3rem;margin:.2em 0}
+.btn{display:block;width:100%;background:var(--pri);color:#fff;border:0;border-radius:16px;padding:12px;font:inherit;font-weight:800;cursor:pointer;margin:8px 0;box-shadow:0 4px 0 #0b4a8c}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri);box-shadow:none}
+.opt{display:block;width:100%;text-align:center;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-weight:800;font-size:1.25rem;margin:8px 0;cursor:pointer}
+.opt.good{background:#e0f6e9;border-color:var(--ok);color:var(--ok)}.opt.bad{background:#fde6e6;border-color:var(--bad);color:var(--bad)}
+.bar{height:14px;background:#dbe8f6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pri));transition:width .3s}
+.q{font-size:1.35rem;font-weight:800;margin:8px 0}
+.fb{border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700}.fb.ok{background:#e0f6e9;color:#14703f}.fb.no{background:#fde6e6;color:#a32d2d}
+table{width:100%;border-collapse:collapse;font-size:1rem}td,th{border:2px solid var(--line);padding:5px;text-align:center}th{background:#e6f0fb}
+.big{font-size:3rem;text-align:center}.small{font-size:.9rem;color:var(--mut)}
+.pill{display:inline-block;background:#fff3d1;border-radius:99px;padding:0 12px;font-weight:700;font-size:.95rem}
+.sec{display:flex;gap:10px;align-items:center;width:100%;text-align:right;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px;margin:8px 0;font:inherit;cursor:pointer}
+.sec b{flex:1}.sec .e{font-size:1.8rem}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const AR='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=(q,a,w,e)=>({q,a:String(a),w:w.map(String),e});
+const N=(q,a,w,e)=>Q(q,ar(a),w.map(ar),e);
+const CH=['أحسنت يا عامر! 🌟','بطل! 🏆','ممتاز! 💪','ذكي جدًا ⭐','يا سلام! 🔥','صح! أنا فخور بك 💚'];
+const OO=['لا بأس يا عامر، الخطأ يعلّمنا 🌱','قريب! اقرأ التفسير 👀','حاول مرة ثانية وستتقنها 💡'];
+const SEC=[
+{id:'a',h:'الأشكال ثنائية الأبعاد',e:'🔺',sum:`<table><tr><th>الشكل</th><th>أضلاع</th><th>رؤوس</th><th>زوايا قائمة</th></tr>
+<tr><td>مثلث</td><td>٣</td><td>٣</td><td>٠ أو ١</td></tr><tr><td>مربع</td><td>٤</td><td>٤</td><td>٤</td></tr><tr><td>مستطيل</td><td>٤</td><td>٤</td><td>٤</td></tr><tr><td>خماسي</td><td>٥</td><td>٥</td><td>٠</td></tr><tr><td>سداسي</td><td>٦</td><td>٦</td><td>٠</td></tr><tr><td>دائرة</td><td>٠</td><td>٠</td><td>٠</td></tr></table><p class="small">عدد الأضلاع = عدد الرؤوس دائمًا.</p>`,
+ qs:[N('كم ضلعًا للمثلث؟',3,[4,5,2],'المثلث له ٣ أضلاع.'),N('كم رأسًا للمربع؟',4,[3,5,0],'المربع له ٤ رؤوس.'),N('كم زاوية قائمة في المربع؟',4,[2,3,0],'كل زوايا المربع الأربع قائمة.'),N('كم زاوية قائمة في المستطيل؟',4,[2,3,0],'المستطيل كل زواياه قائمة.'),N('كم ضلعًا للشكل الخماسي؟',5,[4,6,3],'خماسي = ٥ أضلاع.'),N('كم رأسًا للشكل السداسي؟',6,[5,8,4],'سداسي = ٦ رؤوس.'),N('كم ضلعًا للدائرة؟',0,[1,2,4],'الدائرة ليس لها أضلاع ولا رؤوس.'),Q('الشكل الذي له ٤ أضلاع و٤ زوايا قائمة وكل أضلاعه متساوية:','المربع',['المثلث','الدائرة'],'المربع أضلاعه الأربعة متساوية.'),Q('الشكل الذي له ٣ رؤوس:','المثلث',['المربع','السداسي'],'المثلث ٣ رؤوس و٣ أضلاع.'),Q('عدد الأضلاع يساوي عدد الرؤوس:','صح ✔',['خطأ ✘'],'في كل شكل مغلق عدد الأضلاع = عدد الرؤوس.')]},
+{id:'b',h:'الأشكال ثلاثية الأبعاد',e:'🧊',sum:`<table><tr><th>المجسم</th><th>أوجه</th><th>رؤوس</th><th>شكل الأوجه</th></tr>
+<tr><td>مكعب</td><td>٦</td><td>٨</td><td>٦ مربعات</td></tr><tr><td>متوازي مستطيلات</td><td>٦</td><td>٨</td><td>٦ مستطيلات</td></tr><tr><td>منشور ثلاثي</td><td>٥</td><td>٦</td><td>٢ مثلث + ٣ مستطيل</td></tr><tr><td>منشور خماسي</td><td>٧</td><td>١٠</td><td>٢ خماسي + ٥ مستطيل</td></tr><tr><td>هرم رباعي</td><td>٥</td><td>٥</td><td>١ مربع + ٤ مثلث</td></tr><tr><td>هرم ثلاثي</td><td>٤</td><td>٤</td><td>٤ مثلثات</td></tr><tr><td>أسطوانة</td><td>٢ مسطحان</td><td>٠</td><td>دائرتان + سطح منحنٍ</td></tr><tr><td>مخروط</td><td>١ مسطح</td><td>١</td><td>دائرة + سطح منحنٍ</td></tr><tr><td>كرة</td><td>٠</td><td>٠</td><td>سطح منحنٍ</td></tr></table>
+<p class="small">المنشور: وجهاه القاعدتان + أوجه مستطيلة. الهرم: قاعدة + أوجه مثلثة.</p>`,
+ qs:[N('كم وجهًا للمكعب؟',6,[4,8,12],'للمكعب ٦ أوجه مربعة.'),N('كم رأسًا للمكعب؟',8,[6,4,12],'للمكعب ٨ رؤوس.'),N('كم رأسًا للأسطوانة؟',0,[1,2,3],'الأسطوانة ليس لها رؤوس.'),N('كم رأسًا للمخروط؟',1,[0,2,3],'للمخروط رأس واحد في القمة.'),N('كم رأسًا للكرة؟',0,[1,2,8],'الكرة ليس لها رؤوس ولا أوجه مسطحة.'),N('كم وجهًا للهرم الرباعي؟',5,[4,6,8],'قاعدة مربعة + ٤ مثلثات = ٥.'),N('كم وجهًا للهرم الثلاثي؟',4,[3,5,6],'الهرم الثلاثي ٤ أوجه كلها مثلثات.'),N('كم وجهًا للمنشور الثلاثي؟',5,[3,4,6],'مثلثان + ٣ مستطيلات = ٥.'),N('كم رأسًا للمنشور الثلاثي؟',6,[3,5,8],'٣ رؤوس في كل قاعدة = ٦.'),N('كم مثلثًا في الهرم الرباعي؟',4,[1,2,5],'الأوجه الجانبية ٤ مثلثات.'),N('كم مربعًا في الهرم الرباعي؟',1,[0,2,4],'قاعدته مربع واحد.'),N('كم مستطيلًا في المنشور الخماسي؟',5,[2,3,7],'الأوجه الجانبية ٥ مستطيلات، والقاعدتان خماسيتان.'),N('كم وجهًا للمنشور الخماسي؟',7,[5,6,10],'٥ مستطيلات + قاعدتان = ٧.'),N('كم مستطيلًا في المنشور الثلاثي؟',3,[2,4,5],'٣ مستطيلات + مثلثان.'),Q('أوجه الهرم الجانبية تكون:','مثلثات',['مربعات','مستطيلات'],'الهرم: قاعدة + مثلثات.'),Q('أوجه المنشور الجانبية تكون:','مستطيلات',['مثلثات','دوائر'],'المنشور: قاعدتان + مستطيلات.'),Q('المجسم الذي له وجه دائري واحد ورأس واحد:','المخروط',['الأسطوانة','الكرة'],'المخروط.'),Q('المجسم الذي ليس له رؤوس ولا أوجه مسطحة:','الكرة',['المكعب','المخروط'],'الكرة.')]},
+{id:'c',h:'الضعف والنصف',e:'➗',sum:`<p>🔹 <b>الضعف</b> = العدد × ٢ (نجمعه مع نفسه)</p><p>🔹 <b>النصف</b> = العدد ÷ ٢ (نقسمه لقسمين)</p><p>🔁 الضعف والنصف عكس بعض:<br>ضعف ٦ = ١٢ ← ونصف ١٢ = ٦</p><p>إذا قالوا «ضعف العدد ١٨» فالعدد = نصف ١٨ = <b>٩</b></p>`,
+ qs:[N('ضعف العدد ٦ يساوي:',12,[8,3,16],'٦ + ٦ = ١٢.'),N('ضعف العدد ٩ يساوي:',18,[11,81,12],'٩ + ٩ = ١٨.'),N('ضعف العدد ٢٥ يساوي:',50,[27,30,45],'٢٥ + ٢٥ = ٥٠.'),N('نصف العدد ١٤ يساوي:',7,[28,12,4],'١٤ ÷ ٢ = ٧.'),N('نصف العدد ٢٠ يساوي:',10,[40,5,18],'٢٠ ÷ ٢ = ١٠.'),N('نصف العدد ٥٠ يساوي:',25,[100,20,52],'٥٠ ÷ ٢ = ٢٥.'),N('ضعف عدد يساوي ١٨. ما العدد؟',9,[36,16,20],'العدد هو نصف ١٨ = ٩.'),N('ضعف عدد يساوي ٣٠. ما العدد؟',15,[60,28,10],'نصف ٣٠ = ١٥.'),N('ضعف عدد يساوي ١٠. ما العدد؟',5,[20,8,2],'نصف ١٠ = ٥.'),N('نصف عدد يساوي ٨. ما العدد؟',16,[4,6,10],'العدد ضعف ٨ = ١٦.'),N('اشترى عامر ١٢ حلوى، وأخوه اشترى نصفها. كم اشترى أخوه؟',6,[24,4,10],'نصف ١٢ = ٦.'),N('عند سالم ٧ كرات، وعند علي ضعفها. كم كرة عند علي؟',14,[3,9,49],'٧ + ٧ = ١٤.'),Q('العلاقة بين الضعف والنصف:','عكس بعضهما',['نفس الشيء','لا علاقة'],'الضعف نضرب ٢، والنصف نقسم ٢.')]},
+{id:'d',h:'الضرب في ١٠',e:'✖️',sum:`<p>🔹 الضرب <b>تبادلي</b>: ٢ × ٧ = ٧ × ٢ (نفس الناتج)</p><p>🔹 الضرب في ١٠: نضيف <b>صفرًا</b> على يمين العدد</p><p>٧٢ × ١٠ = <b>٧٢٠</b><br>٤ × ١٠ = <b>٤٠</b><br>٣٨ × ١٠ = <b>٣٨٠</b></p>`,
+ qs:[N('٧ × ١٠ =',70,[17,7,700],'نضيف صفرًا: ٧٠.'),N('٤٥ × ١٠ =',450,[45,405,4500],'٤٥ ← ٤٥٠.'),N('٧٢ × ١٠ =',720,[702,72,7200],'نضيف صفرًا: ٧٢٠.'),N('٣٨ × ١٠ =',380,[38,308,3800],'٣٨ ← ٣٨٠.'),N('١٠ × ٦ =',60,[16,600,106],'الضرب تبادلي: ٦ × ١٠ = ٦٠.'),N('٢ × ٧ = ٧ × ؟',2,[14,9,5],'الضرب تبادلي: ٢ × ٧ = ٧ × ٢.'),N('٥ × ٩ = ؟ × ٥',9,[45,4,14],'نبدّل مكاني العددين.'),Q('٣ × ٨ = ٨ × ٣ هذه الجملة:','صحيحة ✔',['خاطئة ✘'],'الضرب تبادلي، الناتج ٢٤ للاثنين.'),N('٨٠ ÷ ١٠ =',8,[80,800,18],'نشيل صفرًا من اليمين.'),N('٩ × ١٠ =',90,[19,900,99],'٩ ← ٩٠.'),N('عند عامر ٦ علب في كل علبة ١٠ أقلام. كم قلمًا؟',60,[16,600,66],'٦ × ١٠ = ٦٠.')]},
+{id:'e',h:'القيمة المكانية',e:'🔢',sum:`<p>في العدد <b>٣٨٩</b>:</p><table><tr><th>مئات</th><th>عشرات</th><th>آحاد</th></tr><tr><td>٣</td><td>٨</td><td>٩</td></tr></table><p>قيمة ٣ = <b>٣٠٠</b> • قيمة ٨ = <b>٨٠</b> • قيمة ٩ = <b>٩</b></p><p>في العدد <b>١٢٥</b>: قيمة ١ = <b>١٠٠</b></p>`,
+ qs:[N('قيمة الرقم ٨ في العدد ٣٨٩:',80,[8,800,38],'٨ في خانة العشرات = ٨٠.'),N('قيمة الرقم ١ في العدد ١٢٥:',100,[1,10,125],'١ في خانة المئات = ١٠٠.'),N('قيمة الرقم ٣ في العدد ٣٨٩:',300,[3,30,38],'٣ في خانة المئات.'),N('قيمة الرقم ٩ في العدد ٣٨٩:',9,[90,900,89],'٩ في الآحاد.'),N('قيمة الرقم ٢ في العدد ١٢٥:',20,[2,200,12],'٢ في العشرات.'),N('قيمة الرقم ٥ في العدد ١٢٥:',5,[50,500,25],'٥ في الآحاد.'),N('قيمة الرقم ٦ في العدد ٤٦٢:',60,[6,600,46],'٦ في العشرات.'),N('قيمة الرقم ٧ في العدد ٧٠٥:',700,[7,70,5],'٧ في المئات.'),N('قيمة الرقم ٤ في العدد ٥٤٣:',40,[4,400,54],'٤ في العشرات.'),Q('خانة الرقم الوسط في العدد من ٣ أرقام:','العشرات',['الآحاد','المئات'],'يمين: آحاد، وسط: عشرات، يسار: مئات.')]}
+];
+const S=(()=>{try{return JSON.parse(localStorage.getItem('amer-m')||'{}')}catch(e){return{}}})();
+const save=()=>{try{localStorage.setItem('amer-m',JSON.stringify(S))}catch(e){}};
+let V={};
+function home(){
+ const done=SEC.filter(s=>(S[s.id]||0)>=80).length;
+ app.innerHTML=`<div class="card"><h1>أهلًا يا عامر 🌟</h1><p>اختبار الرياضيات <b>الخميس ١٠/١٢</b> — بسم الله نبدأ!</p><div class="bar"><i style="width:${done/SEC.length*100}%"></i></div><div class="small">أتقنت ${ar(done)} من ${ar(SEC.length)} دروس (٨٠٪ فأكثر)</div></div>
+ ${SEC.map(s=>`<button class="sec" data-a="sec" data-i="${s.id}"><span class="e">${s.e}</span><b>${s.h}</b><span class="pill">${S[s.id]!=null?ar(S[s.id])+'٪':'جديد'}</span></button>`).join('')}
+ <button class="btn" data-a="all">🏁 اختبار شامل من كل الدروس</button>
+ <div class="card small">💡 نصيحة: اقرأ السؤال مرتين، وانتبه للأرقام. إذا أخطأت اقرأ التفسير — الخطأ يعلّمنا. تذكّر: أنت قادر! 💪</div>`}
+function sec(id){const s=SEC.find(x=>x.id==id);app.innerHTML=`<div class="card"><h2>${s.e} ${s.h}</h2>${s.sum}</div><button class="btn" data-a="start" data-i="${id}">✏️ ابدأ الأسئلة</button><button class="btn alt" data-a="home">رجوع</button>`}
+function start(id){const qs=id=='all'?SEC.flatMap(s=>s.qs):SEC.find(x=>x.id==id).qs;V={id,qs:shuf(qs).slice(0,id=='all'?20:qs.length),i:0,ok:0};ask()}
+function ask(){const q=V.qs[V.i];V.opts=shuf([q.a,...q.w]);V.done=false;
+ app.innerHTML=`<div class="bar"><i style="width:${V.i/V.qs.length*100}%"></i></div><div class="small">سؤال ${ar(V.i+1)} من ${ar(V.qs.length)}</div><div class="card"><div class="q">${q.q}</div>${V.opts.map((o,k)=>`<button class="opt" data-a="pick" data-k="${k}">${o}</button>`).join('')}<div id="fb"></div></div>`}
+function pick(k){if(V.done)return;V.done=true;const q=V.qs[V.i],o=V.opts[k],ok=o==q.a;if(ok)V.ok++;
+ document.querySelectorAll('.opt').forEach((b,j)=>{if(V.opts[j]==q.a)b.classList.add('good');else if(j==k)b.classList.add('bad');b.disabled=true});
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?CH[Math.random()*CH.length|0]:OO[Math.random()*OO.length|0]}<div style="font-weight:500">${q.e}</div></div><button class="btn" data-a="next">${V.i+1<V.qs.length?'التالي ⬅':'النتيجة 🏁'}</button>`}
+function res(){const p=Math.round(V.ok/V.qs.length*100);if(V.id!='all'){S[V.id]=Math.max(S[V.id]||0,p);save()}
+ app.innerHTML=`<div class="card"><div class="big">${p>=90?'🏆':p>=70?'🌟':'💪'}</div><h1 style="text-align:center">${ar(V.ok)} من ${ar(V.qs.length)}</h1><p style="text-align:center;font-weight:700">${p>=90?'ممتاز يا بطل! أنت جاهز!':p>=70?'أحسنت! مرة ثانية وتصير ممتاز':'لا بأس! اقرأ الملخص وأعد المحاولة، أنت تتحسّن'}</p></div><button class="btn" data-a="start" data-i="${V.id}">🔁 من جديد</button><button class="btn alt" data-a="home">الرئيسية</button>`}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a=='home')home();else if(a=='sec')sec(b.dataset.i);else if(a=='start')start(b.dataset.i);else if(a=='all')start('all');
+ else if(a=='pick')pick(+b.dataset.k);else if(a=='next'){V.i++;V.i<V.qs.length?ask():res()}});
+window.__t={SEC};home();
+</script></body></html>
